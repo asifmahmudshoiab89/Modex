@@ -1025,14 +1025,13 @@ function allOrders(){return [...S.orders].sort((a,b)=>b.at-a.at)}
 function renderAdmin(keep){
   const m=$('#main');if(!keep)window.scrollTo(0,0);
   if(!S.ready){m.innerHTML='<div class="wrap lock"><p>লোড হচ্ছে…</p></div>';return}
-  if(!S.admin&&S.amode==='fg'){const two=S.fgstep===2;m.innerHTML=`<div class="wrap lock">${ui('lock',36)}<h2>পাসওয়ার্ড রিসেট</h2><p style="color:var(--muted)">${two?'ইমেইলে পাঠানো কোড ও নতুন পাসওয়ার্ড দিন।':'অ্যাডমিন ইমেইল দিন, আমরা একটি কোড পাঠাব।'}</p><form id="agate" class="fs" style="width:min(380px,100%);text-align:left" novalidate><label class="fld"><span>ইমেইল</span><input name="email" type="email" autocomplete="username" value="${S.fgemail||''}" ${two?'readonly':''} required></label>${two?'<label class="fld"><span>ইমেইলের কোড</span><input name="code" inputmode="numeric" autocomplete="one-time-code" required></label><label class="fld"><span>নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</span><input name="password" type="password" autocomplete="new-password" required minlength="8"></label>':''}<p class="err" id="aerr" role="alert"></p><button class="btn pri" type="submit">${two?'পাসওয়ার্ড বদলান':'কোড পাঠান'}</button><button type="button" class="rm" data-act="amode0">সাইন ইনে ফিরুন</button></form><button class="btn sec" data-act="home">স্টোরে ফিরুন</button></div>`;return}
-  if(!S.admin){m.innerHTML=`<div class="wrap lock">${ui('lock',36)}<h2>অ্যাডমিন সাইন ইন</h2><p style="color:var(--muted)">শুধু স্টোর মালিকের জন্য।</p><form id="agate" class="fs" style="width:min(380px,100%);text-align:left" novalidate><label class="fld"><span>ইমেইল</span><input name="email" type="email" autocomplete="username" required></label><label class="fld"><span>পাসওয়ার্ড</span><input name="password" type="password" autocomplete="${S.amode==='up'?'new-password':'current-password'}" required minlength="8"></label><p class="err" id="aerr" role="alert"></p><button class="btn pri" type="submit">${S.amode==='up'?'অ্যাকাউন্ট তৈরি করুন':'সাইন ইন'}</button><button type="button" class="rm" data-act="amode">${S.amode==='up'?'আগে থেকেই অ্যাকাউন্ট আছে':'প্রথমবার? অ্যাকাউন্ট তৈরি করুন'}</button>${S.amode==='up'?'':'<button type="button" class="rm" data-act="amodefg">পাসওয়ার্ড ভুলে গেছেন?</button>'}</form><button class="btn sec" data-act="home">স্টোরে ফিরুন</button></div>`;return}
+  if(!S.admin){m.innerHTML=loginScreen();return}
   const O=allOrders(),today=new Date().setHours(0,0,0,0);
   const rev=O.filter(o=>((S.status[o.no]||{}).s)==='delivered').reduce((a,o)=>a+o.total,0);
   const stats=`<div class="stats"><div class="stat"><small>মোট অর্ডার</small><b class="num">${n2(O.length)}</b></div><div class="stat"><small>আজকের অর্ডার</small><b class="num">${n2(O.filter(o=>o.at>=today).length)}</b></div><div class="stat"><small>নতুন (অপেক্ষমাণ)</small><b class="num">${n2(O.filter(o=>!S.status[o.no]||S.status[o.no].s==='new').length)}</b></div><div class="stat"><small>ডেলিভারড আয়</small><b class="num">${money(rev)}</b></div></div>`;
   let body='';
-  if(S.tab==='orders')body=adminOrders(O);else if(S.tab==='products')body=adminProducts();else body=adminSettings();
-  m.innerHTML=`<div class="wrap adm"><div class="adm-top"><h1>অ্যাডমিন প্যানেল</h1><div class="ctl"><div class="tabs" role="group">${[['orders','অর্ডার'],['products','পণ্য'],['settings','সেটিংস']].map(t=>`<button data-act="atab" data-k="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোর</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></div></div>${S.tab==='orders'?stats:''}${S.sb?'':'<div class="note">ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না।</div>'}${body}</div>`;
+  if(S.tab==='orders')body=adminOrders(O);else if(S.tab==='products')body=adminProducts();else if(S.tab==='team')body=adminTeam();else if(S.tab==='log')body=adminLog();else body=adminSettings();
+  m.innerHTML=`<div class="wrap adm"><div class="adm-top"><div><h1>অ্যাডমিন প্যানেল</h1>${S.me?`<small class="hint">${esc(S.me.name||S.me.email||'')} · ${S.me.role==='owner'?'মালিক':'অ্যাডমিন'}</small>`:''}</div><div class="ctl"><div class="tabs" role="group">${[['orders','অর্ডার'],['products','পণ্য'],['team','টিম'],['log','কার্যকলাপ'],['settings','সেটিংস']].map(t=>`<button data-act="atab" data-k="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোর</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></div></div>${S.tab==='orders'?stats:''}${S.sb?'':'<div class="note">ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না।</div>'}${body}</div>`;
 }
 function adminOrders(O){
   const f=S.ofilter;
@@ -1205,8 +1204,8 @@ async function initBackend(){
   await checkAdmin();
 }
 async function checkAdmin(){
-  S.admin=false;if(!S.sb||!S.uid||S.anon)return;
-  try{const r=await S.sb.from('admins').select('user_id').eq('user_id',S.uid).maybeSingle();S.admin=!!(r.data)}catch(e){}
+  S.admin=false;S.me=null;if(!S.sb||!S.uid||S.anon)return;
+  try{const r=await S.sb.rpc('am_i_admin');if(r.data&&r.data.admin){S.admin=true;S.me=r.data}}catch(e){}
 }
 async function loadProducts(){
   if(!S.sb)return false;
@@ -1241,41 +1240,114 @@ async function shrink(file){
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
   return await new Promise(res=>c.toBlob(res,'image/jpeg',.86));
 }
-async function adminReset(form){
-  const f=new FormData(form),em=String(f.get('email')||'').trim(),err=$('#aerr');err.textContent='';
-  if(!S.sb){err.textContent='সংযোগ নেই। পরে আবার চেষ্টা করুন।';return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='সঠিক ইমেইল দিন।';return}
-  if(S.fgstep!==2){
-    const r=await S.sb.auth.resetPasswordForEmail(em);
-    if(r.error){err.textContent=/rate|seconds|limit/i.test(r.error.message)?'অল্প পরে আবার চেষ্টা করুন (ইমেইল পাঠানোর সীমা)।':r.error.message;return}
-    S.fgemail=em;S.fgstep=2;renderAdmin(true);toast('ইমেইলে কোড পাঠানো হয়েছে');return}
-  const code=String(f.get('code')||'').replace(/\s+/g,''),pw=String(f.get('password')||'');
-  if(code.length<6){err.textContent='ইমেইলের কোডটি দিন।';return}
-  if(pw.length<8){err.textContent='কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।';return}
-  const v=await S.sb.auth.verifyOtp({email:em,token:code,type:'recovery'});
-  if(v.error||!v.data||!v.data.session){err.textContent='কোডটি ভুল বা মেয়াদ শেষ। আবার চেষ্টা করুন।';return}
-  const u=await S.sb.auth.updateUser({password:pw});
-  if(u.error){err.textContent=u.error.message;return}
-  S.uid=v.data.session.user.id;S.anon=false;S.amode='in';S.fgstep=1;await checkAdmin();
-  if(!S.admin){renderAdmin(true);return}
-  await Promise.all([loadOrders(),loadProducts()]);paintNav();applySettings();renderAdmin();toast('পাসওয়ার্ড বদলানো হয়েছে');
+const FN=SB_URL+'/functions/v1/admin-auth';
+async function afn(action,body,tok){
+  try{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,...(tok?{Authorization:'Bearer '+tok}:{})},body:JSON.stringify({action,...body})});
+    let d={};try{d=await r.json()}catch(e){}return {ok:r.ok,status:r.status,d}}catch(e){return {ok:false,status:0,d:{error:'net'}}}
+}
+function devTok(){try{return localStorage.getItem('modex.dev')||''}catch(e){return ''}}
+function setDev(t){try{if(t)localStorage.setItem('modex.dev',t)}catch(e){}}
+function lgMsg(d){
+  switch(d.error){
+    case 'locked':return 'বারবার ভুল হওয়ায় এই অ্যাকাউন্ট '+n2(d.minutes||15)+' মিনিটের জন্য আটকানো হয়েছে। পরে চেষ্টা করুন।';
+    case 'bad':return 'ইমেইল বা পাসওয়ার্ড ভুল।'+(d.left!=null?' আর '+n2(d.left)+' বার ভুল হলে ১৫ মিনিটের জন্য আটকে যাবে।':'');
+    case 'badcode':return 'কোড ভুল।'+(d.left?' আর '+n2(d.left)+' বার চেষ্টা করা যাবে।':'');
+    case 'expired':return 'সময় শেষ। আবার পাসওয়ার্ড দিয়ে শুরু করুন।';
+    case 'mail':return 'ইমেইল পাঠানো যাচ্ছে না (পাঠানোর সীমা)। কিছুক্ষণ পরে চেষ্টা করুন।';
+    case 'weak':return 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।';
+    case 'net':return 'সংযোগ নেই। পরে আবার চেষ্টা করুন।';
+    default:return 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+  }
+}
+function loginScreen(){
+  const fg=S.amode==='fg',two=fg?S.fgstep===2:S.lgstep===2,em=fg?(S.fgemail||''):(S.lgemail||'');
+  const head=fg?'পাসওয়ার্ড রিসেট':'অ্যাডমিন সাইন ইন';
+  const sub=fg?(two?'ইমেইলে পাঠানো কোড ও নতুন পাসওয়ার্ড দিন।':'অ্যাডমিন ইমেইল দিন, আমরা একটি কোড পাঠাব।'):(two?'আপনার ইমেইলে একটি কোড পাঠানো হয়েছে। কোডটি দিন।':(S.lgnote||'শুধু অনুমোদিত অ্যাডমিনদের জন্য।'));
+  let fields=`<label class="fld"><span>ইমেইল</span><input name="email" type="email" autocomplete="username" value="${esc(em)}" ${two?'readonly':''} required></label>`;
+  if(fg&&two)fields+='<label class="fld"><span>ইমেইলের কোড</span><input name="code" inputmode="numeric" autocomplete="one-time-code" required></label><label class="fld"><span>নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</span><input name="password" type="password" autocomplete="new-password" required minlength="8"></label>';
+  else if(!fg&&two)fields+='<label class="fld"><span>ইমেইলের কোড</span><input name="code" inputmode="numeric" autocomplete="one-time-code" required></label><label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" name="remember" checked> এই ডিভাইসে ৩০ দিন মনে রাখুন</label>';
+  else if(!fg)fields+='<label class="fld"><span>পাসওয়ার্ড</span><input name="password" type="password" autocomplete="current-password" required minlength="8"></label>';
+  const btn=fg?(two?'পাসওয়ার্ড বদলান':'কোড পাঠান'):(two?'নিশ্চিত করুন':'সাইন ইন');
+  const links=fg?'<button type="button" class="rm" data-act="amode0">সাইন ইনে ফিরুন</button>':(two?'<button type="button" class="rm" data-act="amode0">শুরু থেকে আবার</button>':'<button type="button" class="rm" data-act="amodefg">পাসওয়ার্ড ভুলে গেছেন?</button>');
+  return `<div class="wrap lock">${ui('lock',36)}<h2>${head}</h2><p style="color:var(--muted)">${sub}</p><form id="agate" class="fs" style="width:min(380px,100%);text-align:left" novalidate>${fields}<p class="err" id="aerr" role="alert"></p><button class="btn pri" type="submit">${btn}</button>${links}</form><button class="btn sec" data-act="home">স্টোরে ফিরুন</button></div>`;
+}
+async function loginDone(d){
+  const r=await S.sb.auth.setSession({access_token:d.session.access_token,refresh_token:d.session.refresh_token});
+  if(r.error||!r.data.session){$('#aerr').textContent='সাইন ইন সম্পূর্ণ হয়নি। আবার চেষ্টা করুন।';return}
+  setDev(d.device);S.uid=r.data.session.user.id;S.anon=false;S.lgstep=1;S.lgnote='';await checkAdmin();
+  if(!S.admin){$('#aerr').textContent='এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।';return}
+  await Promise.all([loadOrders(),loadProducts()]);paintNav();applySettings();renderAdmin();
 }
 async function adminSignIn(form){
   if(S.amode==='fg')return adminReset(form);
-  const f=new FormData(form),em=String(f.get('email')||'').trim(),pw=String(f.get('password')||''),err=$('#aerr');err.textContent='';
+  const f=new FormData(form),em=String(f.get('email')||'').trim(),err=$('#aerr');err.textContent='';
   if(!S.sb){err.textContent='সংযোগ নেই। পরে আবার চেষ্টা করুন।';return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||pw.length<8){err.textContent='সঠিক ইমেইল ও কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।';return}
-  const up=S.amode==='up';
-  const r=up?await S.sb.auth.signUp({email:em,password:pw}):await S.sb.auth.signInWithPassword({email:em,password:pw});
-  if(r.error){err.textContent=r.error.message;return}
-  if(!r.data.session){err.textContent='ইমেইলে একটি কনফার্মেশন লিংক গেছে। কনফার্ম করে এখানে এসে সাইন ইন করুন।';return}
-  S.uid=r.data.session.user.id;S.anon=false;await checkAdmin();
-  if(!S.admin){err.textContent='সাইন ইন হয়েছে, কিন্তু এই অ্যাকাউন্টে এখনও অ্যাডমিন অনুমতি দেওয়া হয়নি।';return}
-  await Promise.all([loadOrders(),loadProducts()]);paintNav();applySettings();renderAdmin();
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;
+  try{
+    if(S.lgstep===2){
+      const code=String(f.get('code')||'').trim();if(code.length<6){err.textContent='ইমেইলের কোডটি দিন।';return}
+      const r=await afn('verify',{email:S.lgemail,code,remember:!!f.get('remember')});
+      if(r.d.session)return await loginDone(r.d);
+      if(r.d.error==='locked'||r.d.error==='expired'){S.lgstep=1;S.lgnote=lgMsg(r.d);renderAdmin(true);return}
+      err.textContent=lgMsg(r.d);return;
+    }
+    const pw=String(f.get('password')||'');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||pw.length<8){err.textContent='সঠিক ইমেইল ও কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।';return}
+    const r=await afn('start',{email:em,password:pw,device:devTok()});
+    if(r.d.session)return await loginDone(r.d);
+    if(r.d.step==='code'){S.lgstep=2;S.lgemail=em;renderAdmin(true);return}
+    err.textContent=lgMsg(r.d);
+  }finally{btn.disabled=false}
+}
+async function adminReset(form){
+  const f=new FormData(form),em=String(f.get('email')||'').trim(),err=$('#aerr');err.textContent='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='সঠিক ইমেইল দিন।';return}
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;
+  try{
+    if(S.fgstep!==2){await afn('reset-start',{email:em});S.fgemail=em;S.fgstep=2;renderAdmin(true);toast('অ্যাডমিন ইমেইল হলে কোড পাঠানো হয়েছে');return}
+    const code=String(f.get('code')||'').trim(),pw=String(f.get('password')||'');
+    if(code.length<6){err.textContent='ইমেইলের কোডটি দিন।';return}
+    if(pw.length<8){err.textContent='কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।';return}
+    const r=await afn('reset-finish',{email:em,code,password:pw});
+    if(!r.d.ok){err.textContent=lgMsg(r.d);return}
+    setDev(r.d.device);S.amode='in';S.fgstep=1;S.lgstep=1;S.lgnote='পাসওয়ার্ড বদলানো হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।';renderAdmin(true);
+  }finally{btn.disabled=false}
+}
+async function loadTeam(){
+  if(!S.sb)return;const r=await S.sb.from('admins').select('*').order('created_at',{ascending:true});
+  if(!r.error&&Array.isArray(r.data))S.team=r.data;
+}
+async function loadLog(){
+  if(!S.sb)return;const r=await S.sb.from('admin_audit').select('*').order('at',{ascending:false}).limit(150);
+  if(!r.error&&Array.isArray(r.data))S.log=r.data;
+}
+function who(id,em){const t=(S.team||[]).find(x=>x.user_id===id);return t?(t.name||t.email):(em||'অজানা')}
+function fdt(x){try{return new Date(x).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'})}catch(e){return String(x)}}
+function adminTeam(){
+  const owner=S.me&&S.me.role==='owner',T0=S.team||[];
+  const rows=T0.map(t=>`<div class="prow"><div style="min-width:0"><h4>${esc(t.name||t.email)} <small>${t.role==='owner'?'(মালিক)':'(অ্যাডমিন)'}</small></h4><small>${esc(t.email||'')} · শেষ সাইন ইন: ${t.last_login?fdt(t.last_login):'এখনো না'}${t.added_by?' · যোগ করেছেন: '+esc(who(t.added_by)):''}</small></div><div class="acts">${owner&&t.role!=='owner'?`<button class="btn sec sm" data-act="tremove" data-id="${esc(t.user_id)}">সরান</button>`:''}</div></div>`).join('');
+  const inv=owner?`<form id="invf" class="ord" style="max-width:520px;margin-top:18px" novalidate><h3 style="margin:0 0 8px">নতুন অ্যাডমিন যোগ করুন</h3><label class="fld"><span>নাম</span><input name="name" maxlength="60" required></label><label class="fld"><span>ইমেইল</span><input name="email" type="email" required></label><p class="hint">যোগ করার পর তিনি সাইন ইন পেজে "পাসওয়ার্ড ভুলে গেছেন?" চেপে নিজের পাসওয়ার্ড বসাবেন।</p><p class="err" id="ierr" role="alert"></p><button class="btn pri" type="submit">যোগ করুন</button></form>`:'<p class="hint" style="margin-top:14px">নতুন অ্যাডমিন যোগ বা সরানো শুধু মালিক করতে পারেন।</p>';
+  return `<div class="plist">${rows||'<p class="hint">লোড হচ্ছে…</p>'}</div>${inv}`;
+}
+const ALBL={'products.insert':'পণ্য যোগ','products.update':'পণ্য বদল','products.delete':'পণ্য মোছা','orders.update':'অর্ডার আপডেট','orders.delete':'অর্ডার মোছা','settings.update':'সেটিংস বদল','login.ok':'সাইন ইন','login.locked':'অ্যাকাউন্ট সাময়িক আটকানো','password.reset':'পাসওয়ার্ড রিসেট','team.invite':'অ্যাডমিন যোগ','team.remove':'অ্যাডমিন সরানো'};
+function adminLog(){
+  const L=S.log||[];
+  if(!L.length)return '<p class="hint">কোনো কার্যকলাপ নেই।</p>';
+  return `<div class="plist">${L.map(x=>{const d=x.detail||{};const ch=Array.isArray(d.changed)&&d.changed.length?' · বদলেছে: '+d.changed.join(', '):'';return `<div class="prow"><div style="min-width:0"><h4>${esc(ALBL[x.action]||x.action)}${d.label?' — '+esc(String(d.label)):''}</h4><small>${esc(who(x.actor,x.actor_email))} · ${fdt(x.at)}${d.status?' · '+esc(String(d.status)):''}${esc(ch)}</small></div></div>`}).join('')}</div>`;
+}
+async function inviteAdmin(form){
+  const f=new FormData(form),err=$('#ierr');err.textContent='';
+  const name=String(f.get('name')||'').trim(),em=String(f.get('email')||'').trim();
+  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='নাম ও সঠিক ইমেইল দিন।';return}
+  const ses=(await S.sb.auth.getSession()).data.session;if(!ses){err.textContent='আবার সাইন ইন করুন।';return}
+  const r=await afn('invite',{email:em,name},ses.access_token);
+  if(!r.d.ok){err.textContent=r.d.error==='already'?'ইনি আগে থেকেই অ্যাডমিন।':r.d.error==='forbidden'?'শুধু মালিক এটা করতে পারেন।':'যোগ করা যায়নি।';return}
+  toast('অ্যাডমিন যোগ হয়েছে');await loadTeam();renderAdmin(true);
 }
 async function adminSignOut(){
+  try{await S.sb.rpc('end_admin_session')}catch(e){}
   try{await S.sb.auth.signOut()}catch(e){}
-  S.admin=false;S.orders=[];S.my=[];S.status={};S.uid=null;S.anon=true;
+  S.admin=false;S.me=null;S.orders=[];S.my=[];S.status={};S.uid=null;S.anon=true;S.lgstep=1;S.amode='in';
   try{const r=await S.sb.auth.signInAnonymously();if(r.data&&r.data.session){S.uid=r.data.session.user.id}}catch(e){}
   history.replaceState(null,'',location.pathname+location.search);S.route='home';renderHome();applySettings();paintNav();
 }
@@ -1339,15 +1411,18 @@ document.addEventListener('click',async e=>{
    case 'myorders':openMy();break;
    case 'policy':openPolicy();break;
    case 'asignout':adminSignOut();break;
-   case 'amode':S.amode=S.amode==='up'?'in':'up';renderAdmin(true);break;
    case 'amodefg':S.amode='fg';S.fgstep=1;S.fgemail='';renderAdmin(true);break;
-   case 'amode0':S.amode='in';S.fgstep=1;renderAdmin(true);break;
+   case 'amode0':S.amode='in';S.fgstep=1;S.lgstep=1;S.lgnote='';renderAdmin(true);break;
    case 'cancelorder':{
      if(el.dataset.arm!=='1'){el.dataset.arm='1';const t0=el.textContent;el.textContent=T('নিশ্চিত?');setTimeout(()=>{if(el.isConnected){el.dataset.arm='';el.textContent=t0}},3000);break}
      const r=await S.sb.rpc('cancel_my_order',{p_order_no:el.dataset.no});
      toast(r.error?T('বাতিল করা যায়নি।'):T('অর্ডার বাতিল হয়েছে'));if(!r.error)loadProducts();openMy();break}
    case 'admin':location.hash='admin';break;
-   case 'atab':S.tab=el.dataset.k;renderAdmin();break;
+   case 'atab':S.tab=el.dataset.k;if(S.tab==='team'||S.tab==='log')await Promise.all([loadTeam(),S.tab==='log'?loadLog():0]);renderAdmin();break;
+   case 'tremove':{
+     if(el.dataset.arm!=='1'){el.dataset.arm='1';const t0=el.textContent;el.textContent='নিশ্চিত?';setTimeout(()=>{if(el.isConnected){el.dataset.arm='';el.textContent=t0}},3000);break}
+     const ses=(await S.sb.auth.getSession()).data.session;const r=await afn('remove',{user_id:el.dataset.id},ses&&ses.access_token);
+     toast(r.d.ok?'অ্যাডমিন সরানো হয়েছে':'সরানো যায়নি');await loadTeam();renderAdmin(true);break}
    case 'of':S.ofilter=el.dataset.k;renderAdmin();break;
    case 'pnew':openEdit(null);break;
    case 'pedit':openEdit(el.dataset.id);break;
@@ -1383,7 +1458,7 @@ document.addEventListener('change',async e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
-  if(f.id==='co')submitOrder(f);else if(f.id==='pf')submitProduct(f);else if(f.id==='setf')saveSettings(f);else if(f.id==='agate')adminSignIn(f);
+  if(f.id==='co')submitOrder(f);else if(f.id==='pf')submitProduct(f);else if(f.id==='setf')saveSettings(f);else if(f.id==='agate')adminSignIn(f);else if(f.id==='invf')inviteAdmin(f);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.route==='admin'&&!document.querySelector('dialog[open]')){}});
 window.addEventListener('hashchange',route);

@@ -1269,12 +1269,12 @@ function loginScreen(){
   if(RECERR){S.lgnote='লিংকটির মেয়াদ শেষ বা আগেই ব্যবহার হয়েছে। "পাসওয়ার্ড ভুলে গেছেন?" চেপে আবার চেষ্টা করুন।';RECERR=''}
   const fg=S.amode==='fg',two=fg?S.fgstep===2:S.lgstep===2,em=fg?(S.fgemail||''):(S.lgemail||'');
   const head=fg?'পাসওয়ার্ড রিসেট':'অ্যাডমিন সাইন ইন';
-  const sub=fg?(two?'ইমেইলে লিংক এলে লিংকে ক্লিক করুন। কোড এলে এখানে কোড ও নতুন পাসওয়ার্ড দিন।':'অ্যাডমিন ইমেইল দিন, আমরা একটি কোড পাঠাব।'):(two?'আপনার ইমেইলে একটি কোড পাঠানো হয়েছে। কোডটি দিন।':(S.lgnote||'শুধু অনুমোদিত অ্যাডমিনদের জন্য।'));
+  const sub=fg?(two?'ইমেইলে লিংক এলে লিংকে ক্লিক করুন। কোড এলে এখানে কোড ও নতুন পাসওয়ার্ড দিন।':'অ্যাডমিন ইমেইল দিন, আমরা একটি লিংক পাঠাব।'):(two?'আপনার ইমেইলে একটি কোড পাঠানো হয়েছে। কোডটি দিন।':(S.lgnote||'শুধু অনুমোদিত অ্যাডমিনদের জন্য।'));
   let fields=`<label class="fld"><span>ইমেইল</span><input name="email" type="email" autocomplete="username" value="${esc(em)}" ${two?'readonly':''} required></label>`;
-  if(fg&&two)fields+='<label class="fld"><span>ইমেইলের কোড</span><input name="code" inputmode="numeric" autocomplete="one-time-code" required></label><label class="fld"><span>নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</span><input name="password" type="password" autocomplete="new-password" required minlength="8"></label>';
+  if(fg&&two){return `<div class="wrap lock">${ui('lock',36)}<h2>ইমেইল দেখুন</h2><p style="color:var(--muted);max-width:380px">যদি <b>${esc(em)}</b> অনুমোদিত অ্যাডমিন ইমেইল হয়, তাহলে সেখানে একটি লিংক পাঠানো হয়েছে। লিংকে ক্লিক করলে নতুন পাসওয়ার্ড দেওয়ার পেজ খুলবে। না পেলে স্প্যাম ফোল্ডার দেখুন।</p><button class="btn sec" data-act="amode0">সাইন ইনে ফিরুন</button></div>`}
   else if(!fg&&two)fields+='<label class="fld"><span>ইমেইলের কোড</span><input name="code" inputmode="numeric" autocomplete="one-time-code" required></label><label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" name="remember" checked> এই ডিভাইসে ৩০ দিন মনে রাখুন</label>';
   else if(!fg)fields+='<label class="fld"><span>পাসওয়ার্ড</span><input name="password" type="password" autocomplete="current-password" required minlength="8"></label>';
-  const btn=fg?(two?'পাসওয়ার্ড বদলান':'কোড পাঠান'):(two?'নিশ্চিত করুন':'সাইন ইন');
+  const btn=fg?'লিংক পাঠান':(two?'নিশ্চিত করুন':'সাইন ইন');
   const links=fg?'<button type="button" class="rm" data-act="amode0">সাইন ইনে ফিরুন</button>':(two?'<button type="button" class="rm" data-act="amode0">শুরু থেকে আবার</button>':'<button type="button" class="rm" data-act="amodefg">পাসওয়ার্ড ভুলে গেছেন?</button>');
   return `<div class="wrap lock">${ui('lock',36)}<h2>${head}</h2><p style="color:var(--muted)">${sub}</p><form id="agate" class="fs" style="width:min(380px,100%);text-align:left" novalidate>${fields}<p class="err" id="aerr" role="alert"></p><button class="btn pri" type="submit">${btn}</button>${links}</form><button class="btn sec" data-act="home">স্টোরে ফিরুন</button></div>`;
 }
@@ -1323,15 +1323,7 @@ async function adminReset(form){
   const f=new FormData(form),em=String(f.get('email')||'').trim(),err=$('#aerr');err.textContent='';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='সঠিক ইমেইল দিন।';return}
   const btn=form.querySelector('button[type=submit]');btn.disabled=true;
-  try{
-    if(S.fgstep!==2){await afn('reset-start',{email:em});S.fgemail=em;S.fgstep=2;renderAdmin(true);toast('অ্যাডমিন ইমেইল হলে কোড পাঠানো হয়েছে');return}
-    const code=String(f.get('code')||'').trim(),pw=String(f.get('password')||'');
-    if(code.length<6){err.textContent='ইমেইলের কোডটি দিন।';return}
-    if(pw.length<8){err.textContent='কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।';return}
-    const r=await afn('reset-finish',{email:em,code,password:pw});
-    if(!r.d.ok){err.textContent=lgMsg(r.d);return}
-    setDev(r.d.device);S.amode='in';S.fgstep=1;S.lgstep=1;S.lgnote='পাসওয়ার্ড বদলানো হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।';renderAdmin(true);
-  }finally{btn.disabled=false}
+  try{await afn('reset-start',{email:em});S.fgemail=em;S.fgstep=2;renderAdmin(true)}finally{btn.disabled=false}
 }
 async function loadTeam(){
   if(!S.sb)return;const r=await S.sb.from('admins').select('*').order('created_at',{ascending:true});

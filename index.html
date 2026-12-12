@@ -441,6 +441,11 @@ let LANG='bn';try{if(localStorage.getItem('modex.lang')==='en')LANG='en'}catch(e
 const NF={bn:new Intl.NumberFormat('bn-BD'),en:new Intl.NumberFormat('en-US')};
 const n2 = n=>NF[LANG].format(Math.round(n));
 const money = n=>'৳'+n2(n);
+let REC=null,RECERR='';
+(function(){try{const h=location.hash||'';
+  if(/type=recovery/.test(h)&&/access_token=/.test(h)){REC={at:new URLSearchParams(h.slice(1)).get('access_token')};history.replaceState(null,'',location.pathname+location.search+'#admin')}
+  else if(/error_code=/.test(h)){RECERR=new URLSearchParams(h.slice(1)).get('error_code')||'err';history.replaceState(null,'',location.pathname+location.search+'#admin')}
+}catch(e){}})();
 const S = {items:[],loading:true,sb:null,anon:true,amode:'in', st:{...DEF_ST}, cart:[], f:{kind:'all',q:'',sort:'feat'}, uid:null, admin:false, ready:false, route:'home', orders:[], my:[], status:{}, tab:'orders', ofilter:'all', pm:null, fromDb:false};
 
 /* ---------- icons ---------- */
@@ -1260,9 +1265,11 @@ function lgMsg(d){
   }
 }
 function loginScreen(){
+  if(REC)return `<div class="wrap lock">${ui('lock',36)}<h2>নতুন পাসওয়ার্ড দিন</h2><p style="color:var(--muted)">এখানে নতুন পাসওয়ার্ড সেট করুন, তারপর সাইন ইন করুন।</p><form id="agate" class="fs" style="width:min(380px,100%);text-align:left" novalidate><label class="fld"><span>নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</span><input name="password" type="password" autocomplete="new-password" required minlength="8"></label><label class="fld"><span>আবার লিখুন</span><input name="password2" type="password" autocomplete="new-password" required minlength="8"></label><p class="err" id="aerr" role="alert"></p><button class="btn pri" type="submit">পাসওয়ার্ড সেট করুন</button></form></div>`;
+  if(RECERR){S.lgnote='লিংকটির মেয়াদ শেষ বা আগেই ব্যবহার হয়েছে। "পাসওয়ার্ড ভুলে গেছেন?" চেপে আবার চেষ্টা করুন।';RECERR=''}
   const fg=S.amode==='fg',two=fg?S.fgstep===2:S.lgstep===2,em=fg?(S.fgemail||''):(S.lgemail||'');
   const head=fg?'পাসওয়ার্ড রিসেট':'অ্যাডমিন সাইন ইন';
-  const sub=fg?(two?'ইমেইলে পাঠানো কোড ও নতুন পাসওয়ার্ড দিন।':'অ্যাডমিন ইমেইল দিন, আমরা একটি কোড পাঠাব।'):(two?'আপনার ইমেইলে একটি কোড পাঠানো হয়েছে। কোডটি দিন।':(S.lgnote||'শুধু অনুমোদিত অ্যাডমিনদের জন্য।'));
+  const sub=fg?(two?'ইমেইলে লিংক এলে লিংকে ক্লিক করুন। কোড এলে এখানে কোড ও নতুন পাসওয়ার্ড দিন।':'অ্যাডমিন ইমেইল দিন, আমরা একটি কোড পাঠাব।'):(two?'আপনার ইমেইলে একটি কোড পাঠানো হয়েছে। কোডটি দিন।':(S.lgnote||'শুধু অনুমোদিত অ্যাডমিনদের জন্য।'));
   let fields=`<label class="fld"><span>ইমেইল</span><input name="email" type="email" autocomplete="username" value="${esc(em)}" ${two?'readonly':''} required></label>`;
   if(fg&&two)fields+='<label class="fld"><span>ইমেইলের কোড</span><input name="code" inputmode="numeric" autocomplete="one-time-code" required></label><label class="fld"><span>নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</span><input name="password" type="password" autocomplete="new-password" required minlength="8"></label>';
   else if(!fg&&two)fields+='<label class="fld"><span>ইমেইলের কোড</span><input name="code" inputmode="numeric" autocomplete="one-time-code" required></label><label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" name="remember" checked> এই ডিভাইসে ৩০ দিন মনে রাখুন</label>';
@@ -1278,7 +1285,20 @@ async function loginDone(d){
   if(!S.admin){$('#aerr').textContent='এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।';return}
   await Promise.all([loadOrders(),loadProducts()]);paintNav();applySettings();renderAdmin();
 }
+async function adminRecover(form){
+  const f=new FormData(form),pw=String(f.get('password')||''),pw2=String(f.get('password2')||''),err=$('#aerr');err.textContent='';
+  if(pw.length<8){err.textContent='কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।';return}
+  if(pw!==pw2){err.textContent='দুইটি পাসওয়ার্ড মেলেনি।';return}
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;
+  try{
+    let r;try{const x=await fetch(SB_URL+'/functions/v1/admin-reset-link',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY},body:JSON.stringify({access_token:REC.at,password:pw})});r={d:await x.json().catch(()=>({}))}}catch(e){r={d:{error:'net'}}}
+    if(r.d.ok){REC=null;setDev(r.d.device);S.amode='in';S.lgstep=1;S.lgnote='পাসওয়ার্ড সেট হয়েছে। এখন সাইন ইন করুন।';renderAdmin(true);return}
+    if(r.d.error==='expired'){REC=null;S.lgnote='লিংকটির মেয়াদ শেষ। "পাসওয়ার্ড ভুলে গেছেন?" চেপে আবার চেষ্টা করুন।';renderAdmin(true);return}
+    err.textContent=lgMsg(r.d);
+  }finally{btn.disabled=false}
+}
 async function adminSignIn(form){
+  if(REC)return adminRecover(form);
   if(S.amode==='fg')return adminReset(form);
   const f=new FormData(form),em=String(f.get('email')||'').trim(),err=$('#aerr');err.textContent='';
   if(!S.sb){err.textContent='সংযোগ নেই। পরে আবার চেষ্টা করুন।';return}

@@ -503,7 +503,7 @@ const EN = {
 "অ্যাকাউন্ট তৈরি করুন":"Create account",
 "অ্যাকাউন্ট থাকলে যেকোনো ডিভাইস থেকে আপনার অর্ডার দেখতে পারবেন। অ্যাকাউন্ট না খুলেও কেনা যায়।":"With an account you can see your orders from any device. You can also buy without one.",
 "ফোন নম্বর বা ইমেইল দিয়ে সাইন ইন করুন।":"Sign in with your phone number or email.",
-"আপনার নাম (ঐচ্ছিক)":"Your name (optional)",
+"আপনার নাম *":"Your name *","আপনার নাম লিখুন।":"Enter your name.",
 "ফোন নম্বর বা Gmail":"Phone number or Gmail",
 "পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)":"Password (at least 8 characters)",
 "পাসওয়ার্ড":"Password",
@@ -1329,15 +1329,15 @@ function loginOf(id){id=String(id||'').trim();if(id.includes('@'))return id.toLo
 function openAcct(){
   const d=$('#dA'),x=`<button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button>`;
   if(S.cu){
-    d.innerHTML=`<div class="dbox">${x}<h2 style="font-size:22px;margin-bottom:6px">${T('আপনার অ্যাকাউন্ট')}</h2><p class="hint" style="margin:0 0 16px">${esc(S.cu.name||'')}${S.cu.name?' · ':''}<span class="num">${esc(S.cu.login)}</span></p><div style="display:grid;gap:10px"><button class="btn" data-act="myorders">${T('আমার অর্ডার')}</button><button class="btn sec" data-act="cout">${T('সাইন আউট')}</button></div></div>`;
+    d.innerHTML=`<div class="dbox">${x}<h2 style="font-size:22px;margin-bottom:6px">${T('আপনার অ্যাকাউন্ট')}</h2><p class="hint" style="margin:0 0 16px">${esc(S.cu.name||'')}${S.cu.name?' · ':''}<span class="num">${esc(S.cu.login)}</span></p><div style="display:grid;gap:10px"><button class="btn pri" data-act="myorders">${T('আমার অর্ডার')}</button><button class="btn sec" data-act="cout">${T('সাইন আউট')}</button></div></div>`;
   }else{
     const up=(S.cmode||'up')==='up';
     d.innerHTML=`<div class="dbox">${x}<h2 style="font-size:22px;margin-bottom:6px">${up?T('অ্যাকাউন্ট তৈরি করুন'):T('সাইন ইন')}</h2><p class="hint" style="margin:0 0 14px">${up?T('অ্যাকাউন্ট থাকলে যেকোনো ডিভাইস থেকে আপনার অর্ডার দেখতে পারবেন। অ্যাকাউন্ট না খুলেও কেনা যায়।'):T('ফোন নম্বর বা ইমেইল দিয়ে সাইন ইন করুন।')}</p>
-    <div style="display:grid;gap:12px">${up?`<label class="fld"><span>${T('আপনার নাম (ঐচ্ছিক)')}</span><input id="cNm" maxlength="80" autocomplete="name"></label>`:''}
+    <div style="display:grid;gap:12px">${up?`<label class="fld"><span>${T('আপনার নাম *')}</span><input id="cNm" maxlength="80" autocomplete="name"></label>`:''}
     <label class="fld"><span>${T('ফোন নম্বর বা Gmail')}</span><input id="cId" autocomplete="username" inputmode="email" placeholder="01XXXXXXXXX / name@gmail.com"></label>
     <label class="fld"><span>${up?T('পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)'):T('পাসওয়ার্ড')}</span><input id="cPw" type="password" autocomplete="${up?'new-password':'current-password'}" maxlength="72"></label>
     <p class="err" id="cErr" role="alert" style="color:#b91c1c;margin:0;min-height:1em">${esc(S.cerr||'')}</p>
-    <button class="btn" data-act="csubmit">${up?T('অ্যাকাউন্ট তৈরি করুন'):T('সাইন ইন')}</button>
+    <button class="btn pri" data-act="csubmit">${up?T('অ্যাকাউন্ট তৈরি করুন'):T('সাইন ইন')}</button>
     <button class="btn sec" data-act="cmode" data-m="${up?'in':'up'}">${up?T('আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন'):T('নতুন অ্যাকাউন্ট তৈরি করুন')}</button>
     ${up?'':`<p class="hint" style="margin:0">${T('পাসওয়ার্ড ভুলে গেলে WhatsApp-এ আমাদের জানান।')}</p>`}</div></div>`;
   }
@@ -1346,6 +1346,7 @@ function openAcct(){
 async function acctSubmit(btn){
   const up=(S.cmode||'up')==='up',idv=($('#cId').value||'').trim(),pw=$('#cPw').value||'',nm=up?($('#cNm').value||'').trim():'';
   const fail=m=>{S.cerr=m;const e=$('#cErr');if(e)e.textContent=m;btn.disabled=false};
+  if(up&&nm.length<2)return fail(T('আপনার নাম লিখুন।'));
   const login=loginOf(idv);
   if(!login)return fail(T('সঠিক ফোন নম্বর বা ইমেইল দিন।'));
   if(pw.length<8)return fail(T('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।'));
@@ -1355,7 +1356,7 @@ async function acctSubmit(btn){
       const ses=(await S.sb.auth.getSession()).data.session;
       const r=await fetch(SB_URL+'/functions/v1/customer-signup',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,Authorization:'Bearer '+(ses&&ses.access_token)},body:JSON.stringify({identifier:idv,password:pw,name:nm})});
       let d={};try{d=await r.json()}catch(e){}
-      if(!r.ok||!d.ok)return fail(d.error==='exists'?T('এই নম্বর বা ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন।'):d.error==='weak'?T('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।'):d.error==='id'?T('সঠিক ফোন নম্বর বা ইমেইল দিন।'):T('অ্যাকাউন্ট তৈরি করা যায়নি, আবার চেষ্টা করুন।'));
+      if(!r.ok||!d.ok)return fail(d.error==='exists'?T('এই নম্বর বা ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন।'):d.error==='weak'?T('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।'):d.error==='name'?T('আপনার নাম লিখুন।'):d.error==='id'?T('সঠিক ফোন নম্বর বা ইমেইল দিন।'):T('অ্যাকাউন্ট তৈরি করা যায়নি, আবার চেষ্টা করুন।'));
     }
     const si=await S.sb.auth.signInWithPassword({email:login,password:pw});
     if(si.error||!si.data||!si.data.session)return fail(up?T('অ্যাকাউন্ট হয়েছে, এখন সাইন ইন করুন।'):T('নম্বর/ইমেইল বা পাসওয়ার্ড ভুল।'));

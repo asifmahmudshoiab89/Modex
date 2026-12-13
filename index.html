@@ -430,7 +430,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 </div></header>
 <main id="main"></main>
 <a class="fab" id="waFab" target="_blank" rel="noopener" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 8.8c.3 2.6 2.6 5 5.4 5.6l1.3-1.5-2-1-.9.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.9-1-2z" fill="currentColor" stroke="none"/></svg></a>
-<footer><div id="footTrust"></div><div class="wrap"><div><b style="color:var(--ink);letter-spacing:.12em">MODEX</b> <span style="letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;margin-left:6px">Premium Lifestyle</span></div><div id="footR" class="fl"></div></div></footer>
+<noscript><main style="max-width:820px;margin:0 auto;padding:24px;font-family:system-ui"><h1>MyModex | Modex Premium Lifestyle</h1><p>গ্যাজেট, চার্জার, পাওয়ার ব্যাংক, অডিও, স্মার্টওয়াচ, স্মার্ট হোম ও ডিজিটাল সার্ভিস। সারা বাংলাদেশে ডেলিভারি।</p><ul><li><a href="/c/chargers/">চার্জার</a></li><li><a href="/c/cables/">ক্যাবল</a></li><li><a href="/c/power-bank/">পাওয়ার ব্যাংক</a></li><li><a href="/c/audio/">অডিও</a></li><li><a href="/c/smartwatch/">স্মার্টওয়াচ</a></li><li><a href="/c/smart-home/">স্মার্ট হোম</a></li><li><a href="/c/digital/">ডিজিটাল সার্ভিস</a></li></ul><ul><li><a href="/p/p-charger20/">২০W ফাস্ট চার্জার (Type-C)</a></li><li><a href="/p/p-charger65/">৬৫W GaN ফাস্ট চার্জার</a></li><li><a href="/p/p-car/">কার চার্জার (ডুয়াল পোর্ট)</a></li><li><a href="/p/p-cable/">Type-C ফাস্ট চার্জিং ক্যাবল (১ মিটার)</a></li><li><a href="/p/p-power10/">১০,০০০ mAh স্লিম পাওয়ার ব্যাংক</a></li><li><a href="/p/p-power/">২০,০০০ mAh পাওয়ার ব্যাংক</a></li><li><a href="/p/p-buds/">Modex Buds ওয়্যারলেস ইয়ারবাড</a></li><li><a href="/p/p-speaker/">পোর্টেবল ব্লুটুথ স্পিকার</a></li><li><a href="/p/p-watch/">Modex Fit স্মার্টওয়াচ</a></li><li><a href="/p/p-led/">স্মার্ট LED স্ট্রিপ লাইট (৫ মিটার)</a></li><li><a href="/p/p-plug/">ওয়াই-ফাই স্মার্ট প্লাগ</a></li><li><a href="/p/d-coin/">TikTok Coin রিচার্জ</a></li><li><a href="/p/d-claude/">Claude সাবস্ক্রিপশন সার্ভিস</a></li></ul><p><a href="/about/">আমাদের সম্পর্কে</a> · <a href="/delivery/">ডেলিভারি ও পেমেন্ট</a> · <a href="/contact/">যোগাযোগ</a> · <a href="/privacy/">প্রাইভেসি পলিসি</a></p></main></noscript><footer><div id="footTrust"></div><div class="wrap"><div><b style="color:var(--ink);letter-spacing:.12em">MODEX</b> <span style="letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;margin-left:6px">Premium Lifestyle</span></div><div id="footR" class="fl"></div></div></footer>
 <dialog id="dP" class="sheet"></dialog>
 <dialog id="dC" class="drawer"></dialog>
 <dialog id="dK" class="sheet"></dialog>
@@ -513,6 +513,7 @@ const visual = p=>{
 
 /* ---------- helpers ---------- */
 const EN = {
+"আমাদের সম্পর্কে":"About us","ডেলিভারি ও পেমেন্ট":"Delivery & payment","যোগাযোগ":"Contact","প্রাইভেসি পলিসি":"Privacy policy",
 "বিবরণ":"Description",
 "স্পেসিফিকেশন":"Specifications",
 "রিভিউ":"Reviews",
@@ -1403,7 +1404,7 @@ function applySettings(){
   a.hidden=!ann;$('#announceT').textContent=ann||'';
   const wa=waLink(T('হ্যালো Modex, আমার একটি প্রশ্ন আছে।'));
   {const l=T('WhatsApp-এ মেসেজ করুন');for(const id of ['waFab','waNav']){const e=$('#'+id);if(!e)continue;e.hidden=!wa;if(wa)e.href=wa;e.setAttribute('aria-label',id==='waNav'?T('সাপোর্ট'):l)}$('#waNavT').textContent=T('সাপোর্ট');fabVis()}
-  $('#footR').innerHTML=`<a href="#" data-act="policy">${T('পলিসি')}</a>`+(wa?`<a href="${esc(wa)}" target="_blank" rel="noopener">${T('WhatsApp-এ যোগাযোগ করুন')}</a>`:'')+'<span>© 2026 Modex</span>'+(S.admin?`<a href="#" data-act="admin">${T('অ্যাডমিন')}</a>`:'');
+  $('#footR').innerHTML=`<a href="#" data-act="policy">${T('পলিসি')}</a>`+`<a href="/about/">${T('আমাদের সম্পর্কে')}</a><a href="/delivery/">${T('ডেলিভারি ও পেমেন্ট')}</a><a href="/contact/">${T('যোগাযোগ')}</a><a href="/privacy/">${T('প্রাইভেসি পলিসি')}</a>`+(wa?`<a href="${esc(wa)}" target="_blank" rel="noopener">${T('WhatsApp-এ যোগাযোগ করুন')}</a>`:'')+'<span>© 2026 Modex</span>'+(S.admin?`<a href="#" data-act="admin">${T('অ্যাডমিন')}</a>`:'');
   const f=$('#faq');if(f&&S.route==='home'){const n=document.createElement('div');n.innerHTML=faqHTML();f.replaceWith(n.firstElementChild);observe()}
 }
 function paintNav(){

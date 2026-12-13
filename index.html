@@ -346,7 +346,7 @@ pre.txt{white-space:pre-wrap;text-align:left;background:var(--surface2);border-r
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
 @media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
-.stat small{color:var(--muted);display:block;font-size:12px}.stat b{font:700 24px var(--display)}
+.stat small{color:var(--muted);display:block;font-size:12px}.stat.pos b{color:#15803d}.stat.neg b{color:#b91c1c}.stat b{font:700 24px var(--display)}
 .ord{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px;min-width:0}
 .ord header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .ord .no{font:700 16px var(--display)} .ord small{color:var(--muted)}
@@ -1027,29 +1027,81 @@ async function openMy(){
 }
 
 /* ---------- admin ---------- */
+const PEND=['new','paid','processing'];
+async function loadCosts(){
+  S.pc={};S.ic={};if(!S.sb||!S.admin)return;
+  try{
+    const a=await S.sb.from('product_costs').select('*');
+    if(!a.error&&Array.isArray(a.data))a.data.forEach(r=>{S.pc[r.product_id]={c:r.cost==null?null:+r.cost,oc:r.option_costs||{}}});
+    const b=await S.sb.from('order_item_costs').select('*').limit(5000);
+    if(!b.error&&Array.isArray(b.data))b.data.forEach(r=>{S.ic[r.order_item_id]=+r.unit_cost});
+  }catch(e){}
+}
+function unitCost(i){
+  if(S.ic&&S.ic[i.iid]!=null)return S.ic[i.iid];
+  const p=S.pc&&S.pc[i.id];if(!p)return null;
+  const oc=p.oc&&p.oc[i.o];if(oc!=null&&oc!=='')return +oc;
+  return p.c==null?null:p.c;
+}
+function pcInfo(p){const c=S.pc&&S.pc[p.id]&&S.pc[p.id].c;return c!=null?' · ক্রয় '+money(c)+' · লাভ '+money(minPrice(p)-c):''}
+function stOf(o){return (S.status[o.no]||{}).s||'new'}
+function inRange(t){
+  const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+  switch(S.range){case 'today':return t>=d0;case 'week':return t>=d0-6*864e5;case 'month':return t>=new Date(n.getFullYear(),n.getMonth(),1).getTime();default:return true}
+}
+function adminDash(O){
+  const R=O.filter(o=>inRange(o.at)),by=k=>R.filter(o=>k.includes(stOf(o)));
+  const pend=by(PEND),done=by(['delivered']),canc=by(['cancelled']);
+  const sum=(a,f)=>a.reduce((x,o)=>x+f(o),0);
+  let profit=0,cover=0,unk=0;const prod={};
+  done.forEach(o=>o.items.forEach(i=>{
+    const c=unitCost(i),k=i.t+(i.o?' ('+i.o+')':'');const r=prod[k]||(prod[k]={q:0,rev:0,pf:0});
+    r.q+=i.q;r.rev+=i.pr*i.q;
+    if(c==null){unk++;return}
+    const g=(i.pr-c)*i.q;profit+=g;cover+=i.pr*i.q;r.pf+=g;
+  }));
+  const sales=sum(done,o=>o.sub),margin=cover?profit/cover*100:0,avg=done.length?sales/done.length:0;
+  const rate=done.length+canc.length?canc.length/(done.length+canc.length)*100:0;
+  const card=(l,v,sub,cls)=>`<div class="stat ${cls||''}"><small>${l}</small><b class="num">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  const rng=[['today','আজ'],['week','৭ দিন'],['month','এই মাস'],['all','সব সময়']];
+  const chips=`<div class="tabs" style="margin-bottom:14px" role="group" aria-label="সময়">${rng.map(t=>`<button data-act="orange" data-k="${t[0]}" aria-pressed="${(S.range||'all')===t[0]}">${t[1]}</button>`).join('')}</div>`;
+  const cards=`<div class="stats">${card('মোট অর্ডার',n2(R.length))}${card('পেন্ডিং',n2(pend.length),'মূল্য '+money(sum(pend,o=>o.total)))}${card('সম্পন্ন',n2(done.length))}${card('বাতিল',n2(canc.length),'মূল্য '+money(sum(canc,o=>o.total))+' · হার '+n2(rate)+'%')}</div>
+  <div class="stats">${card('মোট সেল',money(sales),'ডেলিভারি চার্জ বাদে')}${card('নেট প্রফিট',(profit<0?'−':'')+money(Math.abs(profit)),cover?'মার্জিন '+n2(margin)+'%':'ক্রয় মূল্য দেওয়া নেই',profit<0?'neg':profit>0?'pos':'')}${card('গড় অর্ডার',money(avg))}${card('ডেলিভারি চার্জ আদায়',money(sum(done,o=>o.ship)))}</div>`;
+  const note=unk?`<div class="note">${n2(unk)}টি আইটেমের ক্রয় মূল্য দেওয়া নেই, তাই নেট প্রফিটে ধরা হয়নি। "পণ্য" ট্যাবে এডিট করে "ক্রয় মূল্য" দিন।</div>`:'';
+  const top=Object.entries(prod).sort((a,b)=>b[1].rev-a[1].rev).slice(0,5);
+  const low=S.items.filter(x=>x.kind==='physical'&&x.stock!=null&&x.stock<=3&&x.active!==false);
+  const pm={bkash:0,nagad:0,cod:0};R.filter(o=>stOf(o)!=='cancelled').forEach(o=>{pm[o.pay.m]=(pm[o.pay.m]||0)+1});
+  const box=(h,b)=>`<div class="ord" style="padding:14px"><h3 style="margin:0 0 8px;font-size:15px">${h}</h3>${b}</div>`;
+  const rep=`<div class="two" style="gap:12px;margin-bottom:18px">${box('সেরা বিক্রিত পণ্য (সম্পন্ন অর্ডার)',top.length?top.map(([k,v])=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(k)} × ${n2(v.q)}</span><b class="num">${money(v.rev)}</b></div>`).join(''):'<p class="hint">এখনো কোনো সম্পন্ন অর্ডার নেই।</p>')}${box('কম স্টক সতর্কতা',low.length?low.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(x.title)}</span><b class="num">${x.stock<=0?'শেষ':n2(x.stock)+'টি বাকি'}</b></div>`).join(''):'<p class="hint">সব পণ্যের স্টক ঠিক আছে।</p>')}</div>
+  <p class="hint" style="margin:-6px 0 16px">পেমেন্ট (বাতিল বাদে): বিকাশ ${n2(pm.bkash||0)} · নগদ ${n2(pm.nagad||0)} · ক্যাশ অন ডেলিভারি ${n2(pm.cod||0)}</p>`;
+  return chips+cards+note+rep;
+}
 function allOrders(){return [...S.orders].sort((a,b)=>b.at-a.at)}
 function renderAdmin(keep){
   const m=$('#main');if(!keep)window.scrollTo(0,0);
   if(!S.ready){m.innerHTML='<div class="wrap lock"><p>লোড হচ্ছে…</p></div>';return}
   if(!S.admin){m.innerHTML=loginScreen();return}
-  const O=allOrders(),today=new Date().setHours(0,0,0,0);
-  const rev=O.filter(o=>((S.status[o.no]||{}).s)==='delivered').reduce((a,o)=>a+o.total,0);
-  const stats=`<div class="stats"><div class="stat"><small>মোট অর্ডার</small><b class="num">${n2(O.length)}</b></div><div class="stat"><small>আজকের অর্ডার</small><b class="num">${n2(O.filter(o=>o.at>=today).length)}</b></div><div class="stat"><small>নতুন (অপেক্ষমাণ)</small><b class="num">${n2(O.filter(o=>!S.status[o.no]||S.status[o.no].s==='new').length)}</b></div><div class="stat"><small>ডেলিভারড আয়</small><b class="num">${money(rev)}</b></div></div>`;
+  const O=allOrders();const stats=adminDash(O);
   let body='';
   if(S.tab==='orders')body=adminOrders(O);else if(S.tab==='products')body=adminProducts();else if(S.tab==='team')body=adminTeam();else if(S.tab==='log')body=adminLog();else body=adminSettings();
   m.innerHTML=`<div class="wrap adm"><div class="adm-top"><div><h1>অ্যাডমিন প্যানেল</h1>${S.me?`<small class="hint">${esc(S.me.name||S.me.email||'')} · ${S.me.role==='owner'?'মালিক':'অ্যাডমিন'}</small>`:''}</div><div class="ctl"><div class="tabs" role="group">${[['orders','অর্ডার'],['products','পণ্য'],['team','টিম'],['log','কার্যকলাপ'],['settings','সেটিংস']].map(t=>`<button data-act="atab" data-k="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোর</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></div></div>${S.tab==='orders'?stats:''}${S.sb?'':'<div class="note">ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না।</div>'}${body}</div>`;
 }
 function adminOrders(O){
-  const f=S.ofilter;
-  const list=O.filter(o=>f==='all'||((S.status[o.no]||{}).s||'new')===f);
-  const chips=`<div class="tabs" style="margin-bottom:14px" role="group">${[['all','সব'],...Object.entries(STAT)].map(t=>`<button data-act="of" data-k="${t[0]}" aria-pressed="${f===t[0]}">${t[1]}</button>`).join('')}</div>`;
+  const f=S.ofilter||'all',q=String(S.oq||'').trim().toLowerCase(),R=O.filter(o=>inRange(o.at));
+  const cnt=ks=>R.filter(o=>ks.includes(stOf(o))).length;
+  const list=R.filter(o=>{const st=stOf(o);
+    if(f==='pending'?!PEND.includes(st):(f!=='all'&&st!==f))return false;
+    return !q||[o.no,o.c.n,o.c.ph].some(x=>String(x||'').toLowerCase().includes(q))});
+  const main=[['all','সব',R.length],['pending','পেন্ডিং',cnt(PEND)],['delivered','সম্পন্ন',cnt(['delivered'])],['cancelled','বাতিল',cnt(['cancelled'])]];
+  const inPend=f==='pending'||PEND.includes(f);
+  const chips=`<div class="tabs" style="margin-bottom:10px" role="group">${main.map(t=>`<button data-act="of" data-k="${t[0]}" aria-pressed="${t[0]==='pending'?inPend:f===t[0]}">${t[1]} (${n2(t[2])})</button>`).join('')}</div>${inPend?`<div class="tabs" style="margin-bottom:10px" role="group">${[['pending','সব পেন্ডিং',cnt(PEND)],['new','নতুন',cnt(['new'])],['paid','পেমেন্ট যাচাই',cnt(['paid'])],['processing','প্রসেসিং',cnt(['processing'])]].map(t=>`<button data-act="of" data-k="${t[0]}" aria-pressed="${f===t[0]}">${t[1]} (${n2(t[2])})</button>`).join('')}</div>`:''}<label class="fld" style="max-width:360px;margin-bottom:14px"><span>খুঁজুন (অর্ডার নম্বর, নাম বা ফোন)</span><input type="search" data-act-change="osearch" value="${esc(S.oq||'')}"></label>`;
   if(!list.length)return chips+'<div class="empty" style="padding:40px 0">কোনো অর্ডার নেই। কাস্টমার অর্ডার দিলে এখানে দেখা যাবে।</div>';
   return chips+`<div class="olist">${list.map(o=>{const st=(S.status[o.no]||{}).s||'new';return `<article class="ord"><header><div><span class="no">${esc(o.no)}</span><br><small>${dt(o.at)}</small></div><div class="ctl"><span class="st ${st}">${STAT[st]}</span><select data-act-change="status" data-no="${esc(o.no)}" aria-label="স্ট্যাটাস">${Object.entries(STAT).map(([k,v])=>`<option value="${k}"${k===st?' selected':''}>${v}</option>`).join('')}</select></div></header>
   <div class="cols"><dl><dt>কাস্টমার</dt><dd>${esc(o.c.n)}<br>${esc(o.c.ph)} <button class="rm" data-act="copytxt" data-t="${esc(o.c.ph)}">কপি</button>${o.c.em?'<br>'+esc(o.c.em):''}</dd>${o.c.ad?`<dt>ঠিকানা (${o.c.area==='out'?'ঢাকার বাইরে':'ঢাকা'})</dt><dd>${esc(o.c.ad)}</dd>`:''}${o.note?`<dt>নোট</dt><dd>${esc(o.note)}</dd>`:''}</dl>
   <dl><dt>আইটেম</dt><dd>${o.items.map(i=>`${esc(i.t)}${i.o?' ('+esc(i.o)+')':''} × ${n2(i.q)} = ${money(i.pr*i.q)}`).join('<br>')}</dd>${o.fl.length?`<dt>কাস্টমারের তথ্য</dt><dd>${o.fl.map(f=>`${esc(f.l)}: <b>${esc(f.v)}</b>`).join('<br>')}</dd>`:''}<dt>পেমেন্ট</dt><dd>${o.pay.m==='bkash'?'বিকাশ':o.pay.m==='nagad'?'নগদ':'ক্যাশ অন ডেলিভারি'}${o.pay.trx?` · TrxID <b>${esc(o.pay.trx)}</b> · ${esc(o.pay.from)}`:''}<br><b class="num">মোট ${money(o.total)}</b></dd></dl></div></article>`}).join('')}</div>`;
 }
 function adminProducts(){
-  return `<div class="ctl" style="margin-bottom:14px;justify-content:space-between"><span class="hint">${n2(S.items.length)}টি পণ্য${S.fromDb?'':' · ডেমো তালিকা (প্রথম সেভে ডাটাবেসে যাবে)'}</span><button class="btn pri sm" data-act="pnew">${ui('plus',16)}নতুন পণ্য</button></div><div class="plist">${S.items.map(p=>`<div class="prow">${visual(p)}<div style="min-width:0"><h4>${esc(p.title)}</h4><small>${kindLabel(p.kind)} · ${money(minPrice(p))}${p.kind==='physical'&&p.stock!=null?' · স্টক '+n2(p.stock):''}${p.active===false?' · লুকানো':''}</small></div><div class="acts"><button class="btn sec sm" data-act="pedit" data-id="${esc(p.id)}">এডিট</button><button class="btn sec sm" data-act="ptoggle" data-id="${esc(p.id)}">${p.active===false?'দেখান':'লুকান'}</button><button class="btn sec sm" data-act="pdel" data-id="${esc(p.id)}">মুছুন</button></div></div>`).join('')}</div>`;
+  return `<div class="ctl" style="margin-bottom:14px;justify-content:space-between"><span class="hint">${n2(S.items.length)}টি পণ্য${S.fromDb?'':' · ডেমো তালিকা (প্রথম সেভে ডাটাবেসে যাবে)'}</span><button class="btn pri sm" data-act="pnew">${ui('plus',16)}নতুন পণ্য</button></div><div class="plist">${S.items.map(p=>`<div class="prow">${visual(p)}<div style="min-width:0"><h4>${esc(p.title)}</h4><small>${kindLabel(p.kind)} · ${money(minPrice(p))}${pcInfo(p)}${p.kind==='physical'&&p.stock!=null?' · স্টক '+n2(p.stock):''}${p.active===false?' · লুকানো':''}</small></div><div class="acts"><button class="btn sec sm" data-act="pedit" data-id="${esc(p.id)}">এডিট</button><button class="btn sec sm" data-act="ptoggle" data-id="${esc(p.id)}">${p.active===false?'দেখান':'লুকান'}</button><button class="btn sec sm" data-act="pdel" data-id="${esc(p.id)}">মুছুন</button></div></div>`).join('')}</div>`;
 }
 function adminSettings(){
   const s=S.st;
@@ -1084,7 +1136,8 @@ function openEdit(id){
    <label class="fld"><span>ছোট বিবরণ</span><input name="short" value="${v('short')}" maxlength="140"></label>
    <label class="fld"><span>পূর্ণ বিবরণ</span><textarea name="desc" maxlength="800">${v('desc')}</textarea></label>
    <label class="fld"><span>ফিচার (প্রতি লাইনে একটি)</span><textarea name="features">${esc((p.features||[]).join('\n'))}</textarea></label>
-   <label class="fld"><span>অপশন/প্যাকেজ (প্রতি লাইনে: নাম | দাম)</span><textarea name="options" placeholder="৭০ কয়েন | 130">${esc((p.options||[]).map(o=>o.label+' | '+o.price).join('\n'))}</textarea></label>
+   <label class="fld"><span>ক্রয় মূল্য (৳, প্রতি ইউনিট, শুধু অ্যাডমিন দেখবে, ঐচ্ছিক)</span><input name="cost" inputmode="numeric" value="${(S.pc&&S.pc[p.id]&&S.pc[p.id].c!=null)?esc(S.pc[p.id].c):''}"></label>
+   <label class="fld"><span>অপশন/প্যাকেজ (প্রতি লাইনে: নাম | দাম | ক্রয় মূল্য-ঐচ্ছিক)</span><textarea name="options" placeholder="৭০ কয়েন | 130 | 110">${esc((p.options||[]).map(o=>{const oc=S.pc&&S.pc[p.id]&&S.pc[p.id].oc&&S.pc[p.id].oc[o.label];return o.label+' | '+o.price+(oc!=null&&oc!==''?' | '+oc:'')}).join('\n'))}</textarea></label>
    <label class="fld"><span>কাস্টমারের কাছে যা জানতে চান (ডিজিটালের জন্য, প্রতি লাইনে একটি; ঐচ্ছিক হলে শেষে ? দিন)</span><textarea name="fields" placeholder="TikTok ইউজারনেম">${esc((p.fields||[]).map(f=>f.label+(f.req?'':'?')).join('\n'))}</textarea></label>
    <label class="fld"><span>কাস্টমারকে নোট (যেমন নিরাপত্তার কথা)</span><input name="note" value="${v('note')}" maxlength="200"></label>
    <fieldset class="fs" style="border:1px solid var(--line);border-radius:14px;padding:14px"><legend>English (ঐচ্ছিক, ইংরেজি সাইটের জন্য)</legend>
@@ -1119,7 +1172,9 @@ async function submitProduct(form){
   const f=new FormData(form),err=$('#perr');err.textContent='';
   const title=String(f.get('title')||'').trim();if(!title){err.textContent='নাম লিখুন।';return}
   const num=k=>{const d=digits(f.get(k));return d?parseInt(d,10):0};
-  const options=String(f.get('options')||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [a,...b]=l.split('|');return {label:a.trim(),price:parseInt(digits(b.join('')),10)||0}}).filter(o=>o.label&&o.price>0).slice(0,12);
+  const optCosts={};
+  const options=String(f.get('options')||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [a,pr,co]=l.split('|');const label=(a||'').trim(),cd=digits(co);if(label&&cd!=='')optCosts[label]=parseInt(cd,10);return {label,price:parseInt(digits(pr),10)||0}}).filter(o=>o.label&&o.price>0).slice(0,12);
+  const costD=digits(f.get('cost')),costV=costD===''?null:parseInt(costD,10);
   let price=num('price');if(options.length)price=options[0].price;
   if(price<=0){err.textContent='সঠিক দাম দিন।';return}
   const fields=String(f.get('fields')||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,6).map((l,i)=>{const o=l.endsWith('?');return {k:'f'+i,label:(o?l.slice(0,-1):l).trim(),ph:'',req:!o}});
@@ -1130,7 +1185,14 @@ async function submitProduct(form){
   const oen=old.en||{};
   item.en={...oen,title:String(f.get('en_title')||'').trim(),cat:String(f.get('en_cat')||'').trim(),badge:String(f.get('en_badge')||'').trim(),short:String(f.get('en_short')||'').trim(),desc:String(f.get('en_desc')||'').trim(),note:String(f.get('en_note')||'').trim(),features:ln2('en_features').slice(0,10),options:ln2('en_options').slice(0,12),fields:ln2('en_fields').slice(0,6)};
   const items=S.editId?S.items.map(x=>x.id===S.editId?item:x):[...S.items,item];
-  if(await saveItems(items,'পণ্য সেভ হয়েছে')){$('#dE').close();renderAdmin()}
+  if(await saveItems(items,'পণ্য সেভ হয়েছে')){
+    try{
+      const live={};options.forEach(o=>{if(optCosts[o.label]!=null)live[o.label]=optCosts[o.label]});
+      if(costV==null&&!Object.keys(live).length)await S.sb.from('product_costs').delete().eq('product_id',item.id);
+      else await S.sb.from('product_costs').upsert({product_id:item.id,cost:costV,option_costs:live,updated_at:new Date().toISOString()});
+      await loadCosts();
+    }catch(e){toast('ক্রয় মূল্য সেভ করা যায়নি')}
+    $('#dE').close();renderAdmin()}
 }
 
 /* ---------- settings + live data ---------- */
@@ -1195,7 +1257,7 @@ function itemToRow(p){
 function mapOrder(r){
   const it=r.order_items||[];
   return {no:r.order_no,uid:r.user_id,at:Date.parse(r.created_at),st:r.status==='pending'?'new':r.status,
-    items:it.map(i=>{const p=S.items.find(x=>x.id===i.product_id)||{};const oi=p.options?p.options.findIndex(o=>o.label===i.option_name):-1;return {id:i.product_id,t:i.title,te:(p.en&&p.en.title)||'',o:i.option_name||'',oe:(oi>=0&&p.en&&p.en.options&&p.en.options[oi])||'',q:i.qty,pr:+i.unit_price,k:p.kind||''}}),
+    items:it.map(i=>{const p=S.items.find(x=>x.id===i.product_id)||{};const oi=p.options?p.options.findIndex(o=>o.label===i.option_name):-1;return {iid:i.id,id:i.product_id,t:i.title,te:(p.en&&p.en.title)||'',o:i.option_name||'',oe:(oi>=0&&p.en&&p.en.options&&p.en.options[oi])||'',q:i.qty,pr:+i.unit_price,k:p.kind||''}}),
     sub:+r.subtotal,ship:+r.delivery_fee,total:+r.total,
     c:{n:r.customer_name,ph:r.phone,em:r.email||'',ad:r.address||'',area:r.area==='outside'?'out':'dhaka'},
     fl:it.flatMap(i=>Object.entries(i.details||{}).map(([l,v])=>({i:i.title,l,ie:'',le:'',v}))),
@@ -1229,11 +1291,11 @@ async function loadSettings(){
 }
 async function loadOrders(){
   if(!S.sb||!S.uid)return;
-  const r=await S.sb.from('orders').select('*, order_items(*)').order('created_at',{ascending:false}).limit(300);
+  const r=await S.sb.from('orders').select('*, order_items(*)').order('created_at',{ascending:false}).limit(1000);
   if(r.error||!Array.isArray(r.data))return;
   const all=r.data.map(mapOrder);
   S.my=all.filter(o=>o.uid===S.uid);
-  if(S.admin){S.orders=all;S.status={};all.forEach(o=>{S.status[o.no]={s:o.st}})}
+  if(S.admin){S.orders=all;S.status={};all.forEach(o=>{S.status[o.no]={s:o.st}});await loadCosts()}
 }
 function orderErr(msg){
   if(/out of stock/i.test(msg))return T('দুঃখিত, একটি পণ্যের স্টক শেষ। কার্ট দেখে আবার চেষ্টা করুন।');
@@ -1437,6 +1499,7 @@ document.addEventListener('click',async e=>{
      const ses=(await S.sb.auth.getSession()).data.session;const r=await afn('remove',{user_id:el.dataset.id},ses&&ses.access_token);
      toast(r.d.ok?'অ্যাডমিন সরানো হয়েছে':'সরানো যায়নি');await loadTeam();renderAdmin(true);break}
    case 'of':S.ofilter=el.dataset.k;renderAdmin();break;
+   case 'orange':S.range=el.dataset.k;renderAdmin(true);break;
    case 'pnew':openEdit(null);break;
    case 'pedit':openEdit(el.dataset.id);break;
    case 'ptoggle':{const items=S.items.map(x=>x.id===el.dataset.id?{...x,active:x.active===false}:x);if(await saveItems(items,'আপডেট হয়েছে'))renderAdmin();break}
@@ -1453,6 +1516,7 @@ document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='sort'){S.f.sort=t.value;renderGrid()}
   else if(t.name==='pm'||t.name==='area'){paintPayInfo();paintSum()}
+  else if(t.dataset&&t.dataset.actChange==='osearch'){S.oq=t.value;renderAdmin(true)}
   else if(t.dataset&&t.dataset.actChange==='status'){
     const v=t.value==='new'?'pending':t.value;
     const r=await S.sb.from('orders').update({status:v}).eq('order_no',t.dataset.no);

@@ -406,6 +406,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
   <nav class="links" aria-label=""></nav>
   <span class="sp"></span>
   <div class="lang" id="lang" role="group"><button data-act="lang" data-l="bn" aria-pressed="true">বাং</button><button data-act="lang" data-l="en" aria-pressed="false">EN</button></div>
+  <button class="ibtn" id="btnAcct" data-act="acct"></button>
   <button class="ibtn" id="btnOrders" data-act="myorders" hidden></button>
   <button class="ibtn admn" id="btnAdmin" data-act="admin" hidden></button>
   <button class="ibtn" data-act="theme" id="btnTheme" aria-label="থিম বদলান"></button>
@@ -419,6 +420,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 <dialog id="dC" class="drawer"></dialog>
 <dialog id="dK" class="sheet"></dialog>
 <dialog id="dM" class="sheet narrow"></dialog>
+<dialog id="dA" class="sheet narrow"></dialog>
 <dialog id="dE" class="sheet narrow"></dialog>
 <dialog id="dL" class="sheet narrow"></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -484,6 +486,7 @@ const UI = {
  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
  pkg:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'
 };
 const ui = (k,s=20)=>`<svg class="ui" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI[k]||''}</svg>`;
@@ -495,6 +498,28 @@ const visual = p=>{
 
 /* ---------- helpers ---------- */
 const EN = {
+"অ্যাকাউন্ট":"Account",
+"আপনার অ্যাকাউন্ট":"Your account",
+"অ্যাকাউন্ট তৈরি করুন":"Create account",
+"অ্যাকাউন্ট থাকলে যেকোনো ডিভাইস থেকে আপনার অর্ডার দেখতে পারবেন। অ্যাকাউন্ট না খুলেও কেনা যায়।":"With an account you can see your orders from any device. You can also buy without one.",
+"ফোন নম্বর বা ইমেইল দিয়ে সাইন ইন করুন।":"Sign in with your phone number or email.",
+"আপনার নাম (ঐচ্ছিক)":"Your name (optional)",
+"ফোন নম্বর বা Gmail":"Phone number or Gmail",
+"পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)":"Password (at least 8 characters)",
+"পাসওয়ার্ড":"Password",
+"আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন":"Already have an account? Sign in",
+"নতুন অ্যাকাউন্ট তৈরি করুন":"Create a new account",
+"পাসওয়ার্ড ভুলে গেলে WhatsApp-এ আমাদের জানান।":"If you forgot your password, message us on WhatsApp.",
+"সঠিক ফোন নম্বর বা ইমেইল দিন।":"Enter a valid phone number or email.",
+"পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।":"Password must be at least 8 characters.",
+"এই নম্বর বা ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন।":"An account already exists for this number or email. Please sign in.",
+"অ্যাকাউন্ট তৈরি করা যায়নি, আবার চেষ্টা করুন।":"Could not create the account. Please try again.",
+"অ্যাকাউন্ট হয়েছে, এখন সাইন ইন করুন।":"Account created. Please sign in now.",
+"নম্বর/ইমেইল বা পাসওয়ার্ড ভুল।":"Wrong number/email or password.",
+"অ্যাকাউন্ট তৈরি হয়েছে":"Account created",
+"সাইন ইন হয়েছে":"Signed in",
+"সাইন আউট হয়েছে":"Signed out",
+"আবার চেষ্টা করুন।":"Please try again.",
 "অর্ডার নিশ্চিত করতে অগ্রিম {a} বিকাশ বা নগদে {sm} করুন:":"To confirm your order, send an advance of {a} by bKash or Nagad ({sm}):",
 "বাকি {r} পণ্য হাতে পেয়ে দিন।":"Pay the remaining {r} when you receive the product.",
 "শপ":"Shop",
@@ -1260,6 +1285,7 @@ function applySettings(){
 function paintNav(){
   $('#btnAdmin').hidden=!S.admin;$('#btnAdmin').innerHTML=ui('gear',18)+'<span class="lbl">'+T('অ্যাডমিন')+'</span>';$('#btnAdmin').setAttribute('aria-label',T('অ্যাডমিন'));
   $('#btnOrders').hidden=!(S.sb&&S.uid);$('#btnOrders').innerHTML=ui('list',18)+'<span class="lbl">'+T('আমার অর্ডার')+'</span>';$('#btnOrders').setAttribute('aria-label',T('আমার অর্ডার'));
+  {const b=$('#btnAcct');b.hidden=!!S.admin;const l=S.cu?(S.cu.name||T('অ্যাকাউন্ট')):T('অ্যাকাউন্ট');b.innerHTML=ui('user',18)+'<span class="lbl">'+esc(l)+'</span>';b.setAttribute('aria-label',T('অ্যাকাউন্ট'))}
   $('#cartIc').innerHTML=ui('cart',22);$('#cartLbl').textContent=T('কার্ট');
 }
 function route(){
@@ -1295,8 +1321,55 @@ async function initBackend(){
   S.sb=window.supabase.createClient(SB_URL,SB_KEY);
   let {data}=await S.sb.auth.getSession(),ses=data&&data.session;
   if(!ses){try{const r=await S.sb.auth.signInAnonymously();ses=r.data&&r.data.session}catch(e){}}
-  S.uid=ses?ses.user.id:null;S.anon=ses?!!ses.user.is_anonymous:true;
+  S.uid=ses?ses.user.id:null;S.anon=ses?!!ses.user.is_anonymous:true;setCu(ses&&ses.user);
   await checkAdmin();
+}
+function setCu(u){const m=u&&!u.is_anonymous&&u.user_metadata;S.cu=m&&m.kind?{name:m.name||'',kind:m.kind,login:m.kind==='phone'?(m.phone||''):(u.email||'')}:null}
+function loginOf(id){id=String(id||'').trim();if(id.includes('@'))return id.toLowerCase();let d=digits(id);if(d.length===13&&d.startsWith('88'))d=d.slice(2);return PH_RE.test(d)?'p'+d+'@phone.mymodex.com':''}
+function openAcct(){
+  const d=$('#dA'),x=`<button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button>`;
+  if(S.cu){
+    d.innerHTML=`<div class="dbox">${x}<h2 style="font-size:22px;margin-bottom:6px">${T('আপনার অ্যাকাউন্ট')}</h2><p class="hint" style="margin:0 0 16px">${esc(S.cu.name||'')}${S.cu.name?' · ':''}<span class="num">${esc(S.cu.login)}</span></p><div style="display:grid;gap:10px"><button class="btn" data-act="myorders">${T('আমার অর্ডার')}</button><button class="btn sec" data-act="cout">${T('সাইন আউট')}</button></div></div>`;
+  }else{
+    const up=(S.cmode||'up')==='up';
+    d.innerHTML=`<div class="dbox">${x}<h2 style="font-size:22px;margin-bottom:6px">${up?T('অ্যাকাউন্ট তৈরি করুন'):T('সাইন ইন')}</h2><p class="hint" style="margin:0 0 14px">${up?T('অ্যাকাউন্ট থাকলে যেকোনো ডিভাইস থেকে আপনার অর্ডার দেখতে পারবেন। অ্যাকাউন্ট না খুলেও কেনা যায়।'):T('ফোন নম্বর বা ইমেইল দিয়ে সাইন ইন করুন।')}</p>
+    <div style="display:grid;gap:12px">${up?`<label class="fld"><span>${T('আপনার নাম (ঐচ্ছিক)')}</span><input id="cNm" maxlength="80" autocomplete="name"></label>`:''}
+    <label class="fld"><span>${T('ফোন নম্বর বা Gmail')}</span><input id="cId" autocomplete="username" inputmode="email" placeholder="01XXXXXXXXX / name@gmail.com"></label>
+    <label class="fld"><span>${up?T('পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)'):T('পাসওয়ার্ড')}</span><input id="cPw" type="password" autocomplete="${up?'new-password':'current-password'}" maxlength="72"></label>
+    <p class="err" id="cErr" role="alert" style="color:#b91c1c;margin:0;min-height:1em">${esc(S.cerr||'')}</p>
+    <button class="btn" data-act="csubmit">${up?T('অ্যাকাউন্ট তৈরি করুন'):T('সাইন ইন')}</button>
+    <button class="btn sec" data-act="cmode" data-m="${up?'in':'up'}">${up?T('আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন'):T('নতুন অ্যাকাউন্ট তৈরি করুন')}</button>
+    ${up?'':`<p class="hint" style="margin:0">${T('পাসওয়ার্ড ভুলে গেলে WhatsApp-এ আমাদের জানান।')}</p>`}</div></div>`;
+  }
+  if(!d.open)d.showModal();
+}
+async function acctSubmit(btn){
+  const up=(S.cmode||'up')==='up',idv=($('#cId').value||'').trim(),pw=$('#cPw').value||'',nm=up?($('#cNm').value||'').trim():'';
+  const fail=m=>{S.cerr=m;const e=$('#cErr');if(e)e.textContent=m;btn.disabled=false};
+  const login=loginOf(idv);
+  if(!login)return fail(T('সঠিক ফোন নম্বর বা ইমেইল দিন।'));
+  if(pw.length<8)return fail(T('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।'));
+  btn.disabled=true;S.cerr='';
+  try{
+    if(up){
+      const ses=(await S.sb.auth.getSession()).data.session;
+      const r=await fetch(SB_URL+'/functions/v1/customer-signup',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,Authorization:'Bearer '+(ses&&ses.access_token)},body:JSON.stringify({identifier:idv,password:pw,name:nm})});
+      let d={};try{d=await r.json()}catch(e){}
+      if(!r.ok||!d.ok)return fail(d.error==='exists'?T('এই নম্বর বা ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন।'):d.error==='weak'?T('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।'):d.error==='id'?T('সঠিক ফোন নম্বর বা ইমেইল দিন।'):T('অ্যাকাউন্ট তৈরি করা যায়নি, আবার চেষ্টা করুন।'));
+    }
+    const si=await S.sb.auth.signInWithPassword({email:login,password:pw});
+    if(si.error||!si.data||!si.data.session)return fail(up?T('অ্যাকাউন্ট হয়েছে, এখন সাইন ইন করুন।'):T('নম্বর/ইমেইল বা পাসওয়ার্ড ভুল।'));
+    const u=si.data.session.user;S.uid=u.id;S.anon=false;setCu(u);S.my=[];
+    await checkAdmin();await loadOrders();paintNav();
+    $('#dA').close();toast(up?T('অ্যাকাউন্ট তৈরি হয়েছে'):T('সাইন ইন হয়েছে'));
+  }catch(e){fail(T('আবার চেষ্টা করুন।'))}
+  btn.disabled=false;
+}
+async function acctOut(){
+  try{await S.sb.auth.signOut()}catch(e){}
+  S.cu=null;S.my=[];S.orders=[];S.admin=false;S.me=null;S.uid=null;S.anon=true;
+  try{const r=await S.sb.auth.signInAnonymously();if(r.data&&r.data.session)S.uid=r.data.session.user.id}catch(e){}
+  paintNav();$('#dA').close();toast(T('সাইন আউট হয়েছে'));
 }
 async function checkAdmin(){
   S.admin=false;S.me=null;if(!S.sb||!S.uid||S.anon)return;
@@ -1482,6 +1555,7 @@ function watch(){
 }
 
 /* ---------- events ---------- */
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('#dA')&&/INPUT/.test(e.target.tagName)){const b=$('#dA [data-act="csubmit"]');if(b)b.click()}});
 document.addEventListener('click',async e=>{
   const dlg=e.target;if(dlg instanceof HTMLDialogElement&&dlg.open){dlg.close();return}
   const el=e.target.closest('[data-act]');if(!el)return;
@@ -1510,7 +1584,11 @@ document.addEventListener('click',async e=>{
    case 'crm':cartRemove(el.dataset.k);break;
    case 'checkout':openCheckout();break;
    case 'copytxt':copy(el.dataset.t);break;
-   case 'myorders':openMy();break;
+   case 'myorders':if($('#dA').open)$('#dA').close();openMy();break;
+   case 'acct':S.cerr='';openAcct();break;
+   case 'cmode':S.cmode=el.dataset.m;S.cerr='';openAcct();break;
+   case 'csubmit':acctSubmit(el);break;
+   case 'cout':acctOut();break;
    case 'policy':openPolicy();break;
    case 'asignout':adminSignOut();break;
    case 'amodefg':S.amode='fg';S.fgstep=1;S.fgemail='';renderAdmin(true);break;

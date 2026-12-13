@@ -1245,31 +1245,24 @@ function openEdit(id){
   const p=id?S.items.find(x=>x.id===id):{kind:'physical',section:'gadget',active:true,hue:20,art:'box',options:[],features:[],fields:[],stock:10};
   if(!p)return;
   S.editId=id||null;S.editImg=p.image||'';
-  const v=(k)=>esc(p[k]==null?'':p[k]);
   const en=p.en||{};
+  const v=(k)=>esc((en[k]!=null&&en[k]!=='')?en[k]:(p[k]==null?'':p[k]));
+  const enArr=(k,base)=>(en[k]&&en[k].length?en[k]:base);
   $('#dE').innerHTML=`<div class="dbox"><button class="dx" data-act="close" aria-label="বন্ধ করুন">${ui('x',18)}</button><h2 style="font-size:22px;margin-bottom:16px">${id?'পণ্য এডিট':'নতুন পণ্য'}</h2>
   <form id="pf" class="fs" novalidate>
-   <label class="fld"><span>নাম *</span><input name="title" value="${v('title')}" maxlength="120" required></label>
-   <div class="two"><label class="fld"><span>বিভাগ</span><select name="section">${SECS.map(x=>`<option value="${x[0]}"${secOf(p)===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select></label><label class="fld"><span>ক্যাটাগরি</span><input name="cat" value="${v('cat')}" maxlength="40"></label>
+   <p class="hint" style="margin:0 0 10px">সব তথ্য শুধু ইংরেজিতে লিখুন। সেভ করার সময় বাংলা নিজে থেকে অনুবাদ হয়ে যাবে।</p>
+   <label class="fld"><span>Name (English) *</span><input name="title" value="${v('title')}" maxlength="120" required></label>
+   <div class="two"><label class="fld"><span>Section</span><select name="section">${SECS.map(x=>`<option value="${x[0]}"${secOf(p)===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select></label><label class="fld"><span>Category</span><input name="cat" value="${v('cat')}" maxlength="40"></label>
    <label class="fld"><span>দাম (৳) *</span><input name="price" inputmode="numeric" value="${v('price')}"></label><label class="fld"><span>আগের দাম (৳, ঐচ্ছিক)</span><input name="old" inputmode="numeric" value="${+p.old?p.old:''}"></label>
-   <label class="fld"><span>স্টক (ফিজিক্যাল)</span><input name="stock" inputmode="numeric" value="${p.stock==null?'':esc(p.stock)}"></label><label class="fld"><span>ব্যাজ (ঐচ্ছিক)</span><input name="badge" value="${v('badge')}" maxlength="20"></label></div>
-   <label class="fld"><span>ছোট বিবরণ</span><input name="short" value="${v('short')}" maxlength="140"></label>
-   <label class="fld"><span>পূর্ণ বিবরণ</span><textarea name="desc" maxlength="800">${v('desc')}</textarea></label>
-   <label class="fld"><span>ফিচার (প্রতি লাইনে একটি)</span><textarea name="features">${esc((p.features||[]).join('\n'))}</textarea></label>
-   <label class="fld"><span>স্পেসিফিকেশন (প্রতি লাইনে: নাম | মান, যেমন ব্র্যান্ড | BOYA)</span><textarea name="specs" rows="5">${esc((p.specs||[]).map(x=>x.k+' | '+x.v).join('\n'))}</textarea></label>
+   <label class="fld"><span>স্টক (ফিজিক্যাল)</span><input name="stock" inputmode="numeric" value="${p.stock==null?'':esc(p.stock)}"></label><label class="fld"><span>Badge (optional)</span><input name="badge" value="${v('badge')}" maxlength="20"></label></div>
+   <label class="fld"><span>Short description</span><input name="short" value="${v('short')}" maxlength="140"></label>
+   <label class="fld"><span>Full description</span><textarea name="desc" maxlength="800">${v('desc')}</textarea></label>
+   <label class="fld"><span>Features (one per line)</span><textarea name="features">${esc(enArr('features',p.features||[]).join('\n'))}</textarea></label>
+   <label class="fld"><span>Specifications (one per line: name | value, e.g. Brand | BOYA)</span><textarea name="specs" rows="5">${esc((p.specs||[]).map(x=>x.k+' | '+x.v).join('\n'))}</textarea></label>
    <label class="fld"><span>ক্রয় মূল্য (৳, প্রতি ইউনিট, শুধু অ্যাডমিন দেখবে, ঐচ্ছিক)</span><input name="cost" inputmode="numeric" value="${(S.pc&&S.pc[p.id]&&S.pc[p.id].c!=null)?esc(S.pc[p.id].c):''}"></label>
-   <label class="fld"><span>অপশন/প্যাকেজ (প্রতি লাইনে: নাম | দাম | ক্রয় মূল্য-ঐচ্ছিক)</span><textarea name="options" placeholder="৭০ কয়েন | 130 | 110">${esc((p.options||[]).map(o=>{const oc=S.pc&&S.pc[p.id]&&S.pc[p.id].oc&&S.pc[p.id].oc[o.label];return o.label+' | '+o.price+(oc!=null&&oc!==''?' | '+oc:'')}).join('\n'))}</textarea></label>
-   <label class="fld"><span>কাস্টমারের কাছে যা জানতে চান (ডিজিটালের জন্য, প্রতি লাইনে একটি; ঐচ্ছিক হলে শেষে ? দিন)</span><textarea name="fields" placeholder="TikTok ইউজারনেম">${esc((p.fields||[]).map(f=>f.label+(f.req?'':'?')).join('\n'))}</textarea></label>
-   <label class="fld"><span>কাস্টমারকে নোট (যেমন নিরাপত্তার কথা)</span><input name="note" value="${v('note')}" maxlength="200"></label>
-   <fieldset class="fs" style="border:1px solid var(--line);border-radius:14px;padding:14px"><legend>English (ঐচ্ছিক, ইংরেজি সাইটের জন্য)</legend>
-   <label class="fld"><span>Title</span><input name="en_title" value="${esc(en.title||'')}" maxlength="120"></label>
-   <div class="two"><label class="fld"><span>Category</span><input name="en_cat" value="${esc(en.cat||'')}" maxlength="40"></label><label class="fld"><span>Badge</span><input name="en_badge" value="${esc(en.badge||'')}" maxlength="20"></label></div>
-   <label class="fld"><span>Short description</span><input name="en_short" value="${esc(en.short||'')}" maxlength="140"></label>
-   <label class="fld"><span>Full description</span><textarea name="en_desc" maxlength="800">${esc(en.desc||'')}</textarea></label>
-   <label class="fld"><span>Features (one per line, same order)</span><textarea name="en_features">${esc((en.features||[]).join('\n'))}</textarea></label>
-   <label class="fld"><span>Option labels (one per line, same order)</span><textarea name="en_options">${esc((en.options||[]).join('\n'))}</textarea></label>
-   <label class="fld"><span>Customer info labels (one per line, same order)</span><textarea name="en_fields">${esc((en.fields||[]).join('\n'))}</textarea></label>
-   <label class="fld"><span>Customer note</span><input name="en_note" value="${esc(en.note||'')}" maxlength="200"></label></fieldset>
+   <label class="fld"><span>Options/packages (one per line: name | price | cost price - optional)</span><textarea name="options" placeholder="70 Coins | 130 | 110">${esc((p.options||[]).map((o,i)=>{const oc=S.pc&&S.pc[p.id]&&S.pc[p.id].oc&&S.pc[p.id].oc[o.label];return ((en.options&&en.options[i])||o.label)+' | '+o.price+(oc!=null&&oc!==''?' | '+oc:'')}).join('\n'))}</textarea></label>
+   <label class="fld"><span>What to ask the customer (digital items, one per line; add ? at the end if optional)</span><textarea name="fields" placeholder="TikTok username">${esc((p.fields||[]).map((f,i)=>((en.fields&&en.fields[i])||f.label)+(f.req?'':'?')).join('\n'))}</textarea></label>
+   <label class="fld"><span>Note to customer</span><input name="note" value="${v('note')}" maxlength="200"></label>
    <div class="two"><label class="fld"><span>আইকন</span><select name="art">${Object.keys(ICONS).map(k=>`<option value="${k}"${p.art===k?' selected':''}>${k}</option>`).join('')}</select></label><label class="fld"><span>রঙ (০-৩৬০)</span><input name="hue" inputmode="numeric" value="${esc(p.hue||20)}"></label></div>
    <div class="fld"><span>ছবি (ঐচ্ছিক)</span><div class="ctl"><input type="file" id="imgf" accept="image/*" style="height:auto;padding:8px"><span class="hint" id="imgs">${S.editImg?'ছবি যুক্ত আছে':'নেই'}</span>${S.editImg?'<button type="button" class="rm" data-act="imgclr">ছবি সরান</button>':''}</div></div>
    <div class="sw"><input type="checkbox" name="feat" id="featc"${p.feat?' checked':''}><label for="featc">ফিচার্ড (আগে দেখাবে)</label></div>
@@ -1289,23 +1282,62 @@ async function saveItems(items,msg){
     await loadProducts();toast(msg||'সেভ হয়েছে');return true;
   }catch(e){toast('সেভ করা যায়নি');return false}
 }
+const trCache={};
+async function trChunk(t){
+  if(trCache[t])return trCache[t];
+  try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair=en|bn');const j=await r.json();
+    const x=j&&j.responseData&&j.responseData.translatedText;
+    if(r.ok&&x&&!j.quotaFinished&&!/MYMEMORY|INVALID|QUERY LENGTH/i.test(x)){trCache[t]=x;return x}}catch(e){}
+  return t; /* fallback: keep the English text */
+}
+async function trBn(text){
+  text=String(text||'').trim();
+  if(!text||!/[A-Za-z]/.test(text))return text;
+  const out=[];
+  for(const line of text.split('\n')){
+    const parts=line.split(/(?<=[.!?])\s+/);const chunks=[];let cur='';
+    for(const q of parts){if((cur+' '+q).trim().length>420&&cur){chunks.push(cur);cur=q}else cur=(cur+' '+q).trim()}
+    if(cur)chunks.push(cur);
+    out.push((await Promise.all(chunks.map(trChunk))).join(' '));
+  }
+  return out.join('\n');
+}
 async function submitProduct(form){
   const f=new FormData(form),err=$('#perr');err.textContent='';
   const title=String(f.get('title')||'').trim();if(!title){err.textContent='নাম লিখুন।';return}
   const num=k=>{const d=digits(f.get(k));return d?parseInt(d,10):0};
+  const old=S.items.find(x=>x.id===S.editId)||{};
+  const oen=old.en||{};
+  const btn=form.querySelector('button[type=submit]');
+  const lines=k=>String(f.get(k)||'').split('\n').map(l=>l.trim()).filter(Boolean);
+  const same=(a,b)=>(a||'')===(b||'');
+  /* unchanged English keeps the old Bangla; new/changed text is auto-translated */
+  const enOrig=(k)=>(oen[k]!=null&&oen[k]!=='')?oen[k]:old[k];
+  const tx=async(k,txt,oldBn)=>same(txt,enOrig(k))&&oldBn!=null&&oldBn!==''?oldBn:await trBn(txt);
+  if(btn){btn.disabled=true;btn.textContent='অনুবাদ হচ্ছে…'}
+  const done=()=>{if(btn){btn.disabled=false;btn.textContent='সেভ করুন'}};
+  try{
+  const eTitle=title,eCat=String(f.get('cat')||'').trim(),eBadge=String(f.get('badge')||'').trim(),eShort=String(f.get('short')||'').trim(),eDesc=String(f.get('desc')||'').trim(),eNote=String(f.get('note')||'').trim();
+  const eFeat=lines('features').slice(0,10);
+  const optRaw=lines('options').map(l=>{const [a,pr,co]=l.split('|');return {en:(a||'').trim(),price:parseInt(digits(pr),10)||0,cd:digits(co)}}).filter(o=>o.en&&o.price>0).slice(0,12);
+  const fldRaw=lines('fields').slice(0,6).map(l=>{const o=l.endsWith('?');return {en:(o?l.slice(0,-1):l).trim(),req:!o}});
+  const oldEnOpt=(i)=>old.options&&old.options[i]?((oen.options&&oen.options[i])||old.options[i].label):null;
+  const oldEnFld=(i)=>old.fields&&old.fields[i]?((oen.fields&&oen.fields[i])||old.fields[i].label):null;
+  const [bTitle,bCat,bBadge,bShort,bDesc,bNote]=await Promise.all([tx('title',eTitle,old.title),tx('cat',eCat,old.cat),tx('badge',eBadge,old.badge),tx('short',eShort,old.short),tx('desc',eDesc,old.desc),tx('note',eNote,old.note)]);
+  const oldFeatEn=(oen.features&&oen.features.length)?oen.features:old.features||[];
+  const bFeat=await Promise.all(eFeat.map(async t=>{const i=oldFeatEn.indexOf(t);return i>=0&&old.features&&old.features[i]?old.features[i]:await trBn(t)}));
   const optCosts={};
-  const options=String(f.get('options')||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [a,pr,co]=l.split('|');const label=(a||'').trim(),cd=digits(co);if(label&&cd!=='')optCosts[label]=parseInt(cd,10);return {label,price:parseInt(digits(pr),10)||0}}).filter(o=>o.label&&o.price>0).slice(0,12);
+  const options=await Promise.all(optRaw.map(async(o,i)=>{const keep=oldEnOpt(i)===o.en&&old.options[i];const label=keep?old.options[i].label:await trBn(o.en);if(label&&o.cd!=='')optCosts[label]=parseInt(o.cd,10);return {label,price:o.price}}));
+  const fields=await Promise.all(fldRaw.map(async(x,i)=>{const keep=oldEnFld(i)===x.en&&old.fields[i];return {k:'f'+i,label:keep?old.fields[i].label:await trBn(x.en),ph:'',req:x.req}}));
   const costD=digits(f.get('cost')),costV=costD===''?null:parseInt(costD,10);
   let price=num('price');if(options.length)price=options[0].price;
-  if(price<=0){err.textContent='সঠিক দাম দিন।';return}
-  const fields=String(f.get('fields')||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,6).map((l,i)=>{const o=l.endsWith('?');return {k:'f'+i,label:(o?l.slice(0,-1):l).trim(),ph:'',req:!o}});
+  if(price<=0){err.textContent='সঠিক দাম দিন।';done();return}
   const section=SECS.some(x=>x[0]===f.get('section'))?f.get('section'):'gadget';const kind=section.startsWith('digital')?'digital':'physical';
-  const old=S.items.find(x=>x.id===S.editId)||{};
-  const item={...old,id:S.editId||('p-'+Date.now().toString(36)),title,kind,section,cat:String(f.get('cat')||'').trim(),price,old:num('old'),stock:kind==='physical'?(String(f.get('stock')||'').trim()===''?null:num('stock')):null,badge:String(f.get('badge')||'').trim(),short:String(f.get('short')||'').trim(),desc:String(f.get('desc')||'').trim(),features:String(f.get('features')||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,10),options,fields,note:String(f.get('note')||'').trim(),art:String(f.get('art')||'box'),hue:Math.min(360,num('hue')),image:S.editImg||'',feat:!!f.get('feat'),active:old.active!==false};
+  const item={...old,id:S.editId||('p-'+Date.now().toString(36)),title:bTitle,kind,section,cat:bCat,price,old:num('old'),stock:kind==='physical'?(String(f.get('stock')||'').trim()===''?null:num('stock')):null,badge:bBadge,short:bShort,desc:bDesc,features:bFeat,options,fields,note:bNote,art:String(f.get('art')||'box'),hue:Math.min(360,num('hue')),image:S.editImg||'',feat:!!f.get('feat'),active:old.active!==false};
   item.specs=String(f.get('specs')||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,40).map(l=>{const i=l.indexOf('|');return i<0?null:{k:l.slice(0,i).trim().slice(0,60),v:l.slice(i+1).trim().slice(0,200)}}).filter(x=>x&&x.k&&x.v);
-  const ln2=k=>String(f.get(k)||'').split('\n').map(l=>l.trim()).filter(Boolean);
-  const oen=old.en||{};
-  item.en={...oen,title:String(f.get('en_title')||'').trim(),cat:String(f.get('en_cat')||'').trim(),badge:String(f.get('en_badge')||'').trim(),short:String(f.get('en_short')||'').trim(),desc:String(f.get('en_desc')||'').trim(),note:String(f.get('en_note')||'').trim(),features:ln2('en_features').slice(0,10),options:ln2('en_options').slice(0,12),fields:ln2('en_fields').slice(0,6)};
+  const eo=(k,v)=>(!(oen[k])&&v===old[k])?'':v; /* untouched Bangla-only text is not saved as English */
+  const ea=(k,arr,oldArr)=>(!(oen[k]&&oen[k].length)&&JSON.stringify(arr)===JSON.stringify(oldArr))?[]:arr;
+  item.en={...oen,title:eo('title',eTitle),cat:eo('cat',eCat),badge:eo('badge',eBadge),short:eo('short',eShort),desc:eo('desc',eDesc),note:eo('note',eNote),features:ea('features',eFeat,old.features||[]),options:ea('options',optRaw.map(o=>o.en),(old.options||[]).map(o=>o.label)),fields:ea('fields',fldRaw.map(x=>x.en),(old.fields||[]).map(x=>x.label))};
   const items=S.editId?S.items.map(x=>x.id===S.editId?item:x):[...S.items,item];
   if(await saveItems(items,'পণ্য সেভ হয়েছে')){
     try{
@@ -1315,6 +1347,8 @@ async function submitProduct(form){
       await loadCosts();
     }catch(e){toast('ক্রয় মূল্য সেভ করা যায়নি')}
     $('#dE').close();renderAdmin()}
+  }catch(e){toast('সেভ করা যায়নি')}
+  done();
 }
 
 /* ---------- settings + live data ---------- */

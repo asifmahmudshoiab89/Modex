@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Modex Premium Lifestyle: gadgets, chargers, power banks and digital services."><meta name="theme-color" content="#0A0A0C">
+<meta name="description" content="Modex (মাইমডেক্স): বাংলাদেশে চার্জার, পাওয়ার ব্যাংক, ইয়ারবাড, স্মার্টওয়াচ, স্মার্ট হোম গ্যাজেট এবং TikTok Coin, Claude সাবস্ক্রিপশনের মতো ডিজিটাল সার্ভিস। সারা দেশে ডেলিভারি, বিকাশ ও নগদে পেমেন্ট।">
+<link rel="canonical" href="https://mymodex.com/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Modex"><meta property="og:title" content="Modex | Premium Lifestyle"><meta property="og:description" content="গ্যাজেট, চার্জার, পাওয়ার ব্যাংক ও ডিজিটাল সার্ভিস, সারা বাংলাদেশে ডেলিভারি।"><meta property="og:url" content="https://mymodex.com/"><meta property="og:image" content="https://mymodex.com/logo.png"><meta property="og:locale" content="bn_BD">
+<meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mymodex.com/#org","name":"Modex","url":"https://mymodex.com/","logo":"https://mymodex.com/logo.png","areaServed":"BD"},{"@type":"WebSite","@id":"https://mymodex.com/#site","url":"https://mymodex.com/","name":"Modex Premium Lifestyle","inLanguage":"bn","publisher":{"@id":"https://mymodex.com/#org"}}]}</script><meta name="theme-color" content="#0A0A0C">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>html{color-scheme:light}[hidden]{display:none!important}body{margin:0}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1502,8 +1506,10 @@ async function loadProducts(){
   if(r.error||!Array.isArray(r.data)||!r.data.length)return false;
   S.items=r.data.map(rowToItem);S.fromDb=true;
   if(!S.loading&&S.route==='home')renderGrid();
+  deepOpen();
   return true;
 }
+function deepOpen(){const m=(location.hash||'').match(/^#product-(.+)$/);if(!m||S._deep===m[1])return;const p=S.items.find(x=>x.id===m[1]);if(p&&S.route==='home'){S._deep=m[1];try{openProduct(p.id)}catch(e){}}}
 async function loadSettings(){
   if(!S.sb)return;
   const r=await S.sb.from('settings').select('*').eq('id',1).maybeSingle();

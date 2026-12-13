@@ -297,6 +297,13 @@ dialog.drawer .dbox{height:100%;border-radius:0;display:flex;flex-direction:colu
 .opt{padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);font-size:14px;font-weight:500;transition:all .2s;text-align:left}
 .opt small{display:block;color:var(--muted);font-weight:400}
 .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.prate{display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;font-size:14px;color:var(--ink)}.stars{color:#E8A93A;letter-spacing:1px}
+.shipopt{margin-top:18px}.shipopt h4{margin:0 0 8px;font-size:14px}.shipg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.shipg>div{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:13px}.shipg b{font-size:13px}.shipg .num{font-weight:700;color:var(--accent)}.shipg .fr{border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--surface))}
+.ptabs{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}.ptabbar{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:16px}.ptabbar button{padding:12px 16px;font-weight:600;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}.ptabbar button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.ptxt{line-height:1.8;font-size:15px;color:var(--ink);margin:0;max-width:75ch}.spec{display:grid;gap:0;max-width:640px}.spec>div{display:flex;justify-content:space-between;gap:16px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:14px}.spec span{color:var(--muted)}.spec b{font-weight:600;text-align:right}
+.rvgrid{display:grid;gap:22px}@media (min-width:760px){.rvgrid{grid-template-columns:300px 1fr;align-items:start}}.rsum{display:grid;gap:8px}.ravg{display:grid;gap:2px;margin-bottom:4px}.ravg b{font-size:38px;line-height:1}.rbar{display:grid;grid-template-columns:34px 1fr 28px;gap:8px;align-items:center;font-size:12px}.rbar i{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;display:block}.rbar u{display:block;height:100%;background:#E8A93A;border-radius:99px}
+.rform{display:grid;gap:10px;margin-top:10px}.rform h4{margin:0}.rstars{display:flex;gap:4px}.rstars button{font-size:28px;color:var(--line);line-height:1}.rstars button.on{color:#E8A93A}
+.rv{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-bottom:12px}.rv header{display:flex;gap:10px;align-items:center}.rv header time{margin-left:auto;font-size:12px;color:var(--muted)}.rv .av{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;flex:none}.rv em{font-style:normal;font-size:11px;color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent);padding:2px 8px;border-radius:99px}.rv h5{margin:10px 0 2px;font-size:15px}.rv p{margin:4px 0 0;font-size:14px;color:var(--ink)}
 .feats{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;font-size:14px}
 .feats li{display:flex;gap:10px;align-items:flex-start}.feats .ui{color:var(--good);margin-top:2px}
 .note{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);font-size:13.5px;line-height:1.55;margin:12px 0}
@@ -502,6 +509,32 @@ const visual = p=>{
 
 /* ---------- helpers ---------- */
 const EN = {
+"বিবরণ":"Description",
+"স্পেসিফিকেশন":"Specifications",
+"রিভিউ":"Reviews",
+"এখনো কোনো বিবরণ যোগ করা হয়নি।":"No description added yet.",
+"ক্যাটাগরি":"Category",
+"ধরন":"Type",
+"{n}টি রিভিউ":"{n} reviews",
+"মোট {n}টি রিভিউ":"{n} total reviews",
+"এখনো কোনো রিভিউ নেই।":"No reviews yet.",
+"ভেরিফাইড ক্রেতা":"Verified purchase",
+"রিভিউ দিন":"Write a review",
+"রিভিউ দিতে সাইন ইন করুন":"Sign in to write a review",
+"শুধু যারা কিনে হাতে পেয়েছেন তারাই রিভিউ দিতে পারবেন।":"Only customers who bought and received this product can review it.",
+"আপনার রেটিং":"Your rating",
+"শিরোনাম (ঐচ্ছিক)":"Title (optional)",
+"আপনার মতামত (ঐচ্ছিক)":"Your feedback (optional)",
+"রিভিউ জমা দিন":"Submit review",
+"রিভিউ জমা হয়েছে। ধন্যবাদ!":"Review submitted. Thank you!",
+"রেটিং বেছে নিন।":"Please choose a rating.",
+"শুধু যারা এই পণ্য কিনে হাতে পেয়েছেন (ডেলিভারড অর্ডার) তারা রিভিউ দিতে পারবেন।":"Only customers who bought and received this product (delivered order) can review it.",
+"রিভিউ জমা দেওয়া যায়নি, আবার চেষ্টা করুন।":"Could not submit the review. Please try again.",
+"ডেলিভারি অপশন":"Delivery options",
+"ঢাকার ভেতরে":"Inside Dhaka",
+"ঢাকার বাইরে":"Outside Dhaka",
+"ফ্রি ডেলিভারি":"Free delivery",
+"{a} বা তার বেশি অর্ডারে":"On orders of {a} or more",
 "অ্যাকাউন্ট":"Account",
 "আপনার অ্যাকাউন্ট":"Your account",
 "অ্যাকাউন্ট তৈরি করুন":"Create account",
@@ -895,8 +928,54 @@ function observe(){
 /* ---------- product dialog ---------- */
 function openProduct(id){
   const p=S.items.find(x=>x.id===id);if(!p)return;
-  S.pm={id,o:p.options&&p.options.length?0:-1,q:1};
-  paintProduct();$('#dP').showModal();
+  S.pm={id,o:p.options&&p.options.length?0:-1,q:1};S.ptab='desc';S.rrate=0;S.rmsg='';
+  paintProduct();$('#dP').showModal();loadReviews(id);
+}
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const avgFmt=v=>v.toLocaleString(LANG==='en'?'en-US':'bn-BD',{minimumFractionDigits:1,maximumFractionDigits:1});
+async function loadReviews(id){
+  S.rv=S.rv||{};if(!S.sb)return;
+  try{const r=await S.sb.from('reviews').select('id,author,rating,title,body,verified,created_at').eq('product_id',id).eq('hidden',false).order('created_at',{ascending:false}).limit(100);
+    S.rv[id]=r.error?[]:(r.data||[])}catch(e){S.rv[id]=[]}
+  if(S.pm&&S.pm.id===id&&$('#dP').open){const l=$('#prate');if(l)l.outerHTML=ratingLine(id);paintPTabs()}
+}
+function rvStats(id){const a=(S.rv&&S.rv[id])||[],n=a.length,c=[0,0,0,0,0,0];a.forEach(x=>c[x.rating]++);return {n,avg:n?a.reduce((t,x)=>t+x.rating,0)/n:0,c}}
+function ratingLine(id){const st=rvStats(id);if(!st.n)return `<div id="prate"></div>`;return `<button type="button" id="prate" class="prate" data-act="ptab" data-k="rev"><span class="stars" aria-hidden="true">${starStr(Math.round(st.avg))}</span> <b class="num">${avgFmt(st.avg)}</b> <span class="num">(${T('{n}টি রিভিউ',{n:n2(st.n)})})</span></button>`}
+function shipCards(p){
+  if(p.kind!=='physical')return '';
+  const f=+S.st.freeOver||0;
+  return `<div class="shipopt"><h4>${T('ডেলিভারি অপশন')}</h4><div class="shipg"><div><b>${T('ঢাকার ভেতরে')}</b><span class="num">${money(S.st.deliveryDhaka)}</span></div><div><b>${T('ঢাকার বাইরে')}</b><span class="num">${money(S.st.deliveryOutside)}</span></div>${f?`<div class="fr"><b>${T('ফ্রি ডেলিভারি')}</b><span class="num">${T('{a} বা তার বেশি অর্ডারে',{a:money(f)})}</span></div>`:''}</div></div>`;
+}
+function ptabsHtml(p){
+  const st=rvStats(p.id),tabs=[['desc',T('বিবরণ')],['spec',T('স্পেসিফিকেশন')],['rev',T('রিভিউ')+(st.n?' ('+n2(st.n)+')':'')]];
+  return `<section class="ptabs" id="ptabs"><div class="ptabbar" role="tablist">${tabs.map(t=>`<button role="tab" data-act="ptab" data-k="${t[0]}" aria-selected="${(S.ptab||'desc')===t[0]}">${t[1]}</button>`).join('')}</div><div class="ptab">${ptabBody(p)}</div></section>`;
+}
+function ptabBody(p){
+  const t=S.ptab||'desc';
+  if(t==='desc'){const d=tp(p,'desc')||tp(p,'short')||'';return d?`<p class="ptxt">${esc(d).replace(/\n/g,'<br>')}</p>`:`<p class="hint">${T('এখনো কোনো বিবরণ যোগ করা হয়নি।')}</p>`}
+  if(t==='spec'){
+    const rows=[...(p.specs||[]).map(x=>[x.k,x.v]),[T('ক্যাটাগরি'),tp(p,'cat')||''],[T('ধরন'),kindLabel(p.kind)]].filter(r=>r[0]&&r[1]);
+    return `<div class="spec">${rows.map(r=>`<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`;
+  }
+  const st=rvStats(p.id),list=(S.rv&&S.rv[p.id])||[];
+  const bars=[5,4,3,2,1].map(n=>`<div class="rbar"><span class="num">${n2(n)} ★</span><i><u style="width:${st.n?Math.round(st.c[n]/st.n*100):0}%"></u></i><span class="num">${n2(st.c[n])}</span></div>`).join('');
+  const sum=`<div class="rsum"><div class="ravg"><b class="num">${st.n?avgFmt(st.avg):'—'}</b><span class="stars">${starStr(Math.round(st.avg))}</span><small>${T('মোট {n}টি রিভিউ',{n:n2(st.n)})}</small></div>${bars}${reviewForm(p)}</div>`;
+  const items=list.length?list.map(r=>`<article class="rv"><header><span class="av">${esc((r.author||'?').charAt(0).toUpperCase())}</span><div><b>${esc(r.author)}</b>${r.verified?` <em>${T('ভেরিফাইড ক্রেতা')}</em>`:''}<br><span class="stars" aria-label="${r.rating}">${starStr(r.rating)}</span></div><time>${dt(Date.parse(r.created_at))}</time></header>${r.title?`<h5>${esc(r.title)}</h5>`:''}${r.body?`<p>${esc(r.body).replace(/\n/g,'<br>')}</p>`:''}</article>`).join(''):`<p class="hint">${T('এখনো কোনো রিভিউ নেই।')}</p>`;
+  return `<div class="rvgrid">${sum}<div class="rvlist">${items}</div></div>`;
+}
+function reviewForm(p){
+  if(!S.cu)return `<button class="btn pri" data-act="rlogin" style="width:100%">${T('রিভিউ দিতে সাইন ইন করুন')}</button><p class="hint" style="margin:8px 0 0">${T('শুধু যারা কিনে হাতে পেয়েছেন তারাই রিভিউ দিতে পারবেন।')}</p>`;
+  return `<div class="rform"><h4>${T('রিভিউ দিন')}</h4><div class="rstars" role="group" aria-label="${T('আপনার রেটিং')}">${[1,2,3,4,5].map(n=>`<button type="button" data-act="rstar" data-n="${n}" class="${(S.rrate||0)>=n?'on':''}" aria-label="${n}">★</button>`).join('')}</div><label class="fld"><span>${T('শিরোনাম (ঐচ্ছিক)')}</span><input id="rvT" maxlength="100"></label><label class="fld"><span>${T('আপনার মতামত (ঐচ্ছিক)')}</span><textarea id="rvB" rows="3" maxlength="1000"></textarea></label><p class="err" id="rvErr" role="alert" style="color:#b91c1c;margin:0;min-height:1em">${esc(S.rmsg||'')}</p><button class="btn pri" data-act="rsubmit" style="width:100%">${T('রিভিউ জমা দিন')}</button></div>`;
+}
+function paintPTabs(){const p=S.items.find(x=>x.id===(S.pm&&S.pm.id));const el=$('#ptabs');if(p&&el)el.outerHTML=ptabsHtml(p)}
+async function submitReview(btn){
+  const id=S.pm.id,t=($('#rvT').value||'').trim(),b=($('#rvB').value||'').trim();
+  const fail=m=>{S.rmsg=m;const e=$('#rvErr');if(e)e.textContent=m;btn.disabled=false};
+  if(!(S.rrate>=1))return fail(T('রেটিং বেছে নিন।'));
+  btn.disabled=true;
+  const r=await S.sb.rpc('submit_review',{p_product:id,p_rating:S.rrate,p_title:t,p_body:b});
+  if(r.error){return fail(/not purchased/i.test(r.error.message||'')?T('শুধু যারা এই পণ্য কিনে হাতে পেয়েছেন (ডেলিভারড অর্ডার) তারা রিভিউ দিতে পারবেন।'):T('রিভিউ জমা দেওয়া যায়নি, আবার চেষ্টা করুন।'))}
+  S.rmsg='';S.rrate=0;toast(T('রিভিউ জমা হয়েছে। ধন্যবাদ!'));await loadReviews(id);
 }
 function paintProduct(){
   const {id,o,q}=S.pm,p=S.items.find(x=>x.id===id);if(!p)return;
@@ -904,7 +983,7 @@ function paintProduct(){
   const out=p.kind==='physical'&&p.stock!=null&&+p.stock<=0;
   const note=tp(p,'note');
   $('#dP').innerHTML=`<div class="dbox"><button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button><div class="pd"><div>${visual(p)}</div><div>
-  <span class="hint">${esc(tp(p,'cat')||'')} · ${kindLabel(p.kind)}${p.kind==='physical'&&p.stock!=null&&+p.stock>0&&+p.stock<=5?' · '+T('মাত্র {n}টি বাকি',{n:n2(p.stock)}):''}</span><h2>${esc(tp(p,'title'))}</h2>
+  <span class="hint">${esc(tp(p,'cat')||'')} · ${kindLabel(p.kind)}${p.kind==='physical'&&p.stock!=null&&+p.stock>0&&+p.stock<=5?' · '+T('মাত্র {n}টি বাকি',{n:n2(p.stock)}):''}</span><h2>${esc(tp(p,'title'))}</h2>${ratingLine(p.id)}
   <div class="price num">${money(price)}${+p.old>price&&!opt?`<s>${money(p.old)}</s>`:''}</div>
   <p style="color:var(--muted);margin-top:10px;font-size:15px">${esc(tp(p,'desc')||tp(p,'short')||'')}</p>
   ${p.options&&p.options.length?`<div class="opts" role="group" aria-label="${T('অপশন')}">${p.options.map((x,i)=>`<button class="opt" data-act="opt" data-i="${i}" aria-pressed="${i===o}">${esc(tl(p,'options',i))}<small class="num">${money(x.price)}</small></button>`).join('')}</div>`:''}
@@ -913,7 +992,8 @@ function paintProduct(){
   <div class="buy"><div class="qty"><button data-act="pq" data-d="-1" aria-label="${T('কমান')}">${ui('minus',16)}</button><span class="num">${n2(q)}</span><button data-act="pq" data-d="1" aria-label="${T('বাড়ান')}">${ui('plus',16)}</button></div>
   <button class="btn pri" data-act="padd" ${out?'disabled':''} style="flex:1">${out?T('স্টক শেষ'):T('কার্টে যোগ করুন')}</button></div>
   <button class="btn sec" data-act="pbuy" ${out?'disabled':''} style="width:100%;margin-top:10px">${T('এখনই কিনুন')}</button>
-  </div></div></div>`;
+  ${shipCards(p)}
+  </div></div>${ptabsHtml(p)}</div>`;
 }
 
 /* ---------- cart dialog ---------- */
@@ -1121,8 +1201,8 @@ function renderAdmin(keep){
   if(!S.admin){m.innerHTML=loginScreen();return}
   const O=allOrders();const stats=adminDash(O);
   let body='';
-  if(S.tab==='orders')body=adminOrders(O);else if(S.tab==='products')body=adminProducts();else if(S.tab==='team')body=adminTeam();else if(S.tab==='customers')body=adminCustomers();else if(S.tab==='log')body=adminLog();else body=adminSettings();
-  m.innerHTML=`<div class="wrap adm"><div class="adm-top"><div><h1>অ্যাডমিন প্যানেল</h1>${S.me?`<small class="hint">${esc(S.me.name||S.me.email||'')} · ${S.me.role==='owner'?'মালিক':'অ্যাডমিন'}</small>`:''}</div><div class="ctl"><div class="tabs" role="group">${[['orders','অর্ডার'],['products','পণ্য'],['team','টিম'],['customers','কাস্টমার অ্যাকাউন্ট'],['log','কার্যকলাপ'],['settings','সেটিংস']].map(t=>`<button data-act="atab" data-k="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোর</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></div></div>${S.tab==='orders'?stats:''}${S.sb?'':'<div class="note">ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না।</div>'}${body}</div>`;
+  if(S.tab==='orders')body=adminOrders(O);else if(S.tab==='products')body=adminProducts();else if(S.tab==='team')body=adminTeam();else if(S.tab==='customers')body=adminCustomers();else if(S.tab==='reviews')body=adminReviews();else if(S.tab==='log')body=adminLog();else body=adminSettings();
+  m.innerHTML=`<div class="wrap adm"><div class="adm-top"><div><h1>অ্যাডমিন প্যানেল</h1>${S.me?`<small class="hint">${esc(S.me.name||S.me.email||'')} · ${S.me.role==='owner'?'মালিক':'অ্যাডমিন'}</small>`:''}</div><div class="ctl"><div class="tabs" role="group">${[['orders','অর্ডার'],['products','পণ্য'],['team','টিম'],['customers','কাস্টমার অ্যাকাউন্ট'],['reviews','রিভিউ'],['log','কার্যকলাপ'],['settings','সেটিংস']].map(t=>`<button data-act="atab" data-k="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোর</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></div></div>${S.tab==='orders'?stats:''}${S.sb?'':'<div class="note">ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না।</div>'}${body}</div>`;
 }
 function adminOrders(O){
   const f=S.ofilter||'all',q=String(S.oq||'').trim().toLowerCase(),R=O.filter(o=>inRange(o.at));
@@ -1176,6 +1256,7 @@ function openEdit(id){
    <label class="fld"><span>ছোট বিবরণ</span><input name="short" value="${v('short')}" maxlength="140"></label>
    <label class="fld"><span>পূর্ণ বিবরণ</span><textarea name="desc" maxlength="800">${v('desc')}</textarea></label>
    <label class="fld"><span>ফিচার (প্রতি লাইনে একটি)</span><textarea name="features">${esc((p.features||[]).join('\n'))}</textarea></label>
+   <label class="fld"><span>স্পেসিফিকেশন (প্রতি লাইনে: নাম | মান, যেমন ব্র্যান্ড | BOYA)</span><textarea name="specs" rows="5">${esc((p.specs||[]).map(x=>x.k+' | '+x.v).join('\n'))}</textarea></label>
    <label class="fld"><span>ক্রয় মূল্য (৳, প্রতি ইউনিট, শুধু অ্যাডমিন দেখবে, ঐচ্ছিক)</span><input name="cost" inputmode="numeric" value="${(S.pc&&S.pc[p.id]&&S.pc[p.id].c!=null)?esc(S.pc[p.id].c):''}"></label>
    <label class="fld"><span>অপশন/প্যাকেজ (প্রতি লাইনে: নাম | দাম | ক্রয় মূল্য-ঐচ্ছিক)</span><textarea name="options" placeholder="৭০ কয়েন | 130 | 110">${esc((p.options||[]).map(o=>{const oc=S.pc&&S.pc[p.id]&&S.pc[p.id].oc&&S.pc[p.id].oc[o.label];return o.label+' | '+o.price+(oc!=null&&oc!==''?' | '+oc:'')}).join('\n'))}</textarea></label>
    <label class="fld"><span>কাস্টমারের কাছে যা জানতে চান (ডিজিটালের জন্য, প্রতি লাইনে একটি; ঐচ্ছিক হলে শেষে ? দিন)</span><textarea name="fields" placeholder="TikTok ইউজারনেম">${esc((p.fields||[]).map(f=>f.label+(f.req?'':'?')).join('\n'))}</textarea></label>
@@ -1221,6 +1302,7 @@ async function submitProduct(form){
   const section=SECS.some(x=>x[0]===f.get('section'))?f.get('section'):'gadget';const kind=section.startsWith('digital')?'digital':'physical';
   const old=S.items.find(x=>x.id===S.editId)||{};
   const item={...old,id:S.editId||('p-'+Date.now().toString(36)),title,kind,section,cat:String(f.get('cat')||'').trim(),price,old:num('old'),stock:kind==='physical'?(String(f.get('stock')||'').trim()===''?null:num('stock')):null,badge:String(f.get('badge')||'').trim(),short:String(f.get('short')||'').trim(),desc:String(f.get('desc')||'').trim(),features:String(f.get('features')||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,10),options,fields,note:String(f.get('note')||'').trim(),art:String(f.get('art')||'box'),hue:Math.min(360,num('hue')),image:S.editImg||'',feat:!!f.get('feat'),active:old.active!==false};
+  item.specs=String(f.get('specs')||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,40).map(l=>{const i=l.indexOf('|');return i<0?null:{k:l.slice(0,i).trim().slice(0,60),v:l.slice(i+1).trim().slice(0,200)}}).filter(x=>x&&x.k&&x.v);
   const ln2=k=>String(f.get(k)||'').split('\n').map(l=>l.trim()).filter(Boolean);
   const oen=old.en||{};
   item.en={...oen,title:String(f.get('en_title')||'').trim(),cat:String(f.get('en_cat')||'').trim(),badge:String(f.get('en_badge')||'').trim(),short:String(f.get('en_short')||'').trim(),desc:String(f.get('en_desc')||'').trim(),note:String(f.get('en_note')||'').trim(),features:ln2('en_features').slice(0,10),options:ln2('en_options').slice(0,12),fields:ln2('en_fields').slice(0,6)};
@@ -1236,7 +1318,7 @@ async function submitProduct(form){
 }
 
 /* ---------- settings + live data ---------- */
-const ADM_X={"অ্যাডমিন প্যানেল": "Admin panel", "অর্ডার": "Orders", "পণ্য": "Products", "টিম": "Team", "কার্যকলাপ": "Activity", "সেটিংস": "Settings", "স্টোর": "Store", "সাইন আউট": "Sign out", "সব": "All", "পেন্ডিং": "Pending", "সম্পন্ন": "Completed", "বাতিল": "Cancelled", "নতুন": "New", "পেমেন্ট যাচাই": "Payment verified", "পেমেন্ট যাচাই হয়েছে": "Payment verified", "প্রসেসিং": "Processing", "ডেলিভারড": "Delivered", "সব পেন্ডিং": "All pending", "আজ": "Today", "৭ দিন": "7 days", "সব সময়": "All time", "মাস": "Month", "মালিক": "Owner", "অ্যাডমিন": "Admin", "মোট অর্ডার": "Total orders", "মোট সেল": "Total sales", "নেট প্রফিট": "Net profit", "গড় অর্ডার": "Average order", "ডেলিভারি চার্জ আদায়": "Delivery charges collected", "ডেলিভারি চার্জ বাদে": "Excluding delivery charge", "ক্রয় মূল্য দেওয়া নেই": "Cost price not entered", "সেরা বিক্রিত পণ্য (সম্পন্ন অর্ডার)": "Top selling products (completed orders)", "কম স্টক সতর্কতা": "Low stock alert", "শেষ": "Out of stock", "সব পণ্যের স্টক ঠিক আছে।": "All products are well stocked.", "এখনো কোনো সম্পন্ন অর্ডার নেই।": "No completed orders yet.", "কোনো অর্ডার নেই": "No orders", "এখনও কোনো অর্ডার নেই": "No orders yet", "কাস্টমার অর্ডার দিলে এখানে দেখা যাবে": "Customer orders will appear here", "খুঁজুন (অর্ডার নম্বর, নাম বা ফোন)": "Search (order no., name or phone)", "ডিলিটের জন্য বেছে নিন": "Select for deletion", "নিশ্চিত করে মুছুন": "Confirm delete", "ফিরে যান": "Back", "অ্যাডমিন পাসওয়ার্ড": "Admin password", "স্ট্যাটাস": "Status", "কাস্টমার": "Customer", "পেমেন্ট": "Payment", "বিকাশ": "bKash", "নগদ": "Nagad", "ক্যাশ অন ডেলিভারি": "Cash on delivery", "কাস্টমারের তথ্য": "Customer details", "ঠিকানা": "Address", "নোট": "Note", "আইটেম": "Items", "কপি": "Copy", "নতুন পণ্য": "New product", "পণ্য এডিট": "Edit product", "এডিট": "Edit", "মুছুন": "Delete", "নাম": "Name", "ক্যাটাগরি": "Category", "বিভাগ": "Section", "ছোট বিবরণ": "Short description", "পূর্ণ বিবরণ": "Full description", "আইকন": "Icon", "ছবি সরান": "Remove image", "সেভ করুন": "Save", "যোগ করুন": "Add", "সরান": "Remove", "স্টক (ফিজিক্যাল)": "Stock (physical)", "ক্রয় মূল্য (৳, প্রতি ইউনিট, শুধু অ্যাডমিন দেখবে, ঐচ্ছিক)": "Cost price (৳ per unit, admin only, optional)", "অপশন/প্যাকেজ (প্রতি লাইনে: নাম | দাম | ক্রয় মূল্য-ঐচ্ছিক)": "Options/packages (one per line: name | price | cost price - optional)", "আগের দাম (৳, ঐচ্ছিক)": "Previous price (৳, optional)", "ব্যাজ (ঐচ্ছিক)": "Badge (optional)", "ছবি (ঐচ্ছিক)": "Image (optional)", "ফিচার (প্রতি লাইনে একটি)": "Features (one per line)", "ফিচার্ড (আগে দেখাবে)": "Featured (shown first)", "লুকানো": "Hidden", "দেখান": "Show", "লুকান": "Hide", "নতুন অ্যাডমিন যোগ করুন": "Add new admin", "ইমেইল": "Email", "পাসওয়ার্ড": "Password", "পাসওয়ার্ড ভুলে গেছেন?": "Forgot password?", "সাইন ইন": "Sign in", "অ্যাডমিন সাইন ইন": "Admin sign in", "নিশ্চিত করুন": "Confirm", "লিংক পাঠান": "Send link", "সাইন ইনে ফিরুন": "Back to sign in", "স্টোরে ফিরুন": "Back to store", "শুধু অনুমোদিত অ্যাডমিনদের জন্য।": "For authorized admins only.", "ইমেইলের কোড": "Email code", "এই ডিভাইসে ৩০ দিন মনে রাখুন": "Remember this device for 30 days", "পাসওয়ার্ড সেট করুন": "Set password", "নতুন পাসওয়ার্ড দিন": "Enter a new password", "নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)": "New password (at least 8 characters)", "আবার লিখুন": "Re-enter", "এখন সাইন ইন করুন": "Sign in now", "শুরু থেকে আবার": "Start over", "ইমেইল দেখুন": "Check your email", "এখনো না": "Not yet", "কোনো কার্যকলাপ নেই": "No activity", "সেটিংস সেভ করুন": "Save settings", "ঘোষণা বার (ঐচ্ছিক, সবার উপরে দেখাবে)": "Announcement bar (optional, shown at the top)", "ডেলিভারি: ঢাকার ভেতরে (৳)": "Delivery: inside Dhaka (৳)", "ডেলিভারি: ঢাকার বাইরে (৳)": "Delivery: outside Dhaka (৳)", "নম্বর (দেশের কোড সহ)": "Number (with country code)", "লোড হচ্ছে…": "Loading…", "আপলোড হচ্ছে…": "Uploading…"},ADM_P={"কাস্টমার অ্যাকাউন্ট":"Customer accounts","মোট অ্যাকাউন্ট":"Total accounts","ফোন নম্বর দিয়ে":"With phone number","ইমেইল দিয়ে":"With email","আজ খোলা হয়েছে":"Opened today","খুঁজুন (নাম, ফোন বা ইমেইল)":"Search (name, phone or email)","নিরাপত্তার জন্য পাসওয়ার্ড কেউ দেখতে পারে না, এমনকি অ্যাডমিনও না। পাসওয়ার্ড এনক্রিপ্ট হয়ে জমা থাকে।":"For security, nobody can see passwords, not even the admin. Passwords are stored encrypted.","এখনো কেউ অ্যাকাউন্ট খোলেনি।":"No one has opened an account yet.","কোনো মিল পাওয়া যায়নি।":"No matches found.","অ্যাকাউন্ট খুলেছেন":"Account opened","শেষ সাইন ইন":"Last sign in","সম্পন্ন অর্ডারে কেনা":"Purchased (completed orders)","টি অর্ডার":" orders","ফোন: ":"Phone: ","ইমেইল: ":"Email: ","কাস্টমারের তালিকা আনা যায়নি। আবার সাইন ইন করে দেখুন।":"Could not load the customer list. Sign in again and retry.","ক্যাশ অন ডেলিভারি (অগ্রিম ":"Cash on delivery (advance "," · বাকি ":" · remaining ","টি অর্ডার স্থায়ীভাবে মুছে যাবে, আর ফেরত আনা যাবে না। নিশ্চিত করতে অ্যাডমিন পাসওয়ার্ড দিন।": " orders will be permanently deleted and cannot be restored. Enter the admin password to confirm.", "টি আইটেমের ক্রয় মূল্য দেওয়া নেই, তাই নেট প্রফিটে ধরা হয়নি। \"পণ্য\" ট্যাবে এডিট করে \"ক্রয় মূল্য\" দিন।": " items have no cost price, so they are not counted in net profit. Edit them in the Products tab and enter a \"Cost price\".", "সব সম্পন্ন/বাতিল বেছে নিন (": "Select all completed/cancelled (", "মুছুন (": "Delete (", "টি অর্ডার মুছে গেছে": " orders deleted", "পেমেন্ট (বাতিল বাদে): বিকাশ ": "Payments (excluding cancelled): bKash ", " · নগদ ": " · Nagad ", " · ক্যাশ অন ডেলিভারি ": " · Cash on delivery ", "টি বাকি": " left", "মূল্য ": "Value ", "হার ": "rate ", "মার্জিন ": "Margin ", "ক্রয় মূল্য দেওয়া নেই": "Cost price not entered", "ক্রয় ": "Cost ", "লাভ ": "Profit ", "স্টক ": "Stock ", "পাসওয়ার্ড ভুল। আর ": "Wrong password. ", "বার চেষ্টা করা যাবে।": " tries left.", "অনেকবার ভুল হয়েছে, ১৫ মিনিট পরে চেষ্টা করুন।": "Too many wrong attempts. Try again in 15 minutes.", "পাসওয়ার্ড দিন।": "Enter the password.", "আবার সাইন ইন করুন।": "Please sign in again.", "মোছা যায়নি, আবার চেষ্টা করুন।": "Could not delete. Please try again.", "শেষ সাইন ইন: ": "Last sign in: ", "যোগ করেছেন: ": "Added by: ", "এখনো না": "Not yet", "ইমেইল বা পাসওয়ার্ড ভুল": "Wrong email or password", "টি পণ্য": " products", "পণ্য সেভ হয়েছে": "Product saved", "স্ট্যাটাস আপডেট হয়েছে": "Status updated", "সেটিংস সেভ হয়েছে": "Settings saved", "পণ্য মুছে ফেলা হয়েছে": "Product deleted", "অ্যাডমিন যোগ হয়েছে": "Admin added", "অ্যাডমিন সরানো হয়েছে": "Admin removed", "ক্রয় মূল্য সেভ করা যায়নি": "Could not save cost price", "সেভ করা যায়নি": "Could not save", "আপনার দেওয়া ইমেইল অনুমোদিত অ্যাডমিন ইমেইল হলে সেখানে একটি লিংক পাঠানো হয়েছে।": "If the email you entered belongs to an authorized admin, a link has been sent there.", "ইমেইলে লিংক এলে লিংকে ক্লিক করুন": "When the link arrives in your email, click it", "না পেলে স্প্যাম ফোল্ডার দেখুন": "If you don't see it, check your spam folder", "লিংকে ক্লিক করলে নতুন পাসওয়ার্ড দেওয়ার পেজ খুলবে": "Clicking the link opens the new password page", "অ্যাডমিন ইমেইল দিন, আমরা একটি লিংক পাঠাব": "Enter the admin email and we will send a link", "নতুন অ্যাডমিন যোগ বা সরানো শুধু মালিক করতে পারেন": "Only the owner can add or remove admins", "যোগ করার পর তিনি সাইন ইন পেজে \"পাসওয়ার্ড ভুলে গেছেন?\" চেপে নিজের পাসওয়ার্ড বসাবেন": "After adding, they set their own password via \"Forgot password?\" on the sign-in page", "ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না": "No database connection, so changes will not be saved", "ডেমো তালিকা (প্রথম সেভে ডাটাবেসে যাবে)": "Demo list (goes to the database on first save)", "কিছু একটা সমস্যা হয়েছে": "Something went wrong", "কিছুক্ষণ পরে চেষ্টা করুন": "Try again in a moment", "এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই": "This account has no admin permission", "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে": "Password must be at least 8 characters", "দুইটি পাসওয়ার্ড মেলেনি": "The two passwords don't match", "ঢাকার ভেতরে ": "Inside Dhaka ", "ঢাকার বাইরে ": "Outside Dhaka ", "পণ্য যোগ": "Product added", "পণ্য বদল": "Product changed", "পণ্য মোছা": "Product deleted", "অর্ডার আপডেট": "Order updated", "অর্ডার মোছা": "Orders deleted", "সেটিংস বদল": "Settings changed", "অ্যাকাউন্ট সাময়িক আটকানো": "Account temporarily locked", "পাসওয়ার্ড রিসেট": "Password reset", "অ্যাডমিন যোগ": "Admin added", "অ্যাডমিন সরানো": "Admin removed", "সাইন ইন": "Sign in"};
+const ADM_X={"রিভিউ": "Reviews", "অ্যাডমিন প্যানেল": "Admin panel", "অর্ডার": "Orders", "পণ্য": "Products", "টিম": "Team", "কার্যকলাপ": "Activity", "সেটিংস": "Settings", "স্টোর": "Store", "সাইন আউট": "Sign out", "সব": "All", "পেন্ডিং": "Pending", "সম্পন্ন": "Completed", "বাতিল": "Cancelled", "নতুন": "New", "পেমেন্ট যাচাই": "Payment verified", "পেমেন্ট যাচাই হয়েছে": "Payment verified", "প্রসেসিং": "Processing", "ডেলিভারড": "Delivered", "সব পেন্ডিং": "All pending", "আজ": "Today", "৭ দিন": "7 days", "সব সময়": "All time", "মাস": "Month", "মালিক": "Owner", "অ্যাডমিন": "Admin", "মোট অর্ডার": "Total orders", "মোট সেল": "Total sales", "নেট প্রফিট": "Net profit", "গড় অর্ডার": "Average order", "ডেলিভারি চার্জ আদায়": "Delivery charges collected", "ডেলিভারি চার্জ বাদে": "Excluding delivery charge", "ক্রয় মূল্য দেওয়া নেই": "Cost price not entered", "সেরা বিক্রিত পণ্য (সম্পন্ন অর্ডার)": "Top selling products (completed orders)", "কম স্টক সতর্কতা": "Low stock alert", "শেষ": "Out of stock", "সব পণ্যের স্টক ঠিক আছে।": "All products are well stocked.", "এখনো কোনো সম্পন্ন অর্ডার নেই।": "No completed orders yet.", "কোনো অর্ডার নেই": "No orders", "এখনও কোনো অর্ডার নেই": "No orders yet", "কাস্টমার অর্ডার দিলে এখানে দেখা যাবে": "Customer orders will appear here", "খুঁজুন (অর্ডার নম্বর, নাম বা ফোন)": "Search (order no., name or phone)", "ডিলিটের জন্য বেছে নিন": "Select for deletion", "নিশ্চিত করে মুছুন": "Confirm delete", "ফিরে যান": "Back", "অ্যাডমিন পাসওয়ার্ড": "Admin password", "স্ট্যাটাস": "Status", "কাস্টমার": "Customer", "পেমেন্ট": "Payment", "বিকাশ": "bKash", "নগদ": "Nagad", "ক্যাশ অন ডেলিভারি": "Cash on delivery", "কাস্টমারের তথ্য": "Customer details", "ঠিকানা": "Address", "নোট": "Note", "আইটেম": "Items", "কপি": "Copy", "নতুন পণ্য": "New product", "পণ্য এডিট": "Edit product", "এডিট": "Edit", "মুছুন": "Delete", "নাম": "Name", "ক্যাটাগরি": "Category", "বিভাগ": "Section", "ছোট বিবরণ": "Short description", "পূর্ণ বিবরণ": "Full description", "আইকন": "Icon", "ছবি সরান": "Remove image", "সেভ করুন": "Save", "যোগ করুন": "Add", "সরান": "Remove", "স্টক (ফিজিক্যাল)": "Stock (physical)", "ক্রয় মূল্য (৳, প্রতি ইউনিট, শুধু অ্যাডমিন দেখবে, ঐচ্ছিক)": "Cost price (৳ per unit, admin only, optional)", "অপশন/প্যাকেজ (প্রতি লাইনে: নাম | দাম | ক্রয় মূল্য-ঐচ্ছিক)": "Options/packages (one per line: name | price | cost price - optional)", "আগের দাম (৳, ঐচ্ছিক)": "Previous price (৳, optional)", "ব্যাজ (ঐচ্ছিক)": "Badge (optional)", "ছবি (ঐচ্ছিক)": "Image (optional)", "ফিচার (প্রতি লাইনে একটি)": "Features (one per line)", "ফিচার্ড (আগে দেখাবে)": "Featured (shown first)", "লুকানো": "Hidden", "দেখান": "Show", "লুকান": "Hide", "নতুন অ্যাডমিন যোগ করুন": "Add new admin", "ইমেইল": "Email", "পাসওয়ার্ড": "Password", "পাসওয়ার্ড ভুলে গেছেন?": "Forgot password?", "সাইন ইন": "Sign in", "অ্যাডমিন সাইন ইন": "Admin sign in", "নিশ্চিত করুন": "Confirm", "লিংক পাঠান": "Send link", "সাইন ইনে ফিরুন": "Back to sign in", "স্টোরে ফিরুন": "Back to store", "শুধু অনুমোদিত অ্যাডমিনদের জন্য।": "For authorized admins only.", "ইমেইলের কোড": "Email code", "এই ডিভাইসে ৩০ দিন মনে রাখুন": "Remember this device for 30 days", "পাসওয়ার্ড সেট করুন": "Set password", "নতুন পাসওয়ার্ড দিন": "Enter a new password", "নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)": "New password (at least 8 characters)", "আবার লিখুন": "Re-enter", "এখন সাইন ইন করুন": "Sign in now", "শুরু থেকে আবার": "Start over", "ইমেইল দেখুন": "Check your email", "এখনো না": "Not yet", "কোনো কার্যকলাপ নেই": "No activity", "সেটিংস সেভ করুন": "Save settings", "ঘোষণা বার (ঐচ্ছিক, সবার উপরে দেখাবে)": "Announcement bar (optional, shown at the top)", "ডেলিভারি: ঢাকার ভেতরে (৳)": "Delivery: inside Dhaka (৳)", "ডেলিভারি: ঢাকার বাইরে (৳)": "Delivery: outside Dhaka (৳)", "নম্বর (দেশের কোড সহ)": "Number (with country code)", "লোড হচ্ছে…": "Loading…", "আপলোড হচ্ছে…": "Uploading…"},ADM_P={"এখনো কোনো রিভিউ আসেনি। শুধু ডেলিভারড অর্ডারের ক্রেতারা রিভিউ দিতে পারেন।":"No reviews yet. Only buyers with a delivered order can review.","রিভিউয়ের তালিকা আনা যায়নি। আবার সাইন ইন করে দেখুন।":"Could not load reviews. Sign in again and retry.","লুকানো":"Hidden","রিভিউ মুছে গেছে":"Review deleted","স্পেসিফিকেশন (প্রতি লাইনে: নাম | মান, যেমন ব্র্যান্ড | BOYA)":"Specifications (one per line: name | value, e.g. Brand | BOYA)","কাস্টমার অ্যাকাউন্ট":"Customer accounts","মোট অ্যাকাউন্ট":"Total accounts","ফোন নম্বর দিয়ে":"With phone number","ইমেইল দিয়ে":"With email","আজ খোলা হয়েছে":"Opened today","খুঁজুন (নাম, ফোন বা ইমেইল)":"Search (name, phone or email)","নিরাপত্তার জন্য পাসওয়ার্ড কেউ দেখতে পারে না, এমনকি অ্যাডমিনও না। পাসওয়ার্ড এনক্রিপ্ট হয়ে জমা থাকে।":"For security, nobody can see passwords, not even the admin. Passwords are stored encrypted.","এখনো কেউ অ্যাকাউন্ট খোলেনি।":"No one has opened an account yet.","কোনো মিল পাওয়া যায়নি।":"No matches found.","অ্যাকাউন্ট খুলেছেন":"Account opened","শেষ সাইন ইন":"Last sign in","সম্পন্ন অর্ডারে কেনা":"Purchased (completed orders)","টি অর্ডার":" orders","ফোন: ":"Phone: ","ইমেইল: ":"Email: ","কাস্টমারের তালিকা আনা যায়নি। আবার সাইন ইন করে দেখুন।":"Could not load the customer list. Sign in again and retry.","ক্যাশ অন ডেলিভারি (অগ্রিম ":"Cash on delivery (advance "," · বাকি ":" · remaining ","টি অর্ডার স্থায়ীভাবে মুছে যাবে, আর ফেরত আনা যাবে না। নিশ্চিত করতে অ্যাডমিন পাসওয়ার্ড দিন।": " orders will be permanently deleted and cannot be restored. Enter the admin password to confirm.", "টি আইটেমের ক্রয় মূল্য দেওয়া নেই, তাই নেট প্রফিটে ধরা হয়নি। \"পণ্য\" ট্যাবে এডিট করে \"ক্রয় মূল্য\" দিন।": " items have no cost price, so they are not counted in net profit. Edit them in the Products tab and enter a \"Cost price\".", "সব সম্পন্ন/বাতিল বেছে নিন (": "Select all completed/cancelled (", "মুছুন (": "Delete (", "টি অর্ডার মুছে গেছে": " orders deleted", "পেমেন্ট (বাতিল বাদে): বিকাশ ": "Payments (excluding cancelled): bKash ", " · নগদ ": " · Nagad ", " · ক্যাশ অন ডেলিভারি ": " · Cash on delivery ", "টি বাকি": " left", "মূল্য ": "Value ", "হার ": "rate ", "মার্জিন ": "Margin ", "ক্রয় মূল্য দেওয়া নেই": "Cost price not entered", "ক্রয় ": "Cost ", "লাভ ": "Profit ", "স্টক ": "Stock ", "পাসওয়ার্ড ভুল। আর ": "Wrong password. ", "বার চেষ্টা করা যাবে।": " tries left.", "অনেকবার ভুল হয়েছে, ১৫ মিনিট পরে চেষ্টা করুন।": "Too many wrong attempts. Try again in 15 minutes.", "পাসওয়ার্ড দিন।": "Enter the password.", "আবার সাইন ইন করুন।": "Please sign in again.", "মোছা যায়নি, আবার চেষ্টা করুন।": "Could not delete. Please try again.", "শেষ সাইন ইন: ": "Last sign in: ", "যোগ করেছেন: ": "Added by: ", "এখনো না": "Not yet", "ইমেইল বা পাসওয়ার্ড ভুল": "Wrong email or password", "টি পণ্য": " products", "পণ্য সেভ হয়েছে": "Product saved", "স্ট্যাটাস আপডেট হয়েছে": "Status updated", "সেটিংস সেভ হয়েছে": "Settings saved", "পণ্য মুছে ফেলা হয়েছে": "Product deleted", "অ্যাডমিন যোগ হয়েছে": "Admin added", "অ্যাডমিন সরানো হয়েছে": "Admin removed", "ক্রয় মূল্য সেভ করা যায়নি": "Could not save cost price", "সেভ করা যায়নি": "Could not save", "আপনার দেওয়া ইমেইল অনুমোদিত অ্যাডমিন ইমেইল হলে সেখানে একটি লিংক পাঠানো হয়েছে।": "If the email you entered belongs to an authorized admin, a link has been sent there.", "ইমেইলে লিংক এলে লিংকে ক্লিক করুন": "When the link arrives in your email, click it", "না পেলে স্প্যাম ফোল্ডার দেখুন": "If you don't see it, check your spam folder", "লিংকে ক্লিক করলে নতুন পাসওয়ার্ড দেওয়ার পেজ খুলবে": "Clicking the link opens the new password page", "অ্যাডমিন ইমেইল দিন, আমরা একটি লিংক পাঠাব": "Enter the admin email and we will send a link", "নতুন অ্যাডমিন যোগ বা সরানো শুধু মালিক করতে পারেন": "Only the owner can add or remove admins", "যোগ করার পর তিনি সাইন ইন পেজে \"পাসওয়ার্ড ভুলে গেছেন?\" চেপে নিজের পাসওয়ার্ড বসাবেন": "After adding, they set their own password via \"Forgot password?\" on the sign-in page", "ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না": "No database connection, so changes will not be saved", "ডেমো তালিকা (প্রথম সেভে ডাটাবেসে যাবে)": "Demo list (goes to the database on first save)", "কিছু একটা সমস্যা হয়েছে": "Something went wrong", "কিছুক্ষণ পরে চেষ্টা করুন": "Try again in a moment", "এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই": "This account has no admin permission", "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে": "Password must be at least 8 characters", "দুইটি পাসওয়ার্ড মেলেনি": "The two passwords don't match", "ঢাকার ভেতরে ": "Inside Dhaka ", "ঢাকার বাইরে ": "Outside Dhaka ", "পণ্য যোগ": "Product added", "পণ্য বদল": "Product changed", "পণ্য মোছা": "Product deleted", "অর্ডার আপডেট": "Order updated", "অর্ডার মোছা": "Orders deleted", "সেটিংস বদল": "Settings changed", "অ্যাকাউন্ট সাময়িক আটকানো": "Account temporarily locked", "পাসওয়ার্ড রিসেট": "Password reset", "অ্যাডমিন যোগ": "Admin added", "অ্যাডমিন সরানো": "Admin removed", "সাইন ইন": "Sign in"};
 const ADM_PK=Object.keys(ADM_P).sort((a,b)=>b.length-a.length);
 function admTrStr(t){
   const k=t.trim();if(!/[ঀ-৿]/.test(k))return t;
@@ -1300,14 +1382,14 @@ function route(){
 const SB_URL='https://tdliezgyqncsxltrbhta.supabase.co',SB_KEY='sb_publishable_b1tJ4DrQhjkSZfQDhNNnlg_xZ998QWu';
 function rowToItem(r){
   const opts=Array.isArray(r.options)?r.options:[],fl=Array.isArray(r.fields)?r.fields:[];
-  return {id:r.id,kind:r.kind,section:r.section||'',title:r.title,cat:r.category||'',art:r.art||'box',hue:+r.hue||20,price:+r.price,old:+r.old_price||0,stock:r.stock,badge:r.badge||'',feat:!!r.featured,active:r.active!==false,sort:+r.sort||0,short:r.short||'',desc:r.description||'',features:Array.isArray(r.features)?r.features:[],note:r.note||'',image:r.image_url||'',
+  return {id:r.id,kind:r.kind,section:r.section||'',title:r.title,cat:r.category||'',art:r.art||'box',hue:+r.hue||20,price:+r.price,old:+r.old_price||0,stock:r.stock,badge:r.badge||'',feat:!!r.featured,active:r.active!==false,sort:+r.sort||0,short:r.short||'',desc:r.description||'',features:Array.isArray(r.features)?r.features:[],specs:Array.isArray(r.specs)?r.specs:[],note:r.note||'',image:r.image_url||'',
     options:opts.map(o=>({label:o.name,price:+o.price})),fields:fl.map(f=>({k:f.k,label:f.label,ph:f.ph||'',req:!!f.req})),
     en:{title:r.title_en||'',cat:r.category_en||'',badge:r.badge_en||'',short:r.short_en||'',desc:r.description_en||'',note:r.note_en||'',features:Array.isArray(r.features_en)?r.features_en:[],options:opts.map(o=>o.name_en||''),fields:fl.map(f=>f.label_en||''),phs:fl.map(f=>f.ph_en||'')}};
 }
 function itemToRow(p){
   const en=p.en||{};
   return {id:p.id,kind:p.kind,section:secOf(p),title:p.title,title_en:en.title||null,short:p.short||null,short_en:en.short||null,description:p.desc||null,description_en:en.desc||null,category:p.cat||null,category_en:en.cat||null,badge:p.badge||null,badge_en:en.badge||null,price:+p.price,old_price:+p.old>0?+p.old:null,stock:p.kind==='physical'&&p.stock!=null?+p.stock:null,
-    options:(p.options||[]).map((o,i)=>({name:o.label,name_en:(en.options&&en.options[i])||null,price:+o.price})),features:p.features||[],features_en:en.features||[],
+    options:(p.options||[]).map((o,i)=>({name:o.label,name_en:(en.options&&en.options[i])||null,price:+o.price})),features:p.features||[],specs:p.specs||[],features_en:en.features||[],
     fields:(p.fields||[]).map((f,i)=>({k:f.k,label:f.label,label_en:(en.fields&&en.fields[i])||'',ph:f.ph||'',ph_en:(en.phs&&en.phs[i])||'',req:!!f.req})),
     art:p.art||'box',hue:+p.hue||20,note:p.note||null,note_en:en.note||null,image_url:p.image||null,featured:!!p.feat,active:p.active!==false,sort:+p.sort||0};
 }
@@ -1497,6 +1579,16 @@ async function loadTeam(){
   if(!S.sb)return;const r=await S.sb.from('admins').select('*').order('created_at',{ascending:true});
   if(!r.error&&Array.isArray(r.data))S.team=r.data;
 }
+async function loadAdminReviews(){
+  S.arv=null;if(!S.sb)return;
+  try{const r=await S.sb.from('reviews').select('id,product_id,author,rating,title,body,verified,hidden,created_at').order('created_at',{ascending:false}).limit(300);S.arv=r.error?[]:(r.data||[]);S.arvErr=!!r.error}catch(e){S.arv=[];S.arvErr=true}
+}
+function adminReviews(){
+  if(S.arv==null)return '<p class="hint">লোড হচ্ছে…</p>';
+  if(S.arvErr)return '<div class="note">রিভিউয়ের তালিকা আনা যায়নি। আবার সাইন ইন করে দেখুন।</div>';
+  if(!S.arv.length)return '<p class="hint">এখনো কোনো রিভিউ আসেনি। শুধু ডেলিভারড অর্ডারের ক্রেতারা রিভিউ দিতে পারেন।</p>';
+  return `<div class="olist">${S.arv.map(r=>{const p=S.items.find(x=>x.id===r.product_id);return `<article class="ord"><header><div><span class="no">${esc(p?p.title:r.product_id)}</span><br><small>${esc(r.author)} · ${dt(Date.parse(r.created_at))}</small></div><div class="ctl"><span class="stars">${starStr(r.rating)}</span>${r.hidden?'<span class="st cancelled">লুকানো</span>':''}</div></header>${r.title?`<p style="margin:6px 0 0"><b>${esc(r.title)}</b></p>`:''}${r.body?`<p style="margin:4px 0 0">${esc(r.body)}</p>`:''}<div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn sec sm" data-act="rvhide" data-id="${r.id}" data-h="${r.hidden?0:1}">${r.hidden?'দেখান':'লুকান'}</button><button class="btn sec sm" data-act="rvdel" data-id="${r.id}">মুছুন</button></div></article>`}).join('')}</div>`;
+}
 async function loadCustomers(){
   S.cust=null;if(!S.sb)return;
   try{const r=await S.sb.rpc('admin_customers');S.cust=r.error?[]:(r.data||[]);S.custErr=!!r.error}catch(e){S.cust=[];S.custErr=true}
@@ -1607,6 +1699,10 @@ document.addEventListener('click',async e=>{
    case 'checkout':openCheckout();break;
    case 'copytxt':copy(el.dataset.t);break;
    case 'myorders':if($('#dA').open)$('#dA').close();openMy();break;
+   case 'ptab':S.ptab=el.dataset.k;paintPTabs();if(el.dataset.k==='rev'){const x=$('#ptabs');if(x)x.scrollIntoView({block:'start',behavior:'smooth'})}break;
+   case 'rstar':{S.rrate=+el.dataset.n;document.querySelectorAll('.rstars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=S.rrate));break}
+   case 'rsubmit':submitReview(el);break;
+   case 'rlogin':$('#dP').close();S.cerr='';openAcct();break;
    case 'acct':S.cerr='';openAcct();break;
    case 'cmode':S.cmode=el.dataset.m;S.cerr='';openAcct();break;
    case 'csubmit':acctSubmit(el);break;
@@ -1620,7 +1716,11 @@ document.addEventListener('click',async e=>{
      const r=await S.sb.rpc('cancel_my_order',{p_order_no:el.dataset.no});
      toast(r.error?T('বাতিল করা যায়নি।'):T('অর্ডার বাতিল হয়েছে'));if(!r.error)loadProducts();openMy();break}
    case 'admin':location.hash='admin';break;
-   case 'atab':S.tab=el.dataset.k;if(S.tab==='customers'){S.cust=null;renderAdmin();await loadCustomers()}else if(S.tab==='team'||S.tab==='log')await Promise.all([loadTeam(),S.tab==='log'?loadLog():0]);renderAdmin();break;
+   case 'atab':S.tab=el.dataset.k;if(S.tab==='reviews'){S.arv=null;renderAdmin();await loadAdminReviews();renderAdmin(true);break}if(S.tab==='customers'){S.cust=null;renderAdmin();await loadCustomers()}else if(S.tab==='team'||S.tab==='log')await Promise.all([loadTeam(),S.tab==='log'?loadLog():0]);renderAdmin();break;
+   case 'rvhide':{const r=await S.sb.from('reviews').update({hidden:el.dataset.h==='1'}).eq('id',+el.dataset.id);if(r.error)toast('করা যায়নি');await loadAdminReviews();renderAdmin(true);break}
+   case 'rvdel':{
+     if(el.dataset.arm!=='1'){el.dataset.arm='1';const t0=el.textContent;el.textContent='নিশ্চিত?';setTimeout(()=>{if(el.isConnected){el.dataset.arm='';el.textContent=t0}},3000);break}
+     const r=await S.sb.from('reviews').delete().eq('id',+el.dataset.id);if(r.error)toast('মোছা যায়নি');else toast('রিভিউ মুছে গেছে');await loadAdminReviews();renderAdmin(true);break}
    case 'tremove':{
      if(el.dataset.arm!=='1'){el.dataset.arm='1';const t0=el.textContent;el.textContent='নিশ্চিত?';setTimeout(()=>{if(el.isConnected){el.dataset.arm='';el.textContent=t0}},3000);break}
      const ses=(await S.sb.auth.getSession()).data.session;const r=await afn('remove',{user_id:el.dataset.id},ses&&ses.access_token);

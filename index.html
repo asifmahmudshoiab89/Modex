@@ -346,7 +346,7 @@ pre.txt{white-space:pre-wrap;text-align:left;background:var(--surface2);border-r
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
 @media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
-.stat small{color:var(--muted);display:block;font-size:12px}.stat.pos b{color:#15803d}.stat.neg b{color:#b91c1c}.stat b{font:700 24px var(--display)}
+.stat small{color:var(--muted);display:block;font-size:12px}.mpick{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#ddd);font-size:13px}.mpick[aria-pressed=true]{border-color:var(--brand,#111);font-weight:700}.mpick input{border:0;background:transparent;font:inherit;color:inherit;padding:2px}.stat.pos b{color:#15803d}.stat.neg b{color:#b91c1c}.stat b{font:700 24px var(--display)}
 .ord{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px;min-width:0}
 .ord header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .ord .no{font:700 16px var(--display)} .ord small{color:var(--muted)}
@@ -1047,7 +1047,7 @@ function pcInfo(p){const c=S.pc&&S.pc[p.id]&&S.pc[p.id].c;return c!=null?' · �
 function stOf(o){return (S.status[o.no]||{}).s||'new'}
 function inRange(t){
   const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
-  switch(S.range){case 'today':return t>=d0;case 'week':return t>=d0-6*864e5;case 'month':return t>=new Date(n.getFullYear(),n.getMonth(),1).getTime();default:return true}
+  switch(S.range){case 'today':return t>=d0;case 'week':return t>=d0-6*864e5;case 'month':{const m=String(S.rmonth||'').match(/^(\d{4})-(\d{2})$/);if(!m)return true;const y=+m[1],mo=+m[2]-1;return t>=new Date(y,mo,1).getTime()&&t<new Date(y,mo+1,1).getTime()}default:return true}
 }
 function adminDash(O){
   const R=O.filter(o=>inRange(o.at)),by=k=>R.filter(o=>k.includes(stOf(o)));
@@ -1063,8 +1063,8 @@ function adminDash(O){
   const sales=sum(done,o=>o.sub),margin=cover?profit/cover*100:0,avg=done.length?sales/done.length:0;
   const rate=done.length+canc.length?canc.length/(done.length+canc.length)*100:0;
   const card=(l,v,sub,cls)=>`<div class="stat ${cls||''}"><small>${l}</small><b class="num">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
-  const rng=[['today','আজ'],['week','৭ দিন'],['month','এই মাস'],['all','সব সময়']];
-  const chips=`<div class="tabs" style="margin-bottom:14px" role="group" aria-label="সময়">${rng.map(t=>`<button data-act="orange" data-k="${t[0]}" aria-pressed="${(S.range||'all')===t[0]}">${t[1]}</button>`).join('')}</div>`;
+  const rng=[['today','আজ'],['week','৭ দিন'],['all','সব সময়']];
+  const chips=`<div class="tabs" style="margin-bottom:14px" role="group" aria-label="সময়">${rng.map(t=>`<button data-act="orange" data-k="${t[0]}" aria-pressed="${(S.range||'all')===t[0]}">${t[1]}</button>`).join('')}<label class="mpick" aria-pressed="${S.range==='month'}"><span>মাস</span><input type="month" data-act-change="rmonth" value="${esc(S.range==='month'?(S.rmonth||''):'')}"></label></div>`;
   const cards=`<div class="stats">${card('মোট অর্ডার',n2(R.length))}${card('পেন্ডিং',n2(pend.length),'মূল্য '+money(sum(pend,o=>o.total)))}${card('সম্পন্ন',n2(done.length))}${card('বাতিল',n2(canc.length),'মূল্য '+money(sum(canc,o=>o.total))+' · হার '+n2(rate)+'%')}</div>
   <div class="stats">${card('মোট সেল',money(sales),'ডেলিভারি চার্জ বাদে')}${card('নেট প্রফিট',(profit<0?'−':'')+money(Math.abs(profit)),cover?'মার্জিন '+n2(margin)+'%':'ক্রয় মূল্য দেওয়া নেই',profit<0?'neg':profit>0?'pos':'')}${card('গড় অর্ডার',money(avg))}${card('ডেলিভারি চার্জ আদায়',money(sum(done,o=>o.ship)))}</div>`;
   const note=unk?`<div class="note">${n2(unk)}টি আইটেমের ক্রয় মূল্য দেওয়া নেই, তাই নেট প্রফিটে ধরা হয়নি। "পণ্য" ট্যাবে এডিট করে "ক্রয় মূল্য" দিন।</div>`:'';
@@ -1516,6 +1516,7 @@ document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='sort'){S.f.sort=t.value;renderGrid()}
   else if(t.name==='pm'||t.name==='area'){paintPayInfo();paintSum()}
+  else if(t.dataset&&t.dataset.actChange==='rmonth'){if(t.value){S.range='month';S.rmonth=t.value}else{S.range='all'}renderAdmin(true)}
   else if(t.dataset&&t.dataset.actChange==='osearch'){S.oq=t.value;renderAdmin(true)}
   else if(t.dataset&&t.dataset.actChange==='status'){
     const v=t.value==='new'?'pending':t.value;

@@ -58,6 +58,9 @@ html:has(dialog[open]){overflow:hidden}
 .logo .wm small{font:700 9px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap;display:block;width:max-content}
 .logo .mk{position:relative;flex:none;width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#2B2421 0%,#8C5C1F 55%,#E8A93A 100%);display:grid;place-items:center;color:#fff;font:800 26px/1 var(--logo);box-shadow:0 8px 18px -8px rgba(210,150,40,.6)}
 .logo .mk{letter-spacing:-.02em}.logo .mk i{font-style:normal;font-size:.72em;font-weight:700;margin-left:1px}
+.logo .mk svg{display:none}
+.logo.gold .mk{background:none;box-shadow:none;border-radius:0;width:auto!important;height:46px!important;display:block}.logo.gold .mk::after{display:none}.logo.gold .mk>span{display:none}.logo.gold .mk svg{display:block;height:100%;width:auto;filter:drop-shadow(0 4px 8px rgba(214,150,40,.35))}
+@media (max-width:640px){.logo.gold .mk{height:38px!important}}@media (max-width:359px){.logo.gold .mk{height:32px!important}}
 .logo .mk::after{content:"";position:absolute;left:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#22C55E;border:2.5px solid var(--bg)}
 .links{display:none;gap:4px;margin-left:22px}
 .links a{padding:8px 12px;border-radius:999px;font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s,background .2s}
@@ -402,7 +405,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 
 <div id="announce" class="announce" hidden><div class="wrap"><span id="announceT"></span></div></div>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#" data-act="home" aria-label="MyModex হোম"><span class="mk" aria-hidden="true"><span>M<i>y</i></span></span><span class="wm"><b>MOD<em>EX</em></b><small>Premium Lifestyle</small></span></a>
+  <a class="logo gold" href="#" data-act="home" aria-label="MyModex হোম"><span class="mk" aria-hidden="true"><span>M<i>y</i></span><svg viewBox="0 0 72 62" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="gm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".28" stop-color="#F2C35A"/><stop offset=".6" stop-color="#C98B25"/><stop offset=".82" stop-color="#F0C25E"/><stop offset="1" stop-color="#9A6212"/></linearGradient><linearGradient id="gm2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98B25" stop-opacity="0"/><stop offset=".35" stop-color="#F2C35A"/><stop offset="1" stop-color="#FFF1B8"/></linearGradient></defs><polygon fill="url(#gm1)" points="4,46 4,10 14,10 26,27.5 38,10 48,10 48,46 39,46 39,25 28,41 24,41 13,25 13,46"/><path d="M51 24 L58 38 M66 24 L54.5 50 Q52.5 54 46 53" fill="none" stroke="url(#gm1)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 54 C22 62 48 58 70 33" fill="none" stroke="url(#gm2)" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="wm"><b>MOD<em>EX</em></b><small>Premium Lifestyle</small></span></a>
   <nav class="links" aria-label=""></nav>
   <span class="sp"></span>
   <div class="lang" id="lang" role="group"><button data-act="lang" data-l="bn" aria-pressed="true">বাং</button><button data-act="lang" data-l="en" aria-pressed="false">EN</button></div>

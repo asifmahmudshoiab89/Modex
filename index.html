@@ -629,6 +629,8 @@ const EN = {
 "নগদ":"Nagad",
 "ক্যাশ অন ডেলিভারি":"Cash on delivery",
 "যে নম্বর থেকে পাঠিয়েছেন *":"Number you sent from *",
+"যে নম্বর থেকে পাঠিয়েছেন (ঐচ্ছিক)":"Number you sent from (optional)",
+"পুরো নম্বর বা শেষ ৪ ডিজিট":"Full number or last 4 digits",
 "লেনদেন আইডি (TrxID) *":"Transaction ID (TrxID) *",
 "যেমন 8N7A6D5E4C":"e.g. 8N7A6D5E4C",
 "অতিরিক্ত নোট (ঐচ্ছিক)":"Additional note (optional)",
@@ -653,6 +655,7 @@ const EN = {
 "ডিজিটাল সার্ভিসে ক্যাশ অন ডেলিভারি নেই।":"Cash on delivery is not available for digital services.",
 "সঠিক লেনদেন আইডি (TrxID) দিন।":"Enter a valid transaction ID (TrxID).",
 "যে নম্বর থেকে পাঠিয়েছেন সেটি দিন।":"Enter the number you sent the payment from.",
+"নম্বরটি ঠিক নয়। পুরো নম্বর বা শেষ ৪ ডিজিট দিন।":"That number is not valid. Enter the full number or the last 4 digits.",
 "অর্ডার হচ্ছে…":"Placing order…",
 "অর্ডার গ্রহণ করা হয়েছে":"Order received",
 "আমরা পেমেন্ট যাচাই করে আপনার সাথে যোগাযোগ করব। আপনার অর্ডারের অবস্থা “আমার অর্ডার” থেকে দেখতে পারবেন।":"We will verify your payment and contact you. You can track your order status under “My orders”.",
@@ -927,7 +930,7 @@ function openCheckout(){
     <label class="pay"><input type="radio" name="pm" value="nagad"><b>${T('নগদ')}</b></label>
     ${TT.hasPhys&&!TT.hasDig?`<label class="pay"><input type="radio" name="pm" value="cod"><b>${T('ক্যাশ অন ডেলিভারি')}</b></label>`:''}
    </div><div class="payinfo" id="payinfo"></div>
-   <div class="two" id="trxrow"><label class="fld"><span>${T('যে নম্বর থেকে পাঠিয়েছেন *')}</span><input name="from" inputmode="tel" placeholder="01XXXXXXXXX" maxlength="16"></label><label class="fld"><span>${T('লেনদেন আইডি (TrxID) *')}</span><input name="trx" placeholder="${T('যেমন 8N7A6D5E4C')}" maxlength="14" autocapitalize="characters"></label></div></fieldset>
+   <div class="two" id="trxrow"><label class="fld"><span>${T('যে নম্বর থেকে পাঠিয়েছেন (ঐচ্ছিক)')}</span><input name="from" inputmode="tel" placeholder="${T('পুরো নম্বর বা শেষ ৪ ডিজিট')}" maxlength="16"></label><label class="fld"><span>${T('লেনদেন আইডি (TrxID) *')}</span><input name="trx" placeholder="${T('যেমন 8N7A6D5E4C')}" maxlength="14" autocapitalize="characters"></label></div></fieldset>
    <label class="fld"><span>${T('অতিরিক্ত নোট (ঐচ্ছিক)')}</span><textarea name="note" maxlength="300"></textarea></label>
    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
    <p class="err" id="err" role="alert"></p>
@@ -988,7 +991,7 @@ async function submitOrder(form){
   {
     trx=String(fd.get('trx')||'').trim().toUpperCase();from=normPh(fd.get('from'));
     if(!/^[A-Z0-9]{8,14}$/.test(trx)){err.textContent=T('সঠিক লেনদেন আইডি (TrxID) দিন।');return}
-    if(!PH_RE.test(from)){err.textContent=T('যে নম্বর থেকে পাঠিয়েছেন সেটি দিন।');return}
+    if(from&&!PH_RE.test(from)&&!/^\d{4}$/.test(from)){err.textContent=T('নম্বরটি ঠিক নয়। পুরো নম্বর বা শেষ ৪ ডিজিট দিন।');return}
   }
   const ship=shipFee(TT,area);
   const det={};
@@ -1106,7 +1109,7 @@ function adminOrders(O){
   const bar=fin.length?`<div class="delbar"><label><input type="checkbox" data-act-change="dall"${sel.length&&sel.length===fin.length?' checked':''}> সব সম্পন্ন/বাতিল বেছে নিন (${n2(fin.length)})</label>${sel.length?`<button type="button" class="btn danger" data-act="dopen">মুছুন (${n2(sel.length)})</button>`:''}</div>${S.dopen&&sel.length?`<div class="delbox" role="group"><p>${n2(sel.length)}টি অর্ডার স্থায়ীভাবে মুছে যাবে, আর ফেরত আনা যাবে না। নিশ্চিত করতে অ্যাডমিন পাসওয়ার্ড দিন।</p><input type="password" id="delpw" autocomplete="current-password" placeholder="অ্যাডমিন পাসওয়ার্ড"><div class="row"><button type="button" class="btn danger" data-act="dgo">নিশ্চিত করে মুছুন</button><button type="button" class="btn" data-act="dcancel">ফিরে যান</button></div><p class="err" id="delerr" role="alert">${esc(S.derr||'')}</p></div>`:''}`:'';
   return chips+bar+`<div class="olist">${list.map(o=>{const st=(S.status[o.no]||{}).s||'new';return `<article class="ord"><header><div>${(st==='delivered'||st==='cancelled')?`<label class="dsel"><input type="checkbox" data-act-change="dsel" data-no="${esc(o.no)}"${S.dsel&&S.dsel[o.no]?' checked':''} aria-label="ডিলিটের জন্য বেছে নিন"></label>`:''}<span class="no">${esc(o.no)}</span><br><small>${dt(o.at)}</small></div><div class="ctl"><span class="st ${st}">${STAT[st]}</span><select data-act-change="status" data-no="${esc(o.no)}" aria-label="স্ট্যাটাস">${Object.entries(STAT).map(([k,v])=>`<option value="${k}"${k===st?' selected':''}>${v}</option>`).join('')}</select></div></header>
   <div class="cols"><dl><dt>কাস্টমার</dt><dd>${esc(o.c.n)}<br>${esc(o.c.ph)} <button class="rm" data-act="copytxt" data-t="${esc(o.c.ph)}">কপি</button>${o.c.em?'<br>'+esc(o.c.em):''}</dd>${o.c.ad?`<dt>ঠিকানা (${o.c.area==='out'?'ঢাকার বাইরে':'ঢাকা'})</dt><dd>${esc(o.c.ad)}</dd>`:''}${o.note?`<dt>নোট</dt><dd>${esc(o.note)}</dd>`:''}</dl>
-  <dl><dt>আইটেম</dt><dd>${o.items.map(i=>`${esc(i.t)}${i.o?' ('+esc(i.o)+')':''} × ${n2(i.q)} = ${money(i.pr*i.q)}`).join('<br>')}</dd>${o.fl.length?`<dt>কাস্টমারের তথ্য</dt><dd>${o.fl.map(f=>`${esc(f.l)}: <b>${esc(f.v)}</b>`).join('<br>')}</dd>`:''}<dt>পেমেন্ট</dt><dd>${o.pay.m==='bkash'?'বিকাশ':o.pay.m==='nagad'?'নগদ':'ক্যাশ অন ডেলিভারি (অগ্রিম '+money(Math.min(COD_ADV,o.total))+' · বাকি '+money(Math.max(0,o.total-COD_ADV))+')'}${o.pay.trx?` · TrxID <b>${esc(o.pay.trx)}</b> · ${esc(o.pay.from)}`:''}<br><b class="num">মোট ${money(o.total)}</b></dd></dl></div></article>`}).join('')}</div>`;
+  <dl><dt>আইটেম</dt><dd>${o.items.map(i=>`${esc(i.t)}${i.o?' ('+esc(i.o)+')':''} × ${n2(i.q)} = ${money(i.pr*i.q)}`).join('<br>')}</dd>${o.fl.length?`<dt>কাস্টমারের তথ্য</dt><dd>${o.fl.map(f=>`${esc(f.l)}: <b>${esc(f.v)}</b>`).join('<br>')}</dd>`:''}<dt>পেমেন্ট</dt><dd>${o.pay.m==='bkash'?'বিকাশ':o.pay.m==='nagad'?'নগদ':'ক্যাশ অন ডেলিভারি (অগ্রিম '+money(Math.min(COD_ADV,o.total))+' · বাকি '+money(Math.max(0,o.total-COD_ADV))+')'}${o.pay.trx?` · TrxID <b>${esc(o.pay.trx)}</b>${o.pay.from?' · '+esc(o.pay.from):''}`:''}<br><b class="num">মোট ${money(o.total)}</b></dd></dl></div></article>`}).join('')}</div>`;
 }
 function adminProducts(){
   return `<div class="ctl" style="margin-bottom:14px;justify-content:space-between"><span class="hint">${n2(S.items.length)}টি পণ্য${S.fromDb?'':' · ডেমো তালিকা (প্রথম সেভে ডাটাবেসে যাবে)'}</span><button class="btn pri sm" data-act="pnew">${ui('plus',16)}নতুন পণ্য</button></div><div class="plist">${S.items.map(p=>`<div class="prow">${visual(p)}<div style="min-width:0"><h4>${esc(p.title)}</h4><small>${kindLabel(p.kind)} · ${money(minPrice(p))}${pcInfo(p)}${p.kind==='physical'&&p.stock!=null?' · স্টক '+n2(p.stock):''}${p.active===false?' · লুকানো':''}</small></div><div class="acts"><button class="btn sec sm" data-act="pedit" data-id="${esc(p.id)}">এডিট</button><button class="btn sec sm" data-act="ptoggle" data-id="${esc(p.id)}">${p.active===false?'দেখান':'লুকান'}</button><button class="btn sec sm" data-act="pdel" data-id="${esc(p.id)}">মুছুন</button></div></div>`).join('')}</div>`;

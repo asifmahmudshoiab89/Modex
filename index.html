@@ -9,7 +9,7 @@
 <style>html{color-scheme:light}[hidden]{display:none!important}body{margin:0}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <title>MyModex | Modex Premium Lifestyle</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%E0%A7%B3&display=swap">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Outfit:wght@700;800&family=Great+Vibes&display=swap">
 <style>
@@ -20,8 +20,8 @@
   --good:#12805A; --good-soft:rgba(18,128,90,.12); --warn:#9A6200; --warn-soft:rgba(200,130,0,.15); --bad:#C42D45; --bad-soft:rgba(196,45,69,.12);
   --tl1:94%; --tl2:86%; --il:34%;
   --shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(20,20,40,.08);
-  --font:'Inter','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --display:'Space Grotesk','Hind Siliguri',system-ui,sans-serif;
+  --font:'Noto Sans Bengali','Inter','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Noto Sans Bengali','Space Grotesk','Hind Siliguri',system-ui,sans-serif;
   --logo:'Outfit','Inter',system-ui,sans-serif;
   --r:22px; --ease:cubic-bezier(.2,.8,.2,1);
 }
@@ -514,6 +514,8 @@ const visual = p=>{
 /* ---------- helpers ---------- */
 const EN = {
 "আমাদের সম্পর্কে":"About us","ডেলিভারি ও পেমেন্ট":"Delivery & payment","যোগাযোগ":"Contact","প্রাইভেসি পলিসি":"Privacy policy",
+"ঢাকার ভেতরে {a}, ঢাকার বাইরে {b}। পণ্য বড় হলে ডেলিভারি চার্জ অর্ডারের সময় আমরা জানিয়ে দেব, অথবা WhatsApp-এ আগেই জেনে নিতে পারেন।":"Inside Dhaka {a}, outside Dhaka {b}. For large items we will confirm the delivery charge when you order, or you can ask us on WhatsApp first.","বড় পণ্যের ডেলিভারি চার্জ অর্ডারের সময় আমরা জানিয়ে দেব।":"For large items, we will confirm the delivery charge when you order.",
+"আমাদের সম্পর্কে":"About us","ডেলিভারি ও পেমেন্ট":"Delivery & payment","যোগাযোগ":"Contact","প্রাইভেসি পলিসি":"Privacy policy",
 "বিবরণ":"Description",
 "স্পেসিফিকেশন":"Specifications",
 "রিভিউ":"Reviews",
@@ -859,7 +861,7 @@ function promiseHTML(){
 }
 function faqHTML(){
   const st=S.st;
-  const Q=[[T('পেমেন্ট কীভাবে করব?'),T('চেকআউটে বিকাশ বা নগদ নম্বর দেখানো হবে। সেখানে সেন্ড মানি করে লেনদেন আইডি (TrxID) লিখে দিন।')],[T('ডিজিটাল সার্ভিস কখন পাব?'),T('পেমেন্ট যাচাই হওয়ার পর কাজ শুরু হয়। প্রতিটি সার্ভিসের পেজে বিস্তারিত দেওয়া আছে, আর অর্ডার আপডেট আমরা সরাসরি জানাব।')],[T('ফিজিক্যাল পণ্যের ডেলিভারি চার্জ কত?'),T('ঢাকার ভেতরে {a}, ঢাকার বাইরে {b}।',{a:money(st.deliveryDhaka),b:money(st.deliveryOutside)})+(+st.freeOver>0?T(' {n} বা তার বেশি টাকার গ্যাজেট কিনলে ডেলিভারি ফ্রি।',{n:money(st.freeOver)}):'')],[T('অর্ডারে ভুল হলে কী করব?'),T('অর্ডার নম্বর দিয়ে আমাদের জানান। প্রসেসিং শুরুর আগে বদলে দেওয়া যায়।')]];
+  const Q=[[T('পেমেন্ট কীভাবে করব?'),T('চেকআউটে বিকাশ বা নগদ নম্বর দেখানো হবে। সেখানে সেন্ড মানি করে লেনদেন আইডি (TrxID) লিখে দিন।')],[T('ডিজিটাল সার্ভিস কখন পাব?'),T('পেমেন্ট যাচাই হওয়ার পর কাজ শুরু হয়। প্রতিটি সার্ভিসের পেজে বিস্তারিত দেওয়া আছে, আর অর্ডার আপডেট আমরা সরাসরি জানাব।')],[T('ফিজিক্যাল পণ্যের ডেলিভারি চার্জ কত?'),T('ঢাকার ভেতরে {a}, ঢাকার বাইরে {b}। পণ্য বড় হলে ডেলিভারি চার্জ অর্ডারের সময় আমরা জানিয়ে দেব, অথবা WhatsApp-এ আগেই জেনে নিতে পারেন।',{a:money(st.deliveryDhaka),b:money(st.deliveryOutside)})],[T('অর্ডারে ভুল হলে কী করব?'),T('অর্ডার নম্বর দিয়ে আমাদের জানান। প্রসেসিং শুরুর আগে বদলে দেওয়া যায়।')]];
   return `<section class="sec wrap rv" id="faq"><div class="sec-h"><h2>${T('প্রশ্নোত্তর')}</h2></div><div class="faq">${Q.slice(0,3).map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div></section>`;
 }
 function renderHome(){
@@ -948,8 +950,7 @@ function rvStats(id){const a=(S.rv&&S.rv[id])||[],n=a.length,c=[0,0,0,0,0,0];a.f
 function ratingLine(id){const st=rvStats(id);if(!st.n)return `<div id="prate"></div>`;return `<button type="button" id="prate" class="prate" data-act="ptab" data-k="rev"><span class="stars" aria-hidden="true">${starStr(Math.round(st.avg))}</span> <b class="num">${avgFmt(st.avg)}</b> <span class="num">(${T('{n}টি রিভিউ',{n:n2(st.n)})})</span></button>`}
 function shipCards(p){
   if(p.kind!=='physical')return '';
-  const f=+S.st.freeOver||0;
-  return `<div class="shipopt"><h4>${T('ডেলিভারি অপশন')}</h4><div class="shipg"><div><b>${T('ঢাকার ভেতরে')}</b><span class="num">${money(S.st.deliveryDhaka)}</span></div><div><b>${T('ঢাকার বাইরে')}</b><span class="num">${money(S.st.deliveryOutside)}</span></div>${f?`<div class="fr"><b>${T('ফ্রি ডেলিভারি')}</b><span class="num">${T('{a} বা তার বেশি অর্ডারে',{a:money(f)})}</span></div>`:''}</div></div>`;
+  return `<div class="shipopt"><h4>${T('ডেলিভারি অপশন')}</h4><div class="shipg"><div><b>${T('ঢাকার ভেতরে')}</b><span class="num">${money(S.st.deliveryDhaka)}</span></div><div><b>${T('ঢাকার বাইরে')}</b><span class="num">${money(S.st.deliveryOutside)}</span></div></div><p class="hint" style="margin:8px 0 0">${T('বড় পণ্যের ডেলিভারি চার্জ অর্ডারের সময় আমরা জানিয়ে দেব।')}</p></div>`;
 }
 function ptabsHtml(p){
   const st=rvStats(p.id),tabs=[['desc',T('বিবরণ')],['spec',T('স্পেসিফিকেশন')],['rev',T('রিভিউ')+(st.n?' ('+n2(st.n)+')':'')]];
@@ -1404,7 +1405,7 @@ function applySettings(){
   a.hidden=!ann;$('#announceT').textContent=ann||'';
   const wa=waLink(T('হ্যালো Modex, আমার একটি প্রশ্ন আছে।'));
   {const l=T('WhatsApp-এ মেসেজ করুন');for(const id of ['waFab','waNav']){const e=$('#'+id);if(!e)continue;e.hidden=!wa;if(wa)e.href=wa;e.setAttribute('aria-label',id==='waNav'?T('সাপোর্ট'):l)}$('#waNavT').textContent=T('সাপোর্ট');fabVis()}
-  $('#footR').innerHTML=`<a href="#" data-act="policy">${T('পলিসি')}</a>`+`<a href="/about/">${T('আমাদের সম্পর্কে')}</a><a href="/delivery/">${T('ডেলিভারি ও পেমেন্ট')}</a><a href="/contact/">${T('যোগাযোগ')}</a><a href="/privacy/">${T('প্রাইভেসি পলিসি')}</a>`+(wa?`<a href="${esc(wa)}" target="_blank" rel="noopener">${T('WhatsApp-এ যোগাযোগ করুন')}</a>`:'')+'<span>© 2026 Modex</span>'+(S.admin?`<a href="#" data-act="admin">${T('অ্যাডমিন')}</a>`:'');
+  $('#footR').innerHTML=`<a href="#" data-act="policy">${T('পলিসি')}</a>`+`<a href="/about/">${T('আমাদের সম্পর্কে')}</a><a href="/delivery/">${T('ডেলিভারি ও পেমেন্ট')}</a><a href="/contact/">${T('যোগাযোগ')}</a><a href="/privacy/">${T('প্রাইভেসি পলিসি')}</a>`+`<a href="/about/">${T('আমাদের সম্পর্কে')}</a><a href="/delivery/">${T('ডেলিভারি ও পেমেন্ট')}</a><a href="/contact/">${T('যোগাযোগ')}</a><a href="/privacy/">${T('প্রাইভেসি পলিসি')}</a>`+(wa?`<a href="${esc(wa)}" target="_blank" rel="noopener">${T('WhatsApp-এ যোগাযোগ করুন')}</a>`:'')+'<span>© 2026 Modex</span>'+(S.admin?`<a href="#" data-act="admin">${T('অ্যাডমিন')}</a>`:'');
   const f=$('#faq');if(f&&S.route==='home'){const n=document.createElement('div');n.innerHTML=faqHTML();f.replaceWith(n.firstElementChild);observe()}
 }
 function paintNav(){
@@ -1687,14 +1688,14 @@ function openPolicy(){
    ['Returns','If a product arrives defective, damaged or different from what you ordered, tell us within 3 days of delivery with photos. We will replace it or refund you. Items must be unused and in their original packaging.'],
    ['Digital services','Work starts once payment is verified, so these cannot be cancelled after that. If we are unable to deliver, you get a full refund.'],
    ['Refunds','Refunds go back to the same bKash or Nagad number within 3 to 5 working days.'],
-   ['Delivery','Orders ship after payment is verified. Delivery is '+money(s.deliveryDhaka)+' inside Dhaka and '+money(s.deliveryOutside)+' outside'+(fr?', and free over '+money(s.freeOver):'')+'.'],
+   ['Delivery','Orders ship after payment is verified. Delivery is '+money(s.deliveryDhaka)+' inside Dhaka and '+money(s.deliveryOutside)+' outside'+'. For large items we will confirm the delivery charge when you order, or you can ask us on WhatsApp.'],
    ['Privacy','We use your details only to process and deliver your order. We never ask for your password or PIN.']
   ]:[
    ['অর্ডার বাতিল','প্রসেসিং শুরুর আগে যেকোনো সময় অর্ডার বাতিল করা যায়। “আমার অর্ডার” থেকে বাতিল করুন, অথবা অর্ডার নম্বর দিয়ে WhatsApp-এ জানান। পেমেন্ট করা থাকলে পুরো টাকা ফেরত পাবেন।'],
    ['রিটার্ন','পণ্য নষ্ট, ক্ষতিগ্রস্ত বা অর্ডারের সাথে না মিললে ডেলিভারির ৩ দিনের মধ্যে ছবিসহ জানান। আমরা বদলে দেব বা টাকা ফেরত দেব। পণ্য অব্যবহৃত ও আসল প্যাকেজিংয়ে থাকতে হবে।'],
    ['ডিজিটাল সার্ভিস','পেমেন্ট যাচাই হলেই কাজ শুরু হয়, তাই এরপর বাতিল করা যায় না। আমরা ডেলিভারি দিতে না পারলে পুরো টাকা ফেরত পাবেন।'],
    ['রিফান্ড','যে বিকাশ বা নগদ নম্বর থেকে পাঠিয়েছেন, সেখানেই ৩ থেকে ৫ কর্মদিবসের মধ্যে ফেরত যাবে।'],
-   ['ডেলিভারি','পেমেন্ট যাচাইয়ের পর পণ্য পাঠানো হয়। ডেলিভারি চার্জ ঢাকার ভেতরে '+money(s.deliveryDhaka)+', বাইরে '+money(s.deliveryOutside)+(fr?'; '+money(s.freeOver)+' বা তার বেশি টাকার অর্ডারে ফ্রি।':'।')],
+   ['ডেলিভারি','পেমেন্ট যাচাইয়ের পর পণ্য পাঠানো হয়। ডেলিভারি চার্জ ঢাকার ভেতরে '+money(s.deliveryDhaka)+', বাইরে '+money(s.deliveryOutside)+'। পণ্য বড় হলে চার্জ অর্ডারের সময় জানিয়ে দেব, বা WhatsApp-এ জেনে নিন।'],
    ['গোপনীয়তা','আপনার তথ্য শুধু অর্ডার প্রসেস ও ডেলিভারির জন্য ব্যবহার হয়। আমরা কখনো পাসওয়ার্ড বা PIN চাই না।']
   ];
   $('#dL').innerHTML=`<div class="dbox pol"><button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button><h2 style="font-size:22px;margin-bottom:4px">${en?'Policies':'পলিসি'}</h2>${P.map(x=>`<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>`).join('')}</div>`;

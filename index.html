@@ -346,7 +346,7 @@ pre.txt{white-space:pre-wrap;text-align:left;background:var(--surface2);border-r
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
 @media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
-.stat small{color:var(--muted);display:block;font-size:12px}.mpick{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#ddd);font-size:13px}.mpick[aria-pressed=true]{border-color:var(--brand,#111);font-weight:700}.mpick input{border:0;background:transparent;font:inherit;color:inherit;padding:2px}.stat.pos b{color:#15803d}.stat.neg b{color:#b91c1c}.stat b{font:700 24px var(--display)}
+.stat small{color:var(--muted);display:block;font-size:12px}.dsel{margin-right:8px}.delbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}.delbox{background:var(--surface);border-radius:14px;padding:14px;margin-bottom:14px;display:grid;gap:10px}.delbox input{padding:10px;border-radius:10px;border:1px solid var(--line,#ccc);font:inherit}.delbox .row{display:flex;gap:8px;flex-wrap:wrap}.delbox .err{color:#b91c1c;margin:0;min-height:1em}.btn.danger{background:#b91c1c;color:#fff}.mpick{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#ddd);font-size:13px}.mpick[aria-pressed=true]{border-color:var(--brand,#111);font-weight:700}.mpick input{border:0;background:transparent;font:inherit;color:inherit;padding:2px}.stat.pos b{color:#15803d}.stat.neg b{color:#b91c1c}.stat b{font:700 24px var(--display)}
 .ord{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px;min-width:0}
 .ord header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .ord .no{font:700 16px var(--display)} .ord small{color:var(--muted)}
@@ -1096,7 +1096,9 @@ function adminOrders(O){
   const inPend=f==='pending'||PEND.includes(f);
   const chips=`<div class="tabs" style="margin-bottom:10px" role="group">${main.map(t=>`<button data-act="of" data-k="${t[0]}" aria-pressed="${t[0]==='pending'?inPend:f===t[0]}">${t[1]} (${n2(t[2])})</button>`).join('')}</div>${inPend?`<div class="tabs" style="margin-bottom:10px" role="group">${[['pending','সব পেন্ডিং',cnt(PEND)],['new','নতুন',cnt(['new'])],['paid','পেমেন্ট যাচাই',cnt(['paid'])],['processing','প্রসেসিং',cnt(['processing'])]].map(t=>`<button data-act="of" data-k="${t[0]}" aria-pressed="${f===t[0]}">${t[1]} (${n2(t[2])})</button>`).join('')}</div>`:''}<label class="fld" style="max-width:360px;margin-bottom:14px"><span>খুঁজুন (অর্ডার নম্বর, নাম বা ফোন)</span><input type="search" data-act-change="osearch" value="${esc(S.oq||'')}"></label>`;
   if(!list.length)return chips+'<div class="empty" style="padding:40px 0">কোনো অর্ডার নেই। কাস্টমার অর্ডার দিলে এখানে দেখা যাবে।</div>';
-  return chips+`<div class="olist">${list.map(o=>{const st=(S.status[o.no]||{}).s||'new';return `<article class="ord"><header><div><span class="no">${esc(o.no)}</span><br><small>${dt(o.at)}</small></div><div class="ctl"><span class="st ${st}">${STAT[st]}</span><select data-act-change="status" data-no="${esc(o.no)}" aria-label="স্ট্যাটাস">${Object.entries(STAT).map(([k,v])=>`<option value="${k}"${k===st?' selected':''}>${v}</option>`).join('')}</select></div></header>
+  const fin=list.filter(o=>['delivered','cancelled'].includes(stOf(o))),sel=fin.filter(o=>S.dsel&&S.dsel[o.no]);
+  const bar=fin.length?`<div class="delbar"><label><input type="checkbox" data-act-change="dall"${sel.length&&sel.length===fin.length?' checked':''}> সব সম্পন্ন/বাতিল বেছে নিন (${n2(fin.length)})</label>${sel.length?`<button type="button" class="btn danger" data-act="dopen">মুছুন (${n2(sel.length)})</button>`:''}</div>${S.dopen&&sel.length?`<div class="delbox" role="group"><p>${n2(sel.length)}টি অর্ডার স্থায়ীভাবে মুছে যাবে, আর ফেরত আনা যাবে না। নিশ্চিত করতে অ্যাডমিন পাসওয়ার্ড দিন।</p><input type="password" id="delpw" autocomplete="current-password" placeholder="অ্যাডমিন পাসওয়ার্ড"><div class="row"><button type="button" class="btn danger" data-act="dgo">নিশ্চিত করে মুছুন</button><button type="button" class="btn" data-act="dcancel">বাতিল</button></div><p class="err" id="delerr" role="alert">${esc(S.derr||'')}</p></div>`:''}`:'';
+  return chips+bar+`<div class="olist">${list.map(o=>{const st=(S.status[o.no]||{}).s||'new';return `<article class="ord"><header><div>${(st==='delivered'||st==='cancelled')?`<label class="dsel"><input type="checkbox" data-act-change="dsel" data-no="${esc(o.no)}"${S.dsel&&S.dsel[o.no]?' checked':''} aria-label="ডিলিটের জন্য বেছে নিন"></label>`:''}<span class="no">${esc(o.no)}</span><br><small>${dt(o.at)}</small></div><div class="ctl"><span class="st ${st}">${STAT[st]}</span><select data-act-change="status" data-no="${esc(o.no)}" aria-label="স্ট্যাটাস">${Object.entries(STAT).map(([k,v])=>`<option value="${k}"${k===st?' selected':''}>${v}</option>`).join('')}</select></div></header>
   <div class="cols"><dl><dt>কাস্টমার</dt><dd>${esc(o.c.n)}<br>${esc(o.c.ph)} <button class="rm" data-act="copytxt" data-t="${esc(o.c.ph)}">কপি</button>${o.c.em?'<br>'+esc(o.c.em):''}</dd>${o.c.ad?`<dt>ঠিকানা (${o.c.area==='out'?'ঢাকার বাইরে':'ঢাকা'})</dt><dd>${esc(o.c.ad)}</dd>`:''}${o.note?`<dt>নোট</dt><dd>${esc(o.note)}</dd>`:''}</dl>
   <dl><dt>আইটেম</dt><dd>${o.items.map(i=>`${esc(i.t)}${i.o?' ('+esc(i.o)+')':''} × ${n2(i.q)} = ${money(i.pr*i.q)}`).join('<br>')}</dd>${o.fl.length?`<dt>কাস্টমারের তথ্য</dt><dd>${o.fl.map(f=>`${esc(f.l)}: <b>${esc(f.v)}</b>`).join('<br>')}</dd>`:''}<dt>পেমেন্ট</dt><dd>${o.pay.m==='bkash'?'বিকাশ':o.pay.m==='nagad'?'নগদ':'ক্যাশ অন ডেলিভারি'}${o.pay.trx?` · TrxID <b>${esc(o.pay.trx)}</b> · ${esc(o.pay.from)}`:''}<br><b class="num">মোট ${money(o.total)}</b></dd></dl></div></article>`}).join('')}</div>`;
 }
@@ -1499,6 +1501,18 @@ document.addEventListener('click',async e=>{
      const ses=(await S.sb.auth.getSession()).data.session;const r=await afn('remove',{user_id:el.dataset.id},ses&&ses.access_token);
      toast(r.d.ok?'অ্যাডমিন সরানো হয়েছে':'সরানো যায়নি');await loadTeam();renderAdmin(true);break}
    case 'of':S.ofilter=el.dataset.k;renderAdmin();break;
+   case 'dopen':S.dopen=true;S.derr='';renderAdmin(true);break;
+   case 'dcancel':S.dopen=false;S.derr='';renderAdmin(true);break;
+   case 'dgo':{
+     const pwEl=document.getElementById('delpw'),pw=pwEl?pwEl.value:'';const nos=Object.keys(S.dsel||{});
+     if(!pw){S.derr='পাসওয়ার্ড দিন।';renderAdmin(true);break}
+     el.disabled=true;
+     const ses=(await S.sb.auth.getSession()).data.session;
+     let r;try{const x=await fetch(SB_URL+'/functions/v1/admin-delete-orders',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,Authorization:'Bearer '+(ses&&ses.access_token)},body:JSON.stringify({password:pw,orders:nos})});let d={};try{d=await x.json()}catch(e){}r={ok:x.ok,d}}catch(e){r={ok:false,d:{error:'net'}}}
+     if(pwEl)pwEl.value='';
+     if(r.ok&&r.d.ok){S.dsel={};S.dopen=false;S.derr='';await loadOrders();toast(n2(r.d.deleted)+'টি অর্ডার মুছে গেছে');renderAdmin(true)}
+     else{S.derr=r.d.error==='badpw'?'পাসওয়ার্ড ভুল। আর '+n2(r.d.left)+' বার চেষ্টা করা যাবে।':r.d.error==='locked'?'অনেকবার ভুল হয়েছে, ১৫ মিনিট পরে চেষ্টা করুন।':r.d.error==='auth'?'আবার সাইন ইন করুন।':'মোছা যায়নি, আবার চেষ্টা করুন।';renderAdmin(true)}
+     break}
    case 'orange':S.range=el.dataset.k;renderAdmin(true);break;
    case 'pnew':openEdit(null);break;
    case 'pedit':openEdit(el.dataset.id);break;
@@ -1517,6 +1531,8 @@ document.addEventListener('change',async e=>{
   if(t.id==='sort'){S.f.sort=t.value;renderGrid()}
   else if(t.name==='pm'||t.name==='area'){paintPayInfo();paintSum()}
   else if(t.dataset&&t.dataset.actChange==='rmonth'){if(t.value){S.range='month';S.rmonth=t.value}else{S.range='all'}renderAdmin(true)}
+  else if(t.dataset&&t.dataset.actChange==='dsel'){S.dsel=S.dsel||{};if(t.checked)S.dsel[t.dataset.no]=1;else delete S.dsel[t.dataset.no];if(!Object.keys(S.dsel).length)S.dopen=false;S.derr='';renderAdmin(true)}
+  else if(t.dataset&&t.dataset.actChange==='dall'){S.dsel={};if(t.checked)allOrders().filter(o=>inRange(o.at)&&['delivered','cancelled'].includes(stOf(o))).forEach(o=>{S.dsel[o.no]=1});else S.dopen=false;S.derr='';renderAdmin(true)}
   else if(t.dataset&&t.dataset.actChange==='osearch'){S.oq=t.value;renderAdmin(true)}
   else if(t.dataset&&t.dataset.actChange==='status'){
     const v=t.value==='new'?'pending':t.value;

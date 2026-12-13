@@ -1519,6 +1519,7 @@ async function loadProducts(){
   S.items=r.data.map(rowToItem);S.fromDb=true;
   if(!S.loading&&S.route==='home')renderGrid();
   deepOpen();
+  if(S.hrv==null)loadHomeReviews();
   return true;
 }
 function deepOpen(){const m=(location.hash||'').match(/^#product-(.+)$/);if(!m||S._deep===m[1])return;const p=S.items.find(x=>x.id===m[1]);if(p&&S.route==='home'){S._deep=m[1];try{openProduct(p.id)}catch(e){}}}

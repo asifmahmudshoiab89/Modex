@@ -1576,9 +1576,10 @@ function watch(){
 }
 
 /* ---------- events ---------- */
+document.addEventListener('cancel',e=>{if(e.target&&e.target.id==='dE')e.preventDefault()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('#dA')&&/INPUT/.test(e.target.tagName)){const b=$('#dA [data-act="csubmit"]');if(b)b.click()}});
 document.addEventListener('click',async e=>{
-  const dlg=e.target;if(dlg instanceof HTMLDialogElement&&dlg.open){dlg.close();return}
+  const dlg=e.target;if(dlg instanceof HTMLDialogElement&&dlg.open){if(!['dE','dK','dA'].includes(dlg.id))dlg.close();return}
   const el=e.target.closest('[data-act]');if(!el)return;
   const a=el.dataset.act;
   if(a!=='copytxt'&&el.tagName==='A'&&el.getAttribute('href')==='#')e.preventDefault();

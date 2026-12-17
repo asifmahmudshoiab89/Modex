@@ -301,7 +301,7 @@ dialog.drawer .dbox{height:100%;border-radius:0;display:flex;flex-direction:colu
 .opt{padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);font-size:14px;font-weight:500;transition:all .2s;text-align:left}
 .opt small{display:block;color:var(--muted);font-weight:400}
 .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
-.prate{display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;font-size:14px;color:var(--ink)}.stars{color:#E8A93A;letter-spacing:1px}
+.soc{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}.orsep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:14px 0}.orsep:before,.orsep:after{content:'';flex:1;height:1px;background:var(--line)}.prate{display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;font-size:14px;color:var(--ink)}.stars{color:#E8A93A;letter-spacing:1px}
 .shipopt{margin-top:18px}.shipopt h4{margin:0 0 8px;font-size:14px}.shipg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.shipg>div{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:13px}.shipg b{font-size:13px}.shipg .num{font-weight:700;color:var(--accent)}.shipg .fr{border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--surface))}
 .ptabs{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}.ptabbar{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:16px}.ptabbar button{padding:12px 16px;font-weight:600;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}.ptabbar button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
 .ptxt{line-height:1.8;font-size:15px;color:var(--ink);margin:0;max-width:75ch}.spec{display:grid;gap:0;max-width:640px}.spec>div{display:flex;justify-content:space-between;gap:16px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:14px}.spec span{color:var(--muted)}.spec b{font-weight:600;text-align:right}
@@ -513,6 +513,7 @@ const visual = p=>{
 
 /* ---------- helpers ---------- */
 const EN = {
+"Google দিয়ে চালিয়ে যান":"Continue with Google","Facebook দিয়ে চালিয়ে যান":"Continue with Facebook","Apple দিয়ে চালিয়ে যান":"Continue with Apple","অথবা":"or","এখন সাইন ইন করা যাচ্ছে না। আবার চেষ্টা করুন।":"Sign-in is unavailable right now. Please try again.",
 "কাস্টমার রিভিউ":"Customer reviews","এখনো কোনো রিভিউ নেই। পণ্য কিনে হাতে পেলে আপনিই প্রথম রিভিউ দিতে পারবেন।":"No reviews yet. Once you receive a product, you can be the first to review it.",
 "ঢাকার ভেতরে {a}, ঢাকার বাইরে {b}। পণ্য বড় হলে ডেলিভারি চার্জ অর্ডারের সময় আমরা জানিয়ে দেব, অথবা WhatsApp-এ আগেই জেনে নিতে পারেন।":"Inside Dhaka {a}, outside Dhaka {b}. For large items we will confirm the delivery charge when you order, or you can ask us on WhatsApp first.","বড় পণ্যের ডেলিভারি চার্জ অর্ডারের সময় আমরা জানিয়ে দেব।":"For large items, we will confirm the delivery charge when you order.",
 "আমাদের সম্পর্কে":"About us","ডেলিভারি ও পেমেন্ট":"Delivery & payment","যোগাযোগ":"Contact","প্রাইভেসি পলিসি":"Privacy policy",
@@ -1455,12 +1456,38 @@ function mapOrder(r){
 async function initBackend(){
   if(!window.supabase)return;
   S.sb=window.supabase.createClient(SB_URL,SB_KEY);
+  loadAuthProviders();
   let {data}=await S.sb.auth.getSession(),ses=data&&data.session;
   if(!ses){try{const r=await S.sb.auth.signInAnonymously();ses=r.data&&r.data.session}catch(e){}}
   S.uid=ses?ses.user.id:null;S.anon=ses?!!ses.user.is_anonymous:true;setCu(ses&&ses.user);
   await checkAdmin();
 }
-function setCu(u){const m=u&&!u.is_anonymous&&u.user_metadata;S.cu=m&&m.kind?{name:m.name||'',kind:m.kind,login:m.kind==='phone'?(m.phone||''):(u.email||'')}:null}
+const SOC=['google','facebook','apple'];
+function setCu(u){
+  const m=u&&!u.is_anonymous&&u.user_metadata,pr=u&&u.app_metadata&&u.app_metadata.provider;
+  if(m&&m.kind)S.cu={name:m.name||'',kind:m.kind,login:m.kind==='phone'?(m.phone||''):(u.email||'')};
+  else if(m&&SOC.includes(pr))S.cu={name:m.name||m.full_name||'',kind:pr,login:u.email||''};
+  else S.cu=null;
+}
+async function loadAuthProviders(){
+  try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});const j=await r.json();S.ext=j&&j.external||{}}catch(e){S.ext={}}
+}
+function socialBtns(){
+  const e=S.ext||{},L={google:['Google',T('Google দিয়ে চালিয়ে যান')],facebook:['Facebook',T('Facebook দিয়ে চালিয়ে যান')],apple:['Apple',T('Apple দিয়ে চালিয়ে যান')]};
+  const on=SOC.filter(k=>e[k]);if(!on.length)return '';
+  const ic={google:'<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 010-9.4l-7.9-6.1a24 24 0 000 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>',facebook:'<svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg>',apple:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8c-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.800 2.500 3.100 2.500 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.400c.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.700-1-2.700-4.100zM14 5.500c.7-.8 1.100-1.900 1-3-1 0-2.100.7-2.800 1.500-.6.700-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.400z"/></svg>'};
+  return `<div style="display:grid;gap:10px">${on.map(k=>`<button type="button" class="btn sec soc" data-act="oauth" data-p="${k}">${ic[k]}<span>${L[k][1]}</span></button>`).join('')}</div><div class="orsep"><span>${T('অথবা')}</span></div>`;
+}
+async function oauthStart(btn){
+  const p=btn.dataset.p;btn.disabled=true;S.cerr='';
+  const opts={redirectTo:location.origin+'/'};
+  try{
+    let r=null;
+    if(S.anon&&S.sb.auth.linkIdentity){r=await S.sb.auth.linkIdentity({provider:p,options:opts});if(r&&r.error)r=null}
+    if(!r||(!r.data)){r=await S.sb.auth.signInWithOAuth({provider:p,options:opts})}
+    if(r&&r.error){S.cerr=T('এখন সাইন ইন করা যাচ্ছে না। আবার চেষ্টা করুন।');const e=$('#cErr');if(e)e.textContent=S.cerr;btn.disabled=false}
+  }catch(e){btn.disabled=false}
+}
 function loginOf(id){id=String(id||'').trim();if(id.includes('@'))return id.toLowerCase();let d=digits(id);if(d.length===13&&d.startsWith('88'))d=d.slice(2);return PH_RE.test(d)?'p'+d+'@phone.mymodex.com':''}
 function openAcct(){
   const d=$('#dA'),x=`<button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button>`;
@@ -1469,7 +1496,7 @@ function openAcct(){
   }else{
     const up=(S.cmode||'up')==='up';
     d.innerHTML=`<div class="dbox">${x}<h2 style="font-size:22px;margin-bottom:6px">${up?T('অ্যাকাউন্ট তৈরি করুন'):T('সাইন ইন')}</h2><p class="hint" style="margin:0 0 14px">${up?T('অ্যাকাউন্ট থাকলে যেকোনো ডিভাইস থেকে আপনার অর্ডার দেখতে পারবেন। অ্যাকাউন্ট না খুলেও কেনা যায়।'):T('ফোন নম্বর বা ইমেইল দিয়ে সাইন ইন করুন।')}</p>
-    <div style="display:grid;gap:12px">${up?`<label class="fld"><span>${T('আপনার নাম *')}</span><input id="cNm" maxlength="80" autocomplete="name"></label>`:''}
+    ${socialBtns()}<div style="display:grid;gap:12px">${up?`<label class="fld"><span>${T('আপনার নাম *')}</span><input id="cNm" maxlength="80" autocomplete="name"></label>`:''}
     <label class="fld"><span>${T('ফোন নম্বর বা Gmail')}</span><input id="cId" autocomplete="username" inputmode="email" placeholder="01XXXXXXXXX / name@gmail.com"></label>
     <label class="fld"><span>${up?T('পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)'):T('পাসওয়ার্ড')}</span><input id="cPw" type="password" autocomplete="${up?'new-password':'current-password'}" maxlength="72"></label>
     <p class="err" id="cErr" role="alert" style="color:#b91c1c;margin:0;min-height:1em">${esc(S.cerr||'')}</p>
@@ -1655,7 +1682,7 @@ function adminCustomers(){
   const head=`<div class="stats">${card('মোট অ্যাকাউন্ট',n2(S.cust.length))}${card('ফোন নম্বর দিয়ে',n2(ph))}${card('ইমেইল দিয়ে',n2(em))}${card('আজ খোলা হয়েছে',n2(S.cust.filter(c=>inRange2(Date.parse(c.created_at))).length))}</div>`;
   const srch=`<label class="fld" style="max-width:360px;margin-bottom:14px"><span>খুঁজুন (নাম, ফোন বা ইমেইল)</span><input type="search" data-act-change="csearch" value="${esc(S.cq||'')}"></label><p class="hint" style="margin:-4px 0 14px">নিরাপত্তার জন্য পাসওয়ার্ড কেউ দেখতে পারে না, এমনকি অ্যাডমিনও না। পাসওয়ার্ড এনক্রিপ্ট হয়ে জমা থাকে।</p>`;
   if(!A.length)return head+srch+'<p class="hint">'+(S.cust.length?'কোনো মিল পাওয়া যায়নি।':'এখনো কেউ অ্যাকাউন্ট খোলেনি।')+'</p>';
-  return head+srch+`<div class="olist">${A.map(c=>`<article class="ord"><header><div><span class="no">${esc(c.name||'—')}</span><br><small>${c.kind==='phone'?'ফোন':'ইমেইল'}: <b class="num">${esc(c.login||'')}</b></small></div><div class="ctl"><span class="st new">${n2(c.orders)}টি অর্ডার</span></div></header><dl><dt>অ্যাকাউন্ট খুলেছেন</dt><dd>${dt(Date.parse(c.created_at))}</dd><dt>শেষ সাইন ইন</dt><dd>${c.last_sign_in_at?dt(Date.parse(c.last_sign_in_at)):'—'}</dd><dt>সম্পন্ন অর্ডারে কেনা</dt><dd class="num">${money(+c.spent||0)}</dd></dl></article>`).join('')}</div>`;
+  return head+srch+`<div class="olist">${A.map(c=>`<article class="ord"><header><div><span class="no">${esc(c.name||'—')}</span><br><small>${c.kind==='phone'?'ফোন':c.kind==='google'?'Google':c.kind==='facebook'?'Facebook':c.kind==='apple'?'Apple':'ইমেইল'}: <b class="num">${esc(c.login||'')}</b></small></div><div class="ctl"><span class="st new">${n2(c.orders)}টি অর্ডার</span></div></header><dl><dt>অ্যাকাউন্ট খুলেছেন</dt><dd>${dt(Date.parse(c.created_at))}</dd><dt>শেষ সাইন ইন</dt><dd>${c.last_sign_in_at?dt(Date.parse(c.last_sign_in_at)):'—'}</dd><dt>সম্পন্ন অর্ডারে কেনা</dt><dd class="num">${money(+c.spent||0)}</dd></dl></article>`).join('')}</div>`;
 }
 function inRange2(t){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();return t>=d0}
 async function loadLog(){
@@ -1754,6 +1781,7 @@ document.addEventListener('click',async e=>{
    case 'myorders':if($('#dA').open)$('#dA').close();openMy();break;
    case 'ptab':S.ptab=el.dataset.k;paintPTabs();if(el.dataset.k==='rev'){const x=$('#ptabs');if(x)x.scrollIntoView({block:'start',behavior:'smooth'})}break;
    case 'rstar':{S.rrate=+el.dataset.n;document.querySelectorAll('.rstars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=S.rrate));break}
+   case 'oauth':oauthStart(el);break;
    case 'rsubmit':submitReview(el);break;
    case 'rlogin':$('#dP').close();S.cerr='';openAcct();break;
    case 'acct':S.cerr='';openAcct();break;

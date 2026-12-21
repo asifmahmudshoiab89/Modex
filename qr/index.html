@@ -198,7 +198,7 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .lg img,.lg .pl,.pay .pl,.cv{background:rgba(255,255,255,.9);border-color:rgba(255,255,255,.3)}
 .foot{color:rgba(190,184,240,.6)}
 /* hub */
-.hub{background:transparent;padding-bottom:44px}
+.hub{background:transparent;padding-bottom:44px;position:relative}
 .cover{height:auto;aspect-ratio:820/312;max-height:230px;border-radius:0;background:linear-gradient(160deg,var(--brand),#2f7bff) center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%);mask-image:linear-gradient(#000 80%,transparent 100%);cursor:zoom-in}
 .cover.nocv{cursor:default}
 .profile{margin-top:-46px;position:relative}
@@ -234,6 +234,11 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .sic.img{background:#fff!important;overflow:hidden}
 .sic.img img{width:100%;height:100%;object-fit:cover;display:block}
 .sicw{width:44px;height:44px;flex:none}
+/* language toggle */
+.lang{position:absolute;top:12px;right:12px;z-index:6;display:flex;padding:3px;border-radius:999px;background:rgba(14,10,40,.55);border:1px solid rgba(255,255,255,.2);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.lang button{border:0;background:transparent;color:#d8d2ff;font-weight:700;font-size:.74rem;line-height:1;font-family:inherit;padding:7px 11px;border-radius:999px;cursor:pointer;min-width:38px;transition:background .25s,color .25s}
+.lang button.on{background:linear-gradient(135deg,var(--brand),#2f7bff);color:#fff;box-shadow:0 2px 8px rgba(80,70,255,.5)}
+.wrap{position:relative}
 /* view counter */
 .views{display:inline-flex;align-items:center;gap:6px;margin:12px auto 0;padding:5px 13px 5px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--mute);font-size:.78rem;line-height:1;letter-spacing:.2px}
 .views svg{width:15px;height:15px;flex:none;opacity:.9}
@@ -2653,11 +2658,34 @@ document.addEventListener('click', e => {
   location.href = 'whatsapp://send?phone=' + m[1] + (m[2] ? '&' + m[2] : '');
   setTimeout(() => { document.removeEventListener('visibilitychange', onVis); if (!left && !document.hidden) window.open(a.href, '_blank', 'noopener'); }, 1600);
 });
+let LANG = (() => { try { const l = localStorage.getItem('qrhub:lang'); if (l === 'bn' || l === 'en') return l; } catch (e) {} return 'en'; })();
+document.documentElement.lang = LANG === 'en' ? 'en' : 'bn';
+const EN = {
+  'যোগাযোগ': 'Contact', 'পেমেন্ট করুন': 'Pay', 'আমাদের সম্পর্কে': 'About us', 'ফাইল ডাউনলোড': 'Downloads', 'কপি': 'Copy', 'কপি হয়েছে ✓': 'Copied ✓', '✓ কপি হয়েছে': '✓ Copied', 'নামান': 'Download', 'ভিউ': 'views', 'মোট ভিজিটর': 'Total visitors',
+  'WhatsApp-এ মেসেজ করুন': 'Message on WhatsApp', 'কল করুন': 'Call us', 'ইমেইল পাঠান': 'Send an email', 'আপনার ডকুমেন্ট পাঠান': 'Send your documents', 'ডকুমেন্ট পাঠান': 'Send your documents', 'ছবি, PDF বা ফাইল আমাদের পাঠান': 'Send us photos, PDFs or files', 'সোশ্যাল মিডিয়া': 'Social media', 'শীঘ্রই তথ্য যোগ করা হবে।': 'Details coming soon.', 'পেমেন্ট': 'Payment', 'ফাইল': 'File', 'লোড হচ্ছে…': 'Loading…', 'আবার চেষ্টা করুন': 'Try again',
+  'পেজ লোড হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।': 'Could not load the page. Please check your internet and try again.',
+  'পাঠিয়ে দিন': 'Send', 'কমপক্ষে একটি ফাইল বাছাই করুন।': 'Please choose at least one file.', 'আবার চেষ্টা করুন।': 'Please try again.', 'পাঠানো হয়েছে': 'Sent!', 'আরেকটি পাঠান': 'Send another', 'হোমে ফিরুন': 'Back to home', 'হোম': 'Home', 'ফাইল বাছাই করুন': 'Choose files', 'এখানে ট্যাপ করে ছবি/ফাইল বাছাই করুন': 'Tap here to choose photos or files', '🔒 আপনার ফাইল শুধু দোকানের মালিক দেখতে পারবেন।': '🔒 Only the shop owner can see your files.'
+};
+const t = s => (LANG === 'en' && EN[s]) || s;
+const WORDS = { 'বিকাশ': 'bKash', 'নগদ': 'Nagad', 'রকেট': 'Rocket', 'উপায়': 'Upay', 'পার্সোনাল': 'Personal', 'পারসোনাল': 'Personal', 'এজেন্ট': 'Agent', 'মার্চেন্ট': 'Merchant', 'ব্যাংক': 'Bank', 'ব্যাংকের': 'Bank', 'ব্রাঞ্চ': 'Branch', 'অ্যাকাউন্ট': 'Account', 'একাউন্ট': 'Account', 'নম্বর': 'Number', 'নাম্বার': 'Number', 'নাম': 'Name', 'হোয়াটসঅ্যাপ': 'WhatsApp', 'জিমেইল': 'Gmail', 'ইমেইল': 'Email', 'ইমেল': 'Email', 'ফোন': 'Phone', 'মোবাইল': 'Mobile', 'ঠিকানা': 'Address', 'দোকান': 'Shop', 'প্রাইস': 'Price', 'লিস্ট': 'List', 'ফেসবুক': 'Facebook', 'ইউটিউব': 'YouTube', 'পেজ': 'Page', 'ওয়েবসাইট': 'Website', 'টিকটক': 'TikTok', 'ইনস্টাগ্রাম': 'Instagram', 'টেলিগ্রাম': 'Telegram', 'খোলার': 'Opening', 'সময়': 'hours', 'ঢাকা,': 'Dhaka,', 'ঢাকা': 'Dhaka', 'বাংলাদেশ': 'Bangladesh', 'গ্যাজেট': 'Gadgets', 'ও': '&', 'এবং': 'and', 'কল': 'Call', 'মেসেজ': 'Message', 'পাঠান': 'Send', 'ডাউনলোড': 'Download', 'লোকেশন': 'Location', 'ম্যাপ': 'Map', 'অফিস': 'Office', 'সার্ভিস': 'Service', 'সেন্টার': 'Center', 'ইলেকট্রনিক্স': 'Electronics', 'ইলেকট্রনিক': 'Electronic', 'সাপোর্ট': 'Support', 'কাস্টমার': 'Customer', 'কেয়ার': 'Care', 'হটলাইন': 'Hotline', 'শনিবার': 'Saturday', 'রবিবার': 'Sunday', 'শুক্রবার': 'Friday', 'বন্ধ': 'closed', 'সকাল': 'AM', 'রাত': 'PM', 'থেকে': 'to' };
+function enText(x) {
+  const str = toEn(String(x == null ? '' : x)); if (!/[\u0980-\u09FF]/.test(str)) return str;
+  return str.split(/(\s+)/).map(w => { if (!w.trim()) return w; const m = /^([^\u0980-\u09FFA-Za-z0-9]*)(.*?)([^\u0980-\u09FFA-Za-z0-9]*)$/.exec(w); return m[1] + (WORDS[m[2]] || m[2]) + m[3]; }).join('');
+}
+const tx = (it, k, def) => { const v = (it[k] || '').trim(); if (LANG !== 'en') return v || (def ? def : ''); const e = (it[k + '_en'] || '').trim(); return e || (v ? enText(v) : (def ? t(def) : '')); };
+const sx = (st, k, def) => { const v = (st[k] || '').trim(); if (LANG !== 'en') return v || def || ''; const e = (st[k + '_en'] || '').trim(); if (e) return e; if (v && v !== def) { const r = enText(v); if (!/[\u0980-\u09FF]/.test(r)) return r; } return def ? t(def) : (v ? enText(v) : ''); };
+function langToggle(rerender) {
+  const mk = (code, txt) => h('button', { type: 'button', class: LANG === code ? 'on' : '', 'aria-label': code === 'en' ? 'English' : 'বাংলা', onclick: () => {
+    if (LANG === code) return; LANG = code; try { localStorage.setItem('qrhub:lang', code); } catch (e) {}
+    document.documentElement.lang = code === 'en' ? 'en' : 'bn'; const y = window.scrollY; rerender(); window.scrollTo(0, y);
+  } }, txt);
+  return h('div', { class: 'lang' }, mk('en', 'EN'), mk('bn', 'বাং'));
+}
 async function copyText(txt, btn) {
   try { await navigator.clipboard.writeText(txt); }
   catch (e) { const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = txt; document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) {} ta.remove(); }
-  if (btn) { const o = btn.textContent; btn.textContent = '✓ কপি হয়েছে'; btn.classList.add('done'); setTimeout(() => { btn.textContent = o; btn.classList.remove('done'); }, 1700); }
-  else toast('কপি হয়েছে ✓');
+  if (btn) { const o = btn.textContent; btn.textContent = t('✓ কপি হয়েছে'); btn.classList.add('done'); setTimeout(() => { btn.textContent = o; btn.classList.remove('done'); }, 1700); }
+  else toast(t('কপি হয়েছে ✓'));
 }
 function toEn(s) { return String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)); }
 function digits(s) { return toEn(s).replace(/\D/g, ''); }
@@ -2781,7 +2809,7 @@ function vcardText(name, phones, email) {
   return L.join('\r\n');
 }
 const BN = '০১২৩৪৫৬৭৮৯';
-const bnNum = n => Number(n).toLocaleString('en-IN').replace(/\d/g, d => BN[d]);
+const bnNum = n => { const x = Number(n).toLocaleString('en-IN'); return LANG === 'en' ? x : x.replace(/\d/g, d => BN[d]); };
 let viewsOnce = null;
 function loadViews(el) {
   const n = el.querySelector('.vn');
@@ -2799,7 +2827,7 @@ function loadViews(el) {
 }
 function renderHub(root, st, items, still) {
   applyTheme(st);
-  document.title = st.shop_name || 'যোগাযোগ';
+  document.title = st.shop_name || t('যোগাযোগ');
   root.innerHTML = '';
   const hub = h('div', { class: 'hub' });
   const first = Array.from(st.shop_name || '').filter(c => c.trim())[0] || '★';
@@ -2811,19 +2839,19 @@ function renderHub(root, st, items, still) {
     document.body.append(o);
   }); else cover.classList.add('nocv');
   const hero = h('header', { class: 'profile' }, logo ? h('img', { class: 'logo', src: logo, alt: '' }) : h('div', { class: 'avatar', text: first }),
-    h('h1', { text: st.shop_name || 'যোগাযোগ' }), st.tagline && h('p', { class: 'tag', text: st.tagline }));
-  hub.append(cover, hero);
+    h('h1', { text: st.shop_name || t('যোগাযোগ') }), sx(st, 'tagline') && h('p', { class: 'tag', text: sx(st, 'tagline') }));
+  hub.append(cover, hero, langToggle(() => renderHub(root, st, items, true)));
   const socs = items.filter(i => i.kind === 'social' && safeUrl(i.value));
   if (socs.length) {
-    const row = h('nav', { class: 'soc rv', 'aria-label': 'সোশ্যাল মিডিয়া' }, socs.map(it => h('a', { href: safeUrl(it.value), target: '_blank', rel: 'noopener noreferrer', title: it.label || (SOCIAL[it.extra] || {}).n || '', 'aria-label': it.label || (SOCIAL[it.extra] || {}).n || 'লিংক' }, socialIcon(it))));
+    const row = h('nav', { class: 'soc rv', 'aria-label': t('সোশ্যাল মিডিয়া') }, socs.map(it => h('a', { href: safeUrl(it.value), target: '_blank', rel: 'noopener noreferrer', title: it.label || (SOCIAL[it.extra] || {}).n || '', 'aria-label': it.label || (SOCIAL[it.extra] || {}).n || 'link' }, socialIcon(it))));
     row.style.setProperty('--n', Math.max(5, socs.length));
-    const sd = h('div', { class: 'sdiv rv' }, h('i'), h('span', { text: (st.social_title || '').trim() || 'সোশ্যাল মিডিয়া' }), h('i')); sd.style.setProperty('--i', 2);
+    const sd = h('div', { class: 'sdiv rv' }, h('i'), h('span', { text: sx(st, 'social_title', 'সোশ্যাল মিডিয়া') }), h('i')); sd.style.setProperty('--i', 2);
     hero.append(sd, row);
   }
   if (st.show_views !== false) {
     const eye = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-    const v = h('div', { class: 'views rv', title: 'মোট ভিজিটর' }); v.style.setProperty('--i', 2);
-    v.innerHTML = eye + '<span class="vn">···</span><span>ভিউ</span>';
+    const v = h('div', { class: 'views rv', title: t('মোট ভিজিটর') }); v.style.setProperty('--i', 2);
+    v.innerHTML = eye + '<span class="vn">···</span><span>' + t('ভিউ') + '</span>';
     hero.append(v); loadViews(v);
   }
   cover.classList.add('rv'); hero.querySelectorAll('h1,.tag,.soc').forEach((x, i) => { x.classList.add('rv'); x.style.setProperty('--i', 1 + i); });
@@ -2831,34 +2859,34 @@ function renderHub(root, st, items, still) {
   const secs = [];
   const contact = [];
   items.filter(i => ['whatsapp', 'phone', 'email'].includes(i.kind)).forEach(it => {
-    if (it.kind === 'whatsapp') { const n = waNumber(it.value); if (n) contact.push(bigLink('💬', it.label || 'WhatsApp-এ মেসেজ করুন', '+' + n, 'https://wa.me/' + n + (it.extra ? '?text=' + encodeURIComponent(it.extra) : ''), 'wa', true)); }
-    else if (it.kind === 'phone') { if (digits(it.value)) contact.push(bigLink('📞', it.label || 'কল করুন', toEn(it.value), telHref(it.value))); }
-    else if (it.kind === 'email') { const m = (it.value || '').trim(); if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) contact.push(bigLink('✉️', it.label || 'ইমেইল পাঠান', m, 'mailto:' + m)); }
+    if (it.kind === 'whatsapp') { const n = waNumber(it.value); if (n) contact.push(bigLink('💬', tx(it, 'label', 'WhatsApp-এ মেসেজ করুন'), '+' + n, 'https://wa.me/' + n + (it.extra ? '?text=' + encodeURIComponent(it.extra) : ''), 'wa', true)); }
+    else if (it.kind === 'phone') { if (digits(it.value)) contact.push(bigLink('📞', tx(it, 'label', 'কল করুন'), toEn(it.value), telHref(it.value))); }
+    else if (it.kind === 'email') { const m = (it.value || '').trim(); if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) contact.push(bigLink('✉️', tx(it, 'label', 'ইমেইল পাঠান'), m, 'mailto:' + m)); }
   });
-  if (contact.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: 'যোগাযোগ' }), contact));
+  if (contact.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: t('যোগাযোগ') }), contact));
 
-  if (st.upload_enabled) secs.push(h('section', { class: 'sec' }, bigLink('📤', st.upload_title || 'আপনার ডকুমেন্ট পাঠান', 'ছবি, PDF বা ফাইল আমাদের পাঠান', '#/upload', 'up')));
+  if (st.upload_enabled) secs.push(h('section', { class: 'sec' }, bigLink('📤', sx(st, 'upload_title', 'আপনার ডকুমেন্ট পাঠান'), t('ছবি, PDF বা ফাইল আমাদের পাঠান'), '#/upload', 'up')));
 
   const pays = items.filter(i => i.kind === 'pay' && (i.value || '').trim()).map(it => {
     const col = /^#[0-9a-f]{6}$/i.test(it.color || '') ? it.color : '#0b7a5b'; const num = toEn(it.value).trim(); const lg = safeUrl(it.logo_url);
     return h('div', { class: 'pay' }, h('div', { class: 'bar', style: 'background:' + col }),
       lg ? h('img', { class: 'pl', src: lg, alt: '', loading: 'lazy' }) : h('div', { class: 'pl ph', style: 'background:' + col, text: Array.from(it.label || '৳')[0] }),
-      h('div', { class: 'info' }, h('div', { class: 'nm', text: it.label || 'পেমেন্ট' }), h('div', { class: 'no', text: num }), it.note && h('div', { class: 'sub', text: it.note })),
-      h('button', { class: 'btn alt sm', type: 'button', onclick: e => copyText(num, e.currentTarget) }, '📋 কপি'));
+      h('div', { class: 'info' }, h('div', { class: 'nm', text: tx(it, 'label', 'পেমেন্ট') }), h('div', { class: 'no', text: num }), it.note && h('div', { class: 'sub', text: LANG === 'en' ? enText(it.note) : it.note })),
+      h('button', { class: 'btn alt sm', type: 'button', onclick: e => copyText(num, e.currentTarget) }, '📋 ' + t('কপি')));
   });
-  if (pays.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: 'পেমেন্ট করুন' }), pays));
+  if (pays.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: t('পেমেন্ট করুন') }), pays));
 
-  const files = items.filter(i => i.kind === 'file').map(it => ({ n: it.label, u: fileUrl(it.value) })).filter(f => f.u).map(f =>
-    h('div', { class: 'file' }, h('span', { class: 'ic', text: fileIcon(f.u) }), h('span', { class: 't', text: f.n || 'ফাইল' }), h('a', { class: 'btn sm', href: f.u, target: '_blank', rel: 'noopener noreferrer' }, '⬇ নামান')));
-  if (files.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: 'ফাইল ডাউনলোড' }), files));
+  const files = items.filter(i => i.kind === 'file').map(it => ({ n: tx(it, 'label'), u: fileUrl(it.value) })).filter(f => f.u).map(f =>
+    h('div', { class: 'file' }, h('span', { class: 'ic', text: fileIcon(f.u) }), h('span', { class: 't', text: f.n || t('ফাইল') }), h('a', { class: 'btn sm', href: f.u, target: '_blank', rel: 'noopener noreferrer' }, '⬇ ' + t('নামান'))));
+  if (files.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: t('ফাইল ডাউনলোড') }), files));
 
   const more = [];
   items.filter(i => i.kind === 'link' || i.kind === 'text').forEach(it => {
-    if (it.kind === 'link') { const u = safeUrl(it.value); if (u) more.push(bigLink(linkIcon(u), it.label || u.replace(/^https?:\/\//, ''), it.label ? u.replace(/^https?:\/\//, '') : null, u, '', true)); }
-    else if ((it.value || '').trim()) more.push(h('div', { class: 'addr' }, it.label && h('b', { text: it.label }), it.value));
+    if (it.kind === 'link') { const u = safeUrl(it.value); if (u) { const lb = tx(it, 'label'); more.push(bigLink(linkIcon(u), lb || u.replace(/^https?:\/\//, ''), lb ? u.replace(/^https?:\/\//, '') : null, u, '', true)); } }
+    else if ((it.value || '').trim()) { const lb = tx(it, 'label'), vv = tx(it, 'value'); more.push(h('div', { class: 'addr' }, lb && h('b', { text: lb }), vv)); }
   });
-  if (more.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: 'আমাদের সম্পর্কে' }), more));
-  if (!secs.length) secs.push(h('section', { class: 'sec' }, h('div', { class: 'addr', text: 'শীঘ্রই তথ্য যোগ করা হবে।' })));
+  if (more.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: t('আমাদের সম্পর্কে') }), more));
+  if (!secs.length) secs.push(h('section', { class: 'sec' }, h('div', { class: 'addr', text: t('শীঘ্রই তথ্য যোগ করা হবে।') })));
   secs.forEach((x, i) => { x.classList.add('rv'); x.style.setProperty('--i', 3 + i); hub.append(x); });
   const foot = h('div', { class: 'foot rv', text: '© ' + new Date().getFullYear() + ' ' + (st.shop_name || '') }); foot.style.setProperty('--i', 3 + secs.length); hub.append(foot);
   root.append(hub);
@@ -2906,18 +2934,18 @@ function playIntro(hub, logoEl) {
 }
 
 /* ---------- customer upload page ---------- */
-function renderUpload(root, st) {
+function renderUpload(root, st, carry) {
   applyTheme(st);
-  document.title = (st.upload_title || 'ডকুমেন্ট পাঠান') + ' — ' + (st.shop_name || '');
+  document.title = sx(st, 'upload_title', 'ডকুমেন্ট পাঠান') + ' — ' + (st.shop_name || '');
   root.innerHTML = '';
   const t0 = Date.now();
-  let picked = [];
+  let picked = carry && carry.picked ? carry.picked : [];
   const hp = h('input', { type: 'text', class: 'hp', tabindex: '-1', autocomplete: 'off', name: 'website' });
   const fileIn = h('input', { type: 'file', multiple: true, hidden: true, accept: '.pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.doc,.docx,.xls,.xlsx,.zip,.txt,image/*' });
   const list = h('div', { class: 'flist' });
   const msg = h('div');
   const bar = h('i'); const barBox = h('div', { class: 'bar2', hidden: true }, bar);
-  const sendBtn = h('button', { class: 'btn block', type: 'button', style: 'margin-top:14px' }, '📤 পাঠিয়ে দিন');
+  const sendBtn = h('button', { class: 'btn block', type: 'button', style: 'margin-top:14px' }, '📤 ' + t('পাঠিয়ে দিন'));
 
   function drawList() {
     list.innerHTML = '';
@@ -2927,9 +2955,9 @@ function renderUpload(root, st) {
   fileIn.addEventListener('change', () => {
     msg.innerHTML = '';
     for (const f of Array.from(fileIn.files)) {
-      if (picked.length >= MAX_FILES) { msg.append(h('div', { class: 'warn', text: 'একবারে সর্বোচ্চ ' + MAX_FILES + 'টি ফাইল পাঠানো যাবে।' })); break; }
-      if (f.size > MAX_MB * 1048576) { msg.append(h('div', { class: 'warn', text: '"' + f.name + '" ফাইলটি ' + MAX_MB + ' MB-এর বেশি বড়, তাই নেওয়া হয়নি।' })); continue; }
-      if (!mimeOf(f) || !Object.values(MIME_BY_EXT).includes(mimeOf(f))) { msg.append(h('div', { class: 'warn', text: '"' + f.name + '" এই ধরনের ফাইল নেওয়া হয় না (PDF, ছবি, Word, Excel, ZIP চলবে)।' })); continue; }
+      if (picked.length >= MAX_FILES) { msg.append(h('div', { class: 'warn', text: LANG === 'en' ? 'You can send up to ' + MAX_FILES + ' files at a time.' : 'একবারে সর্বোচ্চ ' + MAX_FILES + 'টি ফাইল পাঠানো যাবে।' })); break; }
+      if (f.size > MAX_MB * 1048576) { msg.append(h('div', { class: 'warn', text: LANG === 'en' ? '"' + f.name + '" is larger than ' + MAX_MB + ' MB, so it was not added.' : '"' + f.name + '" ফাইলটি ' + MAX_MB + ' MB-এর বেশি বড়, তাই নেওয়া হয়নি।' })); continue; }
+      if (!mimeOf(f) || !Object.values(MIME_BY_EXT).includes(mimeOf(f))) { msg.append(h('div', { class: 'warn', text: LANG === 'en' ? '"' + f.name + '" is not an accepted file type (PDF, images, Word, Excel, ZIP are fine).' : '"' + f.name + '" এই ধরনের ফাইল নেওয়া হয় না (PDF, ছবি, Word, Excel, ZIP চলবে)।' })); continue; }
       picked.push(f);
     }
     fileIn.value = ''; drawList();
@@ -2937,8 +2965,8 @@ function renderUpload(root, st) {
 
   sendBtn.addEventListener('click', async () => {
     msg.innerHTML = '';
-    if (!picked.length) return msg.append(h('div', { class: 'err', text: 'কমপক্ষে একটি ফাইল বাছাই করুন।' }));
-    if (hp.value || Date.now() - t0 < 1500) return msg.append(h('div', { class: 'err', text: 'আবার চেষ্টা করুন।' }));
+    if (!picked.length) return msg.append(h('div', { class: 'err', text: t('কমপক্ষে একটি ফাইল বাছাই করুন।') }));
+    if (hp.value || Date.now() - t0 < 1500) return msg.append(h('div', { class: 'err', text: t('আবার চেষ্টা করুন।') }));
     sendBtn.disabled = true; barBox.hidden = false; bar.style.width = '3%';
     const id = crypto.randomUUID();
     const files = [];
@@ -2956,24 +2984,26 @@ function renderUpload(root, st) {
       haptic('ok'); renderDone(id);
     } catch (e) {
       sendBtn.disabled = false; barBox.hidden = true;
-      msg.append(h('div', { class: 'err', text: 'পাঠানো যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন। (' + ((e && e.message) || 'error') + ')' }));
+      msg.append(h('div', { class: 'err', text: (LANG === 'en' ? 'Could not send. Please check your internet and try again. (' : 'পাঠানো যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন। (') + ((e && e.message) || 'error') + ')' }));
     }
   });
   function renderDone(id) {
     root.innerHTML = '';
     root.append(h('div', { class: 'wrap' }, h('div', { class: 'card', style: 'text-align:center' },
-      (() => { const w = h('div'); w.innerHTML = '<svg class="chk-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M19 33l9 9 18-20"/></svg>'; return w; })(), h('h2', { text: 'পাঠানো হয়েছে' }),
-      h('p', { class: 'note', text: 'আপনার ডকুমেন্ট আমরা পেয়েছি। রেফারেন্স নম্বর: ' + id.slice(0, 8).toUpperCase() }),
-      h('div', { class: 'btns', style: 'justify-content:center' }, h('a', { class: 'btn alt', href: '#/upload', onclick: () => setTimeout(route, 0) }, 'আরেকটি পাঠান'), h('a', { class: 'btn', href: '#/' }, 'হোমে ফিরুন')))));
+      (() => { const w = h('div'); w.innerHTML = '<svg class="chk-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M19 33l9 9 18-20"/></svg>'; return w; })(), h('h2', { text: t('পাঠানো হয়েছে') }),
+      h('p', { class: 'note', text: (LANG === 'en' ? 'We have received your documents. Reference number: ' : 'আপনার ডকুমেন্ট আমরা পেয়েছি। রেফারেন্স নম্বর: ') + id.slice(0, 8).toUpperCase() }),
+      h('div', { class: 'btns', style: 'justify-content:center' }, h('a', { class: 'btn alt', href: '#/upload', onclick: () => setTimeout(route, 0) }, t('আরেকটি পাঠান')), h('a', { class: 'btn', href: '#/' }, t('হোমে ফিরুন'))))));
   }
   root.append(h('div', { class: 'wrap' },
-    h('a', { href: '#/', text: '← ' + (st.shop_name || 'হোম') }),
-    h('div', { class: 'card' }, h('h2', { text: '📤 ' + (st.upload_title || 'ডকুমেন্ট পাঠান') }),
-      st.upload_help && h('p', { class: 'note', style: 'margin-top:0', text: st.upload_help }),
-      h('div', { class: 'fld' }, h('span', { text: 'ফাইল বাছাই করুন' }),
-        h('div', { class: 'drop', onclick: () => fileIn.click() }, h('div', { style: 'font-size:1.8rem', text: '📎' }), h('div', { text: 'এখানে ট্যাপ করে ছবি/ফাইল বাছাই করুন' }), h('small', { class: 'note', text: 'সর্বোচ্চ ' + MAX_FILES + 'টি ফাইল, প্রতিটি ' + MAX_MB + ' MB পর্যন্ত (PDF, ছবি, Word, Excel, ZIP)' })), fileIn, list),
+    langToggle(() => renderUpload(root, st, { picked })),
+    h('a', { href: '#/', text: '← ' + (st.shop_name || t('হোম')) }),
+    h('div', { class: 'card' }, h('h2', { text: '📤 ' + sx(st, 'upload_title', 'ডকুমেন্ট পাঠান') }),
+      (() => { const hp = sx(st, 'upload_help'); return hp && !(LANG === 'en' && /[\u0980-\u09FF]/.test(hp)) ? h('p', { class: 'note', style: 'margin-top:0', text: hp }) : null; })(),
+      h('div', { class: 'fld' }, h('span', { text: t('ফাইল বাছাই করুন') }),
+        h('div', { class: 'drop', onclick: () => fileIn.click() }, h('div', { style: 'font-size:1.8rem', text: '📎' }), h('div', { text: t('এখানে ট্যাপ করে ছবি/ফাইল বাছাই করুন') }), h('small', { class: 'note', text: LANG === 'en' ? 'Up to ' + MAX_FILES + ' files, ' + MAX_MB + ' MB each (PDF, images, Word, Excel, ZIP)' : 'সর্বোচ্চ ' + MAX_FILES + 'টি ফাইল, প্রতিটি ' + MAX_MB + ' MB পর্যন্ত (PDF, ছবি, Word, Excel, ZIP)' })), fileIn, list),
       hp, msg, barBox, sendBtn,
-      h('p', { class: 'note', text: '🔒 আপনার ফাইল শুধু দোকানের মালিক দেখতে পারবেন।' }))));
+      h('p', { class: 'note', text: t('🔒 আপনার ফাইল শুধু দোকানের মালিক দেখতে পারবেন।') }))));
+  drawList();
 }
 
 /* ---------- admin ---------- */
@@ -3107,13 +3137,13 @@ async function tabInbox(box) {
 /* items editor (mode 'pay' = payment methods, 'items' = everything else) */
 const KINDS = {
   social: { ic: '🌐', name: 'সোশ্যাল মিডিয়া', f: [['label', 'নাম (যেমন: YouTube)', 'YouTube'], ['value', 'আপনার পেজ/চ্যানেল/প্রোফাইলের লিংক', 'https://…']] },
-  whatsapp: { ic: '💬', name: 'WhatsApp', f: [['label', 'বাটনের লেখা (ঐচ্ছিক)', 'WhatsApp-এ মেসেজ করুন'], ['value', 'WhatsApp নাম্বার', '01XXXXXXXXX'], ['extra', 'প্রথম মেসেজ (ঐচ্ছিক)', 'আসসালামু আলাইকুম…']] },
-  phone: { ic: '📞', name: 'ফোন নাম্বার', f: [['label', 'বাটনের লেখা (ঐচ্ছিক)', 'কল করুন'], ['value', 'ফোন নাম্বার', '01XXXXXXXXX']] },
-  email: { ic: '✉️', name: 'ইমেইল', f: [['label', 'বাটনের লেখা (ঐচ্ছিক)', 'ইমেইল পাঠান'], ['value', 'ইমেইল', 'shop@gmail.com']] },
-  pay: { ic: '💸', name: 'পেমেন্ট মেথড', f: [['label', 'নাম (যেমন: বিকাশ পার্সোনাল)', 'বিকাশ পার্সোনাল'], ['value', 'নাম্বার / অ্যাকাউন্ট নম্বর', '01XXXXXXXXX'], ['note', 'নোট (ঐচ্ছিক: Send Money, ব্যাংকের নাম, ব্রাঞ্চ…)', '']] },
-  file: { ic: '📁', name: 'ফাইল ডাউনলোড', f: [['label', 'ফাইলের নাম', 'প্রাইস লিস্ট'], ['value', 'ফাইলের লিংক', 'https://…']] },
-  link: { ic: '🔗', name: 'লিংক (Facebook, YouTube, ম্যাপ, ওয়েবসাইট)', f: [['label', 'নাম', 'Facebook পেজ'], ['value', 'লিংক', 'https://…']] },
-  text: { ic: '📝', name: 'লেখা (ঠিকানা, খোলার সময়)', f: [['label', 'শিরোনাম', 'ঠিকানা'], ['value', 'লেখা', '']] }
+  whatsapp: { ic: '💬', name: 'WhatsApp', f: [['label', 'বাটনের লেখা (ঐচ্ছিক)', 'WhatsApp-এ মেসেজ করুন'], ['label_en', 'English-এ বাটনের লেখা (ঐচ্ছিক — না দিলে নিজে থেকে অনুবাদ হবে)', 'Message on WhatsApp'], ['value', 'WhatsApp নাম্বার', '01XXXXXXXXX'], ['extra', 'প্রথম মেসেজ (ঐচ্ছিক)', 'আসসালামু আলাইকুম…']] },
+  phone: { ic: '📞', name: 'ফোন নাম্বার', f: [['label', 'বাটনের লেখা (ঐচ্ছিক)', 'কল করুন'], ['label_en', 'English-এ বাটনের লেখা (ঐচ্ছিক — না দিলে নিজে থেকে অনুবাদ হবে)', 'Call us'], ['value', 'ফোন নাম্বার', '01XXXXXXXXX']] },
+  email: { ic: '✉️', name: 'ইমেইল', f: [['label', 'বাটনের লেখা (ঐচ্ছিক)', 'ইমেইল পাঠান'], ['label_en', 'English-এ বাটনের লেখা (ঐচ্ছিক — না দিলে নিজে থেকে অনুবাদ হবে)', 'Send an email'], ['value', 'ইমেইল', 'shop@gmail.com']] },
+  pay: { ic: '💸', name: 'পেমেন্ট মেথড', f: [['label', 'নাম (যেমন: বিকাশ পার্সোনাল)', 'বিকাশ পার্সোনাল'], ['label_en', 'English-এ নাম (ঐচ্ছিক — না দিলে নিজে থেকে অনুবাদ হবে)', 'bKash Personal'], ['value', 'নাম্বার / অ্যাকাউন্ট নম্বর', '01XXXXXXXXX'], ['note', 'নোট (ঐচ্ছিক: Send Money, ব্যাংকের নাম, ব্রাঞ্চ…)', '']] },
+  file: { ic: '📁', name: 'ফাইল ডাউনলোড', f: [['label', 'ফাইলের নাম', 'প্রাইস লিস্ট'], ['label_en', 'English-এ ফাইলের নাম (ঐচ্ছিক)', 'Price list'], ['value', 'ফাইলের লিংক', 'https://…']] },
+  link: { ic: '🔗', name: 'লিংক (Facebook, YouTube, ম্যাপ, ওয়েবসাইট)', f: [['label', 'নাম', 'Facebook পেজ'], ['label_en', 'English-এ নাম (ঐচ্ছিক — না দিলে নিজে থেকে অনুবাদ হবে)', 'Facebook page'], ['value', 'লিংক', 'https://…']] },
+  text: { ic: '📝', name: 'লেখা (ঠিকানা, খোলার সময়)', f: [['label', 'শিরোনাম', 'ঠিকানা'], ['label_en', 'English-এ শিরোনাম (ঐচ্ছিক)', 'Address'], ['value', 'লেখা', ''], ['value_en', 'English-এ লেখা (ঐচ্ছিক — না দিলে নিজে থেকে অনুবাদ হবে)', '']] }
 };
 async function tabItems(box, mode) {
   const isPay = mode === 'pay', isSoc = mode === 'social', single = isPay || isSoc;
@@ -3184,7 +3214,7 @@ async function tabItems(box, mode) {
       const K = KINDS[it.kind]; const inputs = {};
       const fields = K.f.map(([key, label, ph]) => {
         let inp;
-        if (it.kind === 'text' && key === 'value') { inp = h('textarea', { value: it.value }); inp.addEventListener('change', () => patch(it, { value: inp.value })); }
+        if (it.kind === 'text' && (key === 'value' || key === 'value_en')) { inp = h('textarea', { value: it[key] || '' }); inp.addEventListener('change', () => patch(it, { [key]: inp.value })); }
         else { inp = h('input', { type: 'text', placeholder: ph || '', value: it[key] || '', autocomplete: 'off' }); inp.addEventListener('change', () => patch(it, { [key]: inp.value.trim() })); }
         inputs[key] = inp;
         return h('label', { class: 'fld' }, h('span', { text: label }), inp);
@@ -3242,6 +3272,8 @@ async function tabSettings(box) {
   const en = h('input', { type: 'checkbox', checked: s.upload_enabled !== false });
   const sv = h('input', { type: 'checkbox', checked: s.show_views !== false });
   const stt = h('input', { type: 'text', value: s.social_title || 'সোশ্যাল মিডিয়া', maxlength: '40' });
+  const tagE = h('input', { type: 'text', value: s.tagline_en || '', placeholder: 'Mobile & Gadgets' }), sttE = h('input', { type: 'text', value: s.social_title_en || '', placeholder: 'Social media', maxlength: '40' });
+  const utE = h('input', { type: 'text', value: s.upload_title_en || '', placeholder: 'Send your documents' }), uhE = h('textarea', { value: s.upload_help_en || '', placeholder: 'e.g. Send both sides of your NID as separate files.' });
   const ut = h('input', { type: 'text', value: s.upload_title || '' }), uh = h('textarea', { value: s.upload_help || '' });
   const msg = h('div'); const lgBox = h('div', { class: 'lg' });
   function drawLogo() {
@@ -3280,16 +3312,19 @@ async function tabSettings(box) {
   box.append(h('div', { class: 'card' }, h('h2', { text: 'দোকানের তথ্য' }),
     h('div', { class: 'fld' }, h('span', { text: 'কভার ফটো (ফেসবুক সাইজ ৮২০×৩১২ হলে সবচেয়ে ভালো; চাপলে কাস্টমার পুরো ছবি দেখবে)' }), cvBox),
     h('div', { class: 'fld' }, h('span', { text: 'প্রোফাইল ছবি (গোল, নামের ওপরে)' }), lgBox),
-    h('label', { class: 'fld' }, h('span', { text: 'দোকানের নাম' }), name), h('label', { class: 'fld' }, h('span', { text: 'ছোট পরিচয়' }), tag),
+    h('label', { class: 'fld' }, h('span', { text: 'দোকানের নাম' }), name), h('label', { class: 'fld' }, h('span', { text: 'ছোট পরিচয়' }), tag), h('label', { class: 'fld' }, h('span', { text: 'ছোট পরিচয় — English-এ (ঐচ্ছিক, না দিলে নিজে থেকে অনুবাদ হবে)' }), tagE),
     h('label', { class: 'fld' }, h('span', { text: 'পেজের রং' }), color),
     h('label', { class: 'chk fld', style: 'display:flex;gap:8px;align-items:center' }, en, h('span', { style: 'margin:0', text: 'কাস্টমার ডকুমেন্ট পাঠাতে পারবে' })),
     h('label', { class: 'fld' }, h('span', { text: 'নামের নিচের সোশ্যাল মিডিয়া লেখা (দুই পাশে লাইনসহ)' }), stt),
+    h('label', { class: 'fld' }, h('span', { text: 'সোশ্যাল মিডিয়া লেখা — English-এ (ঐচ্ছিক)' }), sttE),
     h('label', { class: 'chk fld', style: 'display:flex;gap:8px;align-items:center' }, sv, h('span', { style: 'margin:0', text: 'কাস্টমার পেজে ভিউ সংখ্যা দেখান' })),
     h('label', { class: 'fld' }, h('span', { text: 'ডকুমেন্ট পাঠানোর কার্ডের লেখা' }), ut),
+    h('label', { class: 'fld' }, h('span', { text: 'ডকুমেন্ট পাঠানোর কার্ডের লেখা — English-এ (ঐচ্ছিক)' }), utE),
     h('label', { class: 'fld' }, h('span', { text: 'ডকুমেন্ট পাঠানোর নির্দেশনা (ঐচ্ছিক)' }), uh, h('small', { text: 'যেমন: NID-এর দুই পাশের ছবি আলাদা ফাইলে পাঠান।' })),
+    h('label', { class: 'fld' }, h('span', { text: 'ডকুমেন্ট পাঠানোর নির্দেশনা — English-এ (ঐচ্ছিক)' }), uhE),
     msg, h('div', { class: 'btns' }, h('button', { class: 'btn', type: 'button', onclick: async e => {
       e.target.disabled = true; msg.innerHTML = '';
-      const { error } = await sb.from('qr_settings').update({ shop_name: name.value.trim(), tagline: tag.value.trim(), accent: color.value, upload_enabled: en.checked, show_views: sv.checked, social_title: stt.value.trim() || 'সোশ্যাল মিডিয়া', upload_title: ut.value.trim() || 'ডকুমেন্ট পাঠান', upload_help: uh.value.trim(), updated_at: new Date().toISOString() }).eq('id', 1);
+      const { error } = await sb.from('qr_settings').update({ shop_name: name.value.trim(), tagline: tag.value.trim(), accent: color.value, upload_enabled: en.checked, show_views: sv.checked, social_title: stt.value.trim() || 'সোশ্যাল মিডিয়া', tagline_en: tagE.value.trim(), social_title_en: sttE.value.trim(), upload_title_en: utE.value.trim(), upload_help_en: uhE.value.trim(), upload_title: ut.value.trim() || 'ডকুমেন্ট পাঠান', upload_help: uh.value.trim(), updated_at: new Date().toISOString() }).eq('id', 1);
       e.target.disabled = false;
       if (error) msg.append(h('div', { class: 'err', text: error.message })); else { msg.append(h('div', { class: 'ok', text: 'সেভ হয়েছে ✓' })); applyTheme({ accent: color.value }); }
     } }, 'সেভ করুন'))));
@@ -3353,7 +3388,7 @@ async function route() {
   };
   let rendered = false;
   if (cached && cached.settings && cached.items) { try { show(cached); rendered = true; } catch (e) { rendered = false; } }
-  if (!rendered) root.innerHTML = '<div class="center">লোড হচ্ছে…</div>';
+  if (!rendered) root.innerHTML = '<div class="center">' + t('লোড হচ্ছে…') + '</div>';
   try {
     const d = await loadPublic();
     const fresh = JSON.stringify(d);
@@ -3363,7 +3398,7 @@ async function route() {
   } catch (e) {
     if (rendered) return;
     root.innerHTML = '';
-    root.append(h('div', { class: 'wrap' }, h('div', { class: 'card', style: 'text-align:center' }, h('div', { style: 'font-size:2.4rem', text: '📡' }), h('p', { text: 'পেজ লোড হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।' }), h('button', { class: 'btn', type: 'button', onclick: route }, 'আবার চেষ্টা করুন'))));
+    root.append(h('div', { class: 'wrap' }, h('div', { class: 'card', style: 'text-align:center' }, h('div', { style: 'font-size:2.4rem', text: '📡' }), h('p', { text: t('পেজ লোড হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।') }), h('button', { class: 'btn', type: 'button', onclick: route }, t('আবার চেষ্টা করুন')))));
   }
 }
 let deferredInstall = null;

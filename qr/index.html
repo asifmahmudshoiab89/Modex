@@ -230,6 +230,10 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .sic.img{background:#fff!important;overflow:hidden}
 .sic.img img{width:100%;height:100%;object-fit:cover;display:block}
 .sicw{width:44px;height:44px;flex:none}
+/* view counter */
+.views{display:inline-flex;align-items:center;gap:6px;margin:12px auto 0;padding:5px 13px 5px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--mute);font-size:.78rem;line-height:1;letter-spacing:.2px}
+.views svg{width:15px;height:15px;flex:none;opacity:.9}
+.views .vn{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
 /* press + ripple */
 .btn,.big,.tabs button,.pick button,.drop,.fi button{position:relative;overflow:hidden}
 .btn:active,.big:active,.tabs button:active,.pick button:active,.drop:active{transform:scale(.955)}
@@ -2772,6 +2776,23 @@ function vcardText(name, phones, email) {
   phones.forEach(p => L.push('TEL;TYPE=CELL:' + p)); if (email) L.push('EMAIL:' + esc(email)); L.push('END:VCARD');
   return L.join('\r\n');
 }
+const BN = '০১২৩৪৫৬৭৮৯';
+const bnNum = n => Number(n).toLocaleString('en-IN').replace(/\d/g, d => BN[d]);
+let viewsOnce = null;
+function loadViews(el) {
+  const n = el.querySelector('.vn');
+  try { const c = localStorage.getItem('qrhub:vc'); if (c) { n.textContent = bnNum(c); } } catch (e) {}
+  if (!viewsOnce) viewsOnce = (async () => {
+    let count = null; const today = new Date().toISOString().slice(0, 10);
+    let seen = null; try { seen = localStorage.getItem('qrhub:seen'); } catch (e) {}
+    let admin = false; try { admin = !!((await sb.auth.getSession()).data.session); } catch (e) {}
+    if (seen !== today && !admin) { const r = await sb.rpc('qr_hit'); if (!r.error && r.data != null) { count = r.data; try { localStorage.setItem('qrhub:seen', today); } catch (e) {} } }
+    if (count == null) { const r = await sb.rpc('qr_views'); if (r.error) throw r.error; count = r.data; }
+    try { localStorage.setItem('qrhub:vc', String(count)); } catch (e) {}
+    return count;
+  })();
+  viewsOnce.then(c => { n.textContent = bnNum(c); }).catch(() => { if (!n.textContent || n.textContent === '···') el.remove(); });
+}
 function renderHub(root, st, items, still) {
   applyTheme(st);
   document.title = st.shop_name || 'যোগাযোগ';
@@ -2792,6 +2813,12 @@ function renderHub(root, st, items, still) {
   if (socs.length) {
     const row = h('nav', { class: 'soc rv', 'aria-label': 'সোশ্যাল মিডিয়া' }, socs.map(it => h('a', { href: safeUrl(it.value), target: '_blank', rel: 'noopener noreferrer', title: it.label || (SOCIAL[it.extra] || {}).n || '', 'aria-label': it.label || (SOCIAL[it.extra] || {}).n || 'লিংক' }, socialIcon(it))));
     row.style.setProperty('--n', Math.max(5, socs.length)); hero.append(row);
+  }
+  if (st.show_views !== false) {
+    const eye = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const v = h('div', { class: 'views rv', title: 'মোট ভিজিটর' }); v.style.setProperty('--i', 2);
+    v.innerHTML = eye + '<span class="vn">···</span><span>ভিউ</span>';
+    hero.append(v); loadViews(v);
   }
   cover.classList.add('rv'); hero.querySelectorAll('h1,.tag,.soc').forEach((x, i) => { x.classList.add('rv'); x.style.setProperty('--i', 1 + i); });
 
@@ -3206,6 +3233,7 @@ async function tabSettings(box) {
   const name = h('input', { type: 'text', value: s.shop_name || '' }), tag = h('input', { type: 'text', value: s.tagline || '' });
   const color = h('input', { type: 'color', value: (s.accent && s.accent.toLowerCase() !== '#0b7a5b') ? s.accent : '#7c5cff' });
   const en = h('input', { type: 'checkbox', checked: s.upload_enabled !== false });
+  const sv = h('input', { type: 'checkbox', checked: s.show_views !== false });
   const ut = h('input', { type: 'text', value: s.upload_title || '' }), uh = h('textarea', { value: s.upload_help || '' });
   const msg = h('div'); const lgBox = h('div', { class: 'lg' });
   function drawLogo() {
@@ -3247,11 +3275,12 @@ async function tabSettings(box) {
     h('label', { class: 'fld' }, h('span', { text: 'দোকানের নাম' }), name), h('label', { class: 'fld' }, h('span', { text: 'ছোট পরিচয়' }), tag),
     h('label', { class: 'fld' }, h('span', { text: 'পেজের রং' }), color),
     h('label', { class: 'chk fld', style: 'display:flex;gap:8px;align-items:center' }, en, h('span', { style: 'margin:0', text: 'কাস্টমার ডকুমেন্ট পাঠাতে পারবে' })),
+    h('label', { class: 'chk fld', style: 'display:flex;gap:8px;align-items:center' }, sv, h('span', { style: 'margin:0', text: 'কাস্টমার পেজে ভিউ সংখ্যা দেখান' })),
     h('label', { class: 'fld' }, h('span', { text: 'ডকুমেন্ট পাঠানোর কার্ডের লেখা' }), ut),
     h('label', { class: 'fld' }, h('span', { text: 'ডকুমেন্ট পাঠানোর নির্দেশনা (ঐচ্ছিক)' }), uh, h('small', { text: 'যেমন: NID-এর দুই পাশের ছবি আলাদা ফাইলে পাঠান।' })),
     msg, h('div', { class: 'btns' }, h('button', { class: 'btn', type: 'button', onclick: async e => {
       e.target.disabled = true; msg.innerHTML = '';
-      const { error } = await sb.from('qr_settings').update({ shop_name: name.value.trim(), tagline: tag.value.trim(), accent: color.value, upload_enabled: en.checked, upload_title: ut.value.trim() || 'ডকুমেন্ট পাঠান', upload_help: uh.value.trim(), updated_at: new Date().toISOString() }).eq('id', 1);
+      const { error } = await sb.from('qr_settings').update({ shop_name: name.value.trim(), tagline: tag.value.trim(), accent: color.value, upload_enabled: en.checked, show_views: sv.checked, upload_title: ut.value.trim() || 'ডকুমেন্ট পাঠান', upload_help: uh.value.trim(), updated_at: new Date().toISOString() }).eq('id', 1);
       e.target.disabled = false;
       if (error) msg.append(h('div', { class: 'err', text: error.message })); else { msg.append(h('div', { class: 'ok', text: 'সেভ হয়েছে ✓' })); applyTheme({ accent: color.value }); }
     } }, 'সেভ করুন'))));

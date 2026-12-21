@@ -236,6 +236,8 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .sicw{width:44px;height:44px;flex:none}
 /* language toggle */
 .lang{position:absolute;top:12px;right:12px;z-index:6;display:flex;padding:3px;border-radius:999px;background:rgba(14,10,40,.55);border:1px solid rgba(255,255,255,.2);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.lang.side{top:35px;right:14px}
+.lang.side button{padding:6px 9px;min-width:32px;font-size:.7rem}
 .lang button{border:0;background:transparent;color:#d8d2ff;font-weight:700;font-size:.74rem;line-height:1;font-family:inherit;padding:7px 11px;border-radius:999px;cursor:pointer;min-width:38px;transition:background .25s,color .25s}
 .lang button.on{background:linear-gradient(135deg,var(--brand),#2f7bff);color:#fff;box-shadow:0 2px 8px rgba(80,70,255,.5)}
 .wrap{position:relative}
@@ -2674,12 +2676,12 @@ function enText(x) {
 }
 const tx = (it, k, def) => { const v = (it[k] || '').trim(); if (LANG !== 'en') return v || (def ? def : ''); const e = (it[k + '_en'] || '').trim(); return e || (v ? enText(v) : (def ? t(def) : '')); };
 const sx = (st, k, def) => { const v = (st[k] || '').trim(); if (LANG !== 'en') return v || def || ''; const e = (st[k + '_en'] || '').trim(); if (e) return e; if (v && v !== def) { const r = enText(v); if (!/[\u0980-\u09FF]/.test(r)) return r; } return def ? t(def) : (v ? enText(v) : ''); };
-function langToggle(rerender) {
+function langToggle(rerender, extra) {
   const mk = (code, txt) => h('button', { type: 'button', class: LANG === code ? 'on' : '', 'aria-label': code === 'en' ? 'English' : 'বাংলা', onclick: () => {
     if (LANG === code) return; LANG = code; try { localStorage.setItem('qrhub:lang', code); } catch (e) {}
     document.documentElement.lang = code === 'en' ? 'en' : 'bn'; const y = window.scrollY; rerender(); window.scrollTo(0, y);
   } }, txt);
-  return h('div', { class: 'lang' }, mk('en', 'EN'), mk('bn', 'বাং'));
+  return h('div', { class: 'lang' + (extra ? ' ' + extra : '') }, mk('en', 'EN'), mk('bn', 'বাং'));
 }
 async function copyText(txt, btn) {
   try { await navigator.clipboard.writeText(txt); }
@@ -2840,7 +2842,8 @@ function renderHub(root, st, items, still) {
   }); else cover.classList.add('nocv');
   const hero = h('header', { class: 'profile' }, logo ? h('img', { class: 'logo', src: logo, alt: '' }) : h('div', { class: 'avatar', text: first }),
     h('h1', { text: st.shop_name || t('যোগাযোগ') }), sx(st, 'tagline') && h('p', { class: 'tag', text: sx(st, 'tagline') }));
-  hub.append(cover, hero, langToggle(() => renderHub(root, st, items, true)));
+  hero.append(langToggle(() => renderHub(root, st, items, true), 'side'));
+  hub.append(cover, hero);
   const socs = items.filter(i => i.kind === 'social' && safeUrl(i.value));
   if (socs.length) {
     const row = h('nav', { class: 'soc rv', 'aria-label': t('সোশ্যাল মিডিয়া') }, socs.map(it => h('a', { href: safeUrl(it.value), target: '_blank', rel: 'noopener noreferrer', title: it.label || (SOCIAL[it.extra] || {}).n || '', 'aria-label': it.label || (SOCIAL[it.extra] || {}).n || 'link' }, socialIcon(it))));

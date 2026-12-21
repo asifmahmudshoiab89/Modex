@@ -198,9 +198,14 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .foot{color:rgba(190,184,240,.6)}
 /* hub */
 .hub{background:transparent;padding-bottom:44px}
-.cover{height:236px;border-radius:0;background:linear-gradient(160deg,var(--brand),#2f7bff) center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 52%,transparent 100%);mask-image:linear-gradient(#000 52%,transparent 100%)}
-.profile{margin-top:-62px;position:relative}
-.profile .logo,.profile .avatar{width:112px;height:112px;border:3px solid rgba(255,255,255,.9);background:#fff;box-shadow:0 0 0 7px rgba(124,92,255,.22),0 14px 44px rgba(124,92,255,.6);animation:glow 3.6s ease-in-out infinite}
+.cover{height:auto;aspect-ratio:820/312;max-height:230px;border-radius:0;background:linear-gradient(160deg,var(--brand),#2f7bff) center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%);mask-image:linear-gradient(#000 80%,transparent 100%);cursor:zoom-in}
+.cover.nocv{cursor:default}
+.profile{margin-top:-46px;position:relative}
+.lbx{position:fixed;inset:0;z-index:99;background:rgba(8,6,24,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:14px;animation:fadein .25s ease both}
+.lbx img{max-width:100%;max-height:88vh;border-radius:14px;box-shadow:0 20px 60px #0008}
+.lbx b{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:1.2rem;color:#fff}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.profile .logo,.profile .avatar{width:100px;height:100px;border:3px solid rgba(255,255,255,.9);background:#fff;box-shadow:0 0 0 7px rgba(124,92,255,.22),0 14px 44px rgba(124,92,255,.6);animation:glow 3.6s ease-in-out infinite}
 .profile .avatar{background:linear-gradient(135deg,var(--brand),#2f7bff);color:#fff}
 .profile h1{font-size:1.55rem;margin-top:6px;background:linear-gradient(180deg,#fff,#cdc3ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.2px}
 .profile .tag{color:var(--mute)}
@@ -2772,6 +2777,10 @@ function renderHub(root, st, items) {
   const logo = safeUrl(st.logo_url), cov = safeUrl(st.cover_url);
   const cover = h('div', { class: 'cover' });
   if (cov) cover.style.backgroundImage = 'url("' + cov.replace(/["\\\n\r]/g, '') + '")';
+  if (cov) cover.addEventListener('click', () => {
+    const o = h('div', { class: 'lbx', onclick: () => o.remove() }, h('img', { src: cov, alt: '' }), h('b', { text: '✕' }));
+    document.body.append(o);
+  }); else cover.classList.add('nocv');
   const hero = h('header', { class: 'profile' }, logo ? h('img', { class: 'logo', src: logo, alt: '' }) : h('div', { class: 'avatar', text: first }),
     h('h1', { text: st.shop_name || 'যোগাযোগ' }), st.tagline && h('p', { class: 'tag', text: st.tagline }));
   hub.append(cover, hero);
@@ -3215,7 +3224,7 @@ async function tabSettings(box) {
   drawCover();
   box.innerHTML = '';
   box.append(h('div', { class: 'card' }, h('h2', { text: 'দোকানের তথ্য' }),
-    h('div', { class: 'fld' }, h('span', { text: 'কভার ফটো (ওপরের বড় ছবি)' }), cvBox),
+    h('div', { class: 'fld' }, h('span', { text: 'কভার ফটো (ফেসবুক সাইজ ৮২০×৩১২ হলে সবচেয়ে ভালো; চাপলে কাস্টমার পুরো ছবি দেখবে)' }), cvBox),
     h('div', { class: 'fld' }, h('span', { text: 'প্রোফাইল ছবি (গোল, নামের ওপরে)' }), lgBox),
     h('label', { class: 'fld' }, h('span', { text: 'দোকানের নাম' }), name), h('label', { class: 'fld' }, h('span', { text: 'ছোট পরিচয়' }), tag),
     h('label', { class: 'fld' }, h('span', { text: 'পেজের রং' }), color),

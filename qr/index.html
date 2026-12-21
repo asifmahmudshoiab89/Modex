@@ -2843,18 +2843,27 @@ function playIntro(hub, logoEl) {
   const sp = h('div', { class: 'sp-bg' }), sl = logoEl.cloneNode(true); sl.classList.add('sl');
   document.body.append(sp, sl); document.documentElement.style.overflow = 'hidden'; logoEl.style.visibility = 'hidden';
   let started = false, finished = false;
+  const warm = [];
+  try {
+    const cv = hub.querySelector('.cover'), m = cv && /url\("(.+?)"\)/.exec(cv.style.backgroundImage || '');
+    if (m) { const im = new Image(); im.decoding = 'async'; im.src = m[1]; warm.push(im.decode ? im.decode().catch(() => {}) : Promise.resolve()); }
+    if (logoEl.tagName === 'IMG' && logoEl.decode) warm.push(logoEl.decode().catch(() => {}));
+  } catch (e) {}
   introRunning = true;
   const finish = () => { if (finished) return; finished = true; introRunning = false; sp.remove(); sl.remove(); logoEl.style.visibility = ''; document.documentElement.style.overflow = ''; hub.classList.remove('pre'); hub.classList.add('go'); if (pendingRerender) { const f = pendingRerender; pendingRerender = null; setTimeout(f, 2200); } };
   const start = async () => {
     if (started) return; started = true;
     try {
-      await new Promise(r => setTimeout(r, LITE ? 450 : 700));
+      await Promise.race([Promise.all(warm), new Promise(r => setTimeout(r, 2200))]);
+      await new Promise(r => setTimeout(r, LITE ? 450 : 650));
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       const a = sl.getBoundingClientRect(), b = logoEl.getBoundingClientRect();
       const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2), sc = b.width / a.width;
       sl.classList.add('fly');
-      sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: LITE ? 380 : 550, delay: 60, easing: 'ease', fill: 'forwards' });
-      setTimeout(() => { hub.classList.remove('pre'); hub.classList.add('go'); }, 160);
-      const an = sl.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(' + sc + ')' }], { duration: LITE ? 500 : 650, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+      const FLY = LITE ? 820 : 980;
+      sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FLY * 0.8, delay: FLY * 0.15, easing: 'ease-in-out', fill: 'forwards' });
+      setTimeout(() => { hub.classList.remove('pre'); hub.classList.add('go'); }, FLY * 0.5);
+      const an = sl.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(' + sc + ')' }], { duration: FLY, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'forwards' });
       await an.finished;
     } catch (e) {} finally { finish(); }
   };

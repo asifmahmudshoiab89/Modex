@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0b7a5b">
+<meta name="theme-color" content="#140e38">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Shoiab Electronics</title>
@@ -145,12 +145,110 @@ input[type=color]{width:64px;height:42px;padding:3px;border:1px solid #cfd9d5;bo
 .qrbox{display:grid;place-items:center;padding:12px;background:#fff;border:1px dashed #b9c9c3;border-radius:14px}
 .qrbox canvas{width:100%;max-width:260px;height:auto;image-rendering:pixelated}
 
+/* ===== Premium glass theme (dark violet, iOS-like) ===== */
+:root{--bgimg:radial-gradient(900px 620px at 88% -8%,#5a36d6 0%,transparent 62%),radial-gradient(760px 540px at -12% 34%,#2552e6 0%,transparent 58%),radial-gradient(820px 620px at 62% 112%,#8a2fb8 0%,transparent 58%),linear-gradient(180deg,#140e38,#0a0820);--bg:#0c0a22;--card:rgba(255,255,255,.075);--ink:#f4f2ff;--mute:#aaa5d4;--line:rgba(255,255,255,.14);--brand:#7c5cff;--brand2:color-mix(in srgb,var(--brand) 62%,#000);--danger:#ff7088;--glass:rgba(255,255,255,.08);--spring:cubic-bezier(.3,1.5,.5,1);--ease:cubic-bezier(.22,1,.36,1)}
+html{color-scheme:dark;min-height:100%;background:#0a0820}
+#bgfx{position:fixed;left:0;top:0;right:0;bottom:0;z-index:-3;background:var(--bgimg);background-color:#0a0820;pointer-events:none}
+body{min-height:100vh;background:transparent;color:var(--ink);-webkit-tap-highlight-color:transparent}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.5}
+body::before{width:300px;height:300px;left:-90px;top:18%;background:#3b6cff;animation:drift1 16s ease-in-out infinite alternate}
+body::after{width:340px;height:340px;right:-120px;bottom:4%;background:#a23cff;animation:drift2 19s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(120px,90px) scale(1.2)}}
+@keyframes drift2{to{transform:translate(-110px,-120px) scale(1.15)}}
+a{color:#b9a8ff}
+.card,.item,.up-card,.pay,.file,.addr,.big{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 12px 32px rgba(5,3,30,.32),inset 0 1px 0 rgba(255,255,255,.14)}
+.card,.item,.up-card{border-radius:22px}
+.pay,.file,.addr,.big{border-radius:22px}
+.up-card.new{border-left:1px solid var(--line);box-shadow:0 12px 32px rgba(5,3,30,.32),inset 4px 0 0 var(--brand)}
+input[type=text],input[type=url],input[type=tel],input[type=email],input[type=password],input[type=number],select,textarea{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:var(--ink);border-radius:14px}
+input::placeholder,textarea::placeholder{color:#8d88b8}
+select option{background:#1a1442;color:#fff}
+input[type=color]{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4px rgba(124,92,255,.28)}
+.btn{background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#2f7bff));border-radius:16px;box-shadow:0 8px 22px color-mix(in srgb,var(--brand) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .22s var(--spring),box-shadow .22s,filter .2s;-webkit-user-select:none;user-select:none}
+.btn:hover{background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#2f7bff));filter:brightness(1.1)}
+.btn.alt{background:rgba(255,255,255,.1);color:#e6e0ff;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn.alt:hover{background:rgba(255,255,255,.17)}
+.btn.del{background:rgba(255,92,120,.14);color:#ff9aab;border:1px solid rgba(255,112,136,.3);box-shadow:none}
+.btn.del:hover{background:rgba(255,92,120,.24)}
+.btn.sm{border-radius:12px}
+.btn.done,.btn.alt.done{background:linear-gradient(135deg,#22c55e,#14a14b);color:#fff;border-color:transparent;animation:pop .5s var(--spring)}
+.warn{background:rgba(255,196,64,.12);border-color:rgba(255,196,64,.35);color:#ffe2a0}
+.ok{background:rgba(52,211,120,.13);border-color:rgba(52,211,120,.35);color:#9af0c0}
+.err{background:rgba(255,92,120,.13);border-color:rgba(255,112,136,.38);color:#ffb3c0}
+.toast{background:rgba(28,22,72,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px #0006;transform:translate(-50%,24px) scale(.96);transition:opacity .25s,transform .35s var(--spring)}
+.toast.show{transform:translate(-50%,0) scale(1)}
+.modal{background:rgba(6,4,24,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal .box{background:rgba(30,23,78,.9);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border:1px solid var(--line);animation:sheet .45s var(--ease)}
+.pick button{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;color:var(--ink);transition:transform .22s var(--spring),background .2s}
+.pick button:hover{background:rgba(255,255,255,.14)}
+.tabs button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#d8d2ff;transition:transform .22s var(--spring),background .2s;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs button.on{background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#2f7bff));color:#fff;border-color:transparent;box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 50%,transparent)}
+.fi,.fl,.up-card .nt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.stat,.bar2{background:rgba(255,255,255,.12)}
+.bar2>i,.stat>i{background:linear-gradient(90deg,var(--brand),#4aa3ff);position:relative}
+.drop{border:2px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.05);border-radius:20px;transition:transform .22s var(--spring),background .2s,border-color .2s}
+.drop:hover{background:rgba(255,255,255,.1);border-color:#a48bff}
+.center{color:var(--mute)}
+.qrbox{background:#fff}
+.lg img,.lg .pl,.pay .pl,.cv{background:rgba(255,255,255,.9);border-color:rgba(255,255,255,.3)}
+.foot{color:rgba(190,184,240,.6)}
+/* hub */
+.hub{background:transparent;padding-bottom:44px}
+.cover{height:236px;border-radius:0;background:linear-gradient(160deg,var(--brand),#2f7bff) center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 52%,transparent 100%);mask-image:linear-gradient(#000 52%,transparent 100%)}
+.profile{margin-top:-62px;position:relative}
+.profile .logo,.profile .avatar{width:112px;height:112px;border:3px solid rgba(255,255,255,.9);background:#fff;box-shadow:0 0 0 7px rgba(124,92,255,.22),0 14px 44px rgba(124,92,255,.6);animation:glow 3.6s ease-in-out infinite}
+.profile .avatar{background:linear-gradient(135deg,var(--brand),#2f7bff);color:#fff}
+.profile h1{font-size:1.55rem;margin-top:6px;background:linear-gradient(180deg,#fff,#cdc3ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.2px}
+.profile .tag{color:var(--mute)}
+.sec>h2{color:#b4aee0;letter-spacing:.08em;font-size:.8rem}
+.big{color:var(--ink);transition:transform .22s var(--spring)}
+.big .ic{background:rgba(255,255,255,.12);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.big small{color:var(--mute)}
+.big.wa{background:linear-gradient(135deg,rgba(34,184,102,.95),rgba(14,128,70,.95));border-color:rgba(255,255,255,.22);color:#fff}
+.big.up{background:linear-gradient(135deg,#8c6dff 0%,#5b3fe0 55%,#3b6cff 100%);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:0 14px 36px rgba(100,70,240,.55),inset 0 1px 0 rgba(255,255,255,.3);position:relative;overflow:hidden}
+.big.up::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:sheen 4.2s ease-in-out 1.6s infinite;pointer-events:none}
+.pay .no{color:#fff}
+.pay .nm{color:#d9d3ff}
+.pay .sub,.addr b{color:var(--mute)}
+/* press + ripple */
+.btn,.big,.tabs button,.pick button,.drop,.fi button{position:relative;overflow:hidden}
+.btn:active,.big:active,.tabs button:active,.pick button:active,.drop:active{transform:scale(.955)}
+.rip{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,.12) 60%,transparent 70%);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+/* intro + reveal */
+.sp-bg{position:fixed;inset:0;z-index:90;background:var(--bgimg);background-color:#0a0820;animation:fadein .35s ease both}
+.sl{position:fixed;z-index:91;left:50%;top:50%;width:150px;height:150px;margin:0;border-radius:50%;object-fit:cover;background:#fff;border:3px solid rgba(255,255,255,.9);transform:translate(-50%,-50%);animation:fadein .5s ease both,breathe 1.8s ease-in-out .3s infinite}
+.sl.fly{animation:none;box-shadow:0 0 0 7px rgba(124,92,255,.22),0 14px 44px rgba(124,92,255,.6)}
+.sl.avatar{display:grid;place-items:center;font-size:4rem;font-weight:700;background:linear-gradient(135deg,var(--brand),#2f7bff);color:#fff}
+.hub .rv{opacity:1}
+.hub.pre .rv{opacity:0}
+.hub.go .rv{animation:rise .8s var(--ease) both;animation-delay:calc(var(--i,0)*105ms + 60ms)}
+.hub.go .cover.rv{animation:dropin .9s var(--ease) both;animation-delay:0s}
+#app>.wrap{animation:pgin .5s var(--ease) both}
+/* success */
+.chk-svg{width:92px;height:92px;display:block;margin:4px auto 8px;filter:drop-shadow(0 8px 22px rgba(52,211,120,.5))}
+.chk-svg circle{fill:rgba(52,211,120,.14);stroke:#34d378;stroke-width:3;stroke-dasharray:190;stroke-dashoffset:190;animation:draw .7s ease .05s forwards}
+.chk-svg path{fill:none;stroke:#34d378;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .45s ease .55s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(54px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dropin{from{opacity:0;transform:translateY(-30px) scale(1.04)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pgin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes sheen{0%,60%{left:-80%}100%{left:140%}}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(124,92,255,.14),0 14px 56px rgba(124,92,255,.8)}}
+@keyframes breathe{50%{box-shadow:0 0 0 14px rgba(124,92,255,.2),0 0 70px rgba(124,92,255,.75)}0%,100%{box-shadow:0 0 0 6px rgba(124,92,255,.18),0 0 36px rgba(124,92,255,.5)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 /* poster */
 #poster{display:none}
 @media print{
   @page{margin:12mm}
   body>*:not(#poster){display:none!important}
-  body{background:#fff}
+  html,body{background:#fff!important}
+  body::before,body::after{display:none!important}
   #poster{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:10mm}
   #poster h1{font-size:34pt;margin:0}
   #poster .sub{font-size:16pt;color:#333}
@@ -161,6 +259,7 @@ input[type=color]{width:64px;height:42px;padding:3px;border:1px solid #cfd9d5;bo
 </style>
 </head>
 <body>
+<div id="bgfx"></div>
 <div id="app"><div class="center">লোড হচ্ছে…</div></div>
 <div id="poster"></div>
 <div id="toast" class="toast"></div>
@@ -2500,10 +2599,26 @@ function h(tag, props, ...kids) {
 }
 let toastTimer;
 function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms || 2200); }
-async function copyText(txt) {
+const hapticSw = (() => { try { const l = document.createElement('label'); l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none'; const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); l.append(i); document.body.append(l); return l; } catch (e) { return null; } })();
+function haptic(kind) {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(kind === 'ok' ? [12, 55, 20] : kind === 'heavy' ? 22 : 9); }
+    else if (hapticSw) { hapticSw.click(); if (kind === 'ok') setTimeout(() => hapticSw.click(), 85); }
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest && e.target.closest('.btn,.big,.tabs button,.pick button,.drop,.fi button');
+  if (!el || el.disabled) return;
+  haptic('tap');
+  const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, d = document.createElement('span'); d.className = 'rip';
+  d.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
+  el.append(d); setTimeout(() => d.remove(), 750);
+}, { passive: true });
+async function copyText(txt, btn) {
   try { await navigator.clipboard.writeText(txt); }
   catch (e) { const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = txt; document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) {} ta.remove(); }
-  toast('কপি হয়েছে ✓');
+  if (btn) { const o = btn.textContent; btn.textContent = '✓ কপি হয়েছে'; btn.classList.add('done'); haptic('ok'); setTimeout(() => { btn.textContent = o; btn.classList.remove('done'); }, 1700); }
+  else { haptic('ok'); toast('কপি হয়েছে ✓'); }
 }
 function toEn(s) { return String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)); }
 function digits(s) { return toEn(s).replace(/\D/g, ''); }
@@ -2593,7 +2708,7 @@ async function loadPublic() {
   return { settings: s.data || {}, items: (i.data || []).filter(x => x.active) };
 }
 function applyTheme(st) {
-  if (st && /^#[0-9a-f]{6}$/i.test(st.accent || '')) document.documentElement.style.setProperty('--brand', st.accent);
+  if (st && /^#[0-9a-f]{6}$/i.test(st.accent || '') && st.accent.toLowerCase() !== '#0b7a5b') document.documentElement.style.setProperty('--brand', st.accent);
 }
 
 /* ---------- customer hub ---------- */
@@ -2628,6 +2743,7 @@ function renderHub(root, st, items) {
   const hero = h('header', { class: 'profile' }, logo ? h('img', { class: 'logo', src: logo, alt: '' }) : h('div', { class: 'avatar', text: first }),
     h('h1', { text: st.shop_name || 'যোগাযোগ' }), st.tagline && h('p', { class: 'tag', text: st.tagline }));
   hub.append(cover, hero);
+  cover.classList.add('rv'); hero.querySelectorAll('h1,.tag').forEach((x, i) => { x.classList.add('rv'); x.style.setProperty('--i', 1 + i); });
 
   const secs = [];
   const contact = [];
@@ -2645,7 +2761,7 @@ function renderHub(root, st, items) {
     return h('div', { class: 'pay' }, h('div', { class: 'bar', style: 'background:' + col }),
       lg ? h('img', { class: 'pl', src: lg, alt: '', loading: 'lazy' }) : h('div', { class: 'pl ph', style: 'background:' + col, text: Array.from(it.label || '৳')[0] }),
       h('div', { class: 'info' }, h('div', { class: 'nm', text: it.label || 'পেমেন্ট' }), h('div', { class: 'no', text: num }), it.note && h('div', { class: 'sub', text: it.note })),
-      h('button', { class: 'btn alt sm', type: 'button', onclick: () => copyText(num) }, '📋 কপি'));
+      h('button', { class: 'btn alt sm', type: 'button', onclick: e => copyText(num, e.currentTarget) }, '📋 কপি'));
   });
   if (pays.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: 'পেমেন্ট করুন' }), pays));
 
@@ -2660,9 +2776,35 @@ function renderHub(root, st, items) {
   });
   if (more.length) secs.push(h('section', { class: 'sec' }, h('h2', { text: 'আমাদের সম্পর্কে' }), more));
   if (!secs.length) secs.push(h('section', { class: 'sec' }, h('div', { class: 'addr', text: 'শীঘ্রই তথ্য যোগ করা হবে।' })));
-  secs.forEach(x => hub.append(x));
-  hub.append(h('div', { class: 'foot', text: '© ' + new Date().getFullYear() + ' ' + (st.shop_name || '') }));
+  secs.forEach((x, i) => { x.classList.add('rv'); x.style.setProperty('--i', 3 + i); hub.append(x); });
+  const foot = h('div', { class: 'foot rv', text: '© ' + new Date().getFullYear() + ' ' + (st.shop_name || '') }); foot.style.setProperty('--i', 3 + secs.length); hub.append(foot);
   root.append(hub);
+  const intro = !introDone && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  introDone = true;
+  if (intro) { hub.classList.add('pre'); playIntro(hub, hero.firstElementChild); } else hub.classList.add('go');
+}
+let introDone = false;
+function playIntro(hub, logoEl) {
+  window.scrollTo(0, 0);
+  const sp = h('div', { class: 'sp-bg' }), sl = logoEl.cloneNode(true); sl.classList.add('sl');
+  document.body.append(sp, sl); document.documentElement.style.overflow = 'hidden'; logoEl.style.visibility = 'hidden';
+  let started = false, finished = false;
+  const finish = () => { if (finished) return; finished = true; sp.remove(); sl.remove(); logoEl.style.visibility = ''; document.documentElement.style.overflow = ''; hub.classList.remove('pre'); hub.classList.add('go'); };
+  const start = async () => {
+    if (started) return; started = true;
+    try {
+      await new Promise(r => setTimeout(r, 1150));
+      const a = sl.getBoundingClientRect(), b = logoEl.getBoundingClientRect();
+      const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2), sc = b.width / a.width;
+      sl.classList.add('fly');
+      sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 750, delay: 120, easing: 'ease', fill: 'forwards' });
+      setTimeout(() => { hub.classList.remove('pre'); hub.classList.add('go'); }, 230);
+      const an = sl.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(' + sc + ')' }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+      await an.finished;
+    } catch (e) {} finally { finish(); }
+  };
+  if (sl.tagName === 'IMG' && !sl.complete) { sl.addEventListener('load', start, { once: true }); sl.addEventListener('error', start, { once: true }); setTimeout(start, 2500); } else start();
+  setTimeout(finish, 6000);
 }
 
 /* ---------- customer upload page ---------- */
@@ -2713,7 +2855,7 @@ function renderUpload(root, st) {
       const { error } = await sb.from('qr_uploads').insert({ id, customer_name: '', phone: '', note: '', files });
       if (error) throw error;
       bar.style.width = '100%';
-      renderDone(id);
+      haptic('ok'); renderDone(id);
     } catch (e) {
       sendBtn.disabled = false; barBox.hidden = true;
       msg.append(h('div', { class: 'err', text: 'পাঠানো যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন। (' + ((e && e.message) || 'error') + ')' }));
@@ -2722,7 +2864,7 @@ function renderUpload(root, st) {
   function renderDone(id) {
     root.innerHTML = '';
     root.append(h('div', { class: 'wrap' }, h('div', { class: 'card', style: 'text-align:center' },
-      h('div', { style: 'font-size:3rem', text: '✅' }), h('h2', { text: 'পাঠানো হয়েছে' }),
+      (() => { const w = h('div'); w.innerHTML = '<svg class="chk-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M19 33l9 9 18-20"/></svg>'; return w; })(), h('h2', { text: 'পাঠানো হয়েছে' }),
       h('p', { class: 'note', text: 'আপনার ডকুমেন্ট আমরা পেয়েছি। রেফারেন্স নম্বর: ' + id.slice(0, 8).toUpperCase() }),
       h('div', { class: 'btns', style: 'justify-content:center' }, h('a', { class: 'btn alt', href: '#/upload', onclick: () => setTimeout(route, 0) }, 'আরেকটি পাঠান'), h('a', { class: 'btn', href: '#/' }, 'হোমে ফিরুন')))));
   }
@@ -2982,7 +3124,7 @@ async function tabSettings(box) {
   const { data, error } = await sb.from('qr_settings').select('*').eq('id', 1).maybeSingle(); if (error) throw error;
   const s = data || {};
   const name = h('input', { type: 'text', value: s.shop_name || '' }), tag = h('input', { type: 'text', value: s.tagline || '' });
-  const color = h('input', { type: 'color', value: s.accent || '#0b7a5b' });
+  const color = h('input', { type: 'color', value: (s.accent && s.accent.toLowerCase() !== '#0b7a5b') ? s.accent : '#7c5cff' });
   const en = h('input', { type: 'checkbox', checked: s.upload_enabled !== false });
   const ut = h('input', { type: 'text', value: s.upload_title || '' }), uh = h('textarea', { value: s.upload_help || '' });
   const msg = h('div'); const lgBox = h('div', { class: 'lg' });
@@ -3084,13 +3226,13 @@ async function tabQR(box) {
 async function route() {
   const p = location.hash.replace(/^#\/?/, '').split('?')[0];
   const root = $('#app');
-  if (p === 'admin') return renderAdmin();
+  if (p === 'admin') { introDone = true; return renderAdmin(); }
   root.innerHTML = '<div class="center">লোড হচ্ছে…</div>';
   try {
     const { settings, items } = await loadPublic();
     if (p === 'upload') {
       if (settings.upload_enabled === false) { location.hash = '#/'; return; }
-      return renderUpload(root, settings);
+      introDone = true; return renderUpload(root, settings);
     }
     renderHub(root, settings, items);
   } catch (e) {

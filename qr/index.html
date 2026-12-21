@@ -208,7 +208,11 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .profile .logo,.profile .avatar{width:100px;height:100px;border:3px solid rgba(255,255,255,.9);background:#fff;box-shadow:0 0 0 7px rgba(124,92,255,.22),0 10px 30px rgba(124,92,255,.55)}
 .profile .avatar{background:linear-gradient(135deg,var(--brand),#2f7bff);color:#fff}
-.profile h1{font-size:1.55rem;margin-top:6px;background:linear-gradient(180deg,#fff,#cdc3ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.2px}
+.profile h1{font-size:clamp(1.15rem,6vw,1.55rem);margin-top:16px;background:linear-gradient(180deg,#fff,#cdc3ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;font-weight:800}
+.sdiv{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 0;max-width:300px;color:var(--mute);font-size:.8rem;letter-spacing:.06em}
+.sdiv i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6))}
+.sdiv i:last-child{background:linear-gradient(270deg,transparent,rgba(255,255,255,.6))}
+.sdiv span{white-space:nowrap}
 .profile .tag{color:var(--mute)}
 .sec>h2{color:#b4aee0;letter-spacing:.08em;font-size:.8rem}
 .big{color:var(--ink);transition:transform .22s var(--spring)}
@@ -221,7 +225,7 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .pay .nm{color:#d9d3ff}
 .pay .sub,.addr b{color:var(--mute)}
 /* social row */
-.soc{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px auto 0;max-width:100%}
+.soc{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px auto 0;max-width:100%}
 .soc a{display:block;flex:0 0 auto;width:min(42px,calc((100% - (var(--n,5) - 1) * 10px) / var(--n,5)));aspect-ratio:1;border-radius:50%;text-decoration:none;position:relative;overflow:hidden;transition:transform .22s var(--spring)}
 .soc a:active{transform:scale(.9)}
 .sic{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;box-shadow:0 5px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.22)}
@@ -2812,7 +2816,9 @@ function renderHub(root, st, items, still) {
   const socs = items.filter(i => i.kind === 'social' && safeUrl(i.value));
   if (socs.length) {
     const row = h('nav', { class: 'soc rv', 'aria-label': 'সোশ্যাল মিডিয়া' }, socs.map(it => h('a', { href: safeUrl(it.value), target: '_blank', rel: 'noopener noreferrer', title: it.label || (SOCIAL[it.extra] || {}).n || '', 'aria-label': it.label || (SOCIAL[it.extra] || {}).n || 'লিংক' }, socialIcon(it))));
-    row.style.setProperty('--n', Math.max(5, socs.length)); hero.append(row);
+    row.style.setProperty('--n', Math.max(5, socs.length));
+    const sd = h('div', { class: 'sdiv rv' }, h('i'), h('span', { text: (st.social_title || '').trim() || 'সোশ্যাল মিডিয়া' }), h('i')); sd.style.setProperty('--i', 2);
+    hero.append(sd, row);
   }
   if (st.show_views !== false) {
     const eye = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -2856,6 +2862,7 @@ function renderHub(root, st, items, still) {
   secs.forEach((x, i) => { x.classList.add('rv'); x.style.setProperty('--i', 3 + i); hub.append(x); });
   const foot = h('div', { class: 'foot rv', text: '© ' + new Date().getFullYear() + ' ' + (st.shop_name || '') }); foot.style.setProperty('--i', 3 + secs.length); hub.append(foot);
   root.append(hub);
+  try { const h1 = hero.querySelector('h1'), mx = hero.clientWidth - 36; let fs = parseFloat(getComputedStyle(h1).fontSize); while (h1.scrollWidth > mx && fs > 13) { fs -= 1; h1.style.fontSize = fs + 'px'; } } catch (e) {}
   const intro = !still && !introDone && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   introDone = true;
   if (intro) { hub.classList.add('pre'); playIntro(hub, hero.firstElementChild); } else hub.classList.add(still ? 'go' : 'go');
@@ -3234,6 +3241,7 @@ async function tabSettings(box) {
   const color = h('input', { type: 'color', value: (s.accent && s.accent.toLowerCase() !== '#0b7a5b') ? s.accent : '#7c5cff' });
   const en = h('input', { type: 'checkbox', checked: s.upload_enabled !== false });
   const sv = h('input', { type: 'checkbox', checked: s.show_views !== false });
+  const stt = h('input', { type: 'text', value: s.social_title || 'সোশ্যাল মিডিয়া', maxlength: '40' });
   const ut = h('input', { type: 'text', value: s.upload_title || '' }), uh = h('textarea', { value: s.upload_help || '' });
   const msg = h('div'); const lgBox = h('div', { class: 'lg' });
   function drawLogo() {
@@ -3275,12 +3283,13 @@ async function tabSettings(box) {
     h('label', { class: 'fld' }, h('span', { text: 'দোকানের নাম' }), name), h('label', { class: 'fld' }, h('span', { text: 'ছোট পরিচয়' }), tag),
     h('label', { class: 'fld' }, h('span', { text: 'পেজের রং' }), color),
     h('label', { class: 'chk fld', style: 'display:flex;gap:8px;align-items:center' }, en, h('span', { style: 'margin:0', text: 'কাস্টমার ডকুমেন্ট পাঠাতে পারবে' })),
+    h('label', { class: 'fld' }, h('span', { text: 'নামের নিচের সোশ্যাল মিডিয়া লেখা (দুই পাশে লাইনসহ)' }), stt),
     h('label', { class: 'chk fld', style: 'display:flex;gap:8px;align-items:center' }, sv, h('span', { style: 'margin:0', text: 'কাস্টমার পেজে ভিউ সংখ্যা দেখান' })),
     h('label', { class: 'fld' }, h('span', { text: 'ডকুমেন্ট পাঠানোর কার্ডের লেখা' }), ut),
     h('label', { class: 'fld' }, h('span', { text: 'ডকুমেন্ট পাঠানোর নির্দেশনা (ঐচ্ছিক)' }), uh, h('small', { text: 'যেমন: NID-এর দুই পাশের ছবি আলাদা ফাইলে পাঠান।' })),
     msg, h('div', { class: 'btns' }, h('button', { class: 'btn', type: 'button', onclick: async e => {
       e.target.disabled = true; msg.innerHTML = '';
-      const { error } = await sb.from('qr_settings').update({ shop_name: name.value.trim(), tagline: tag.value.trim(), accent: color.value, upload_enabled: en.checked, show_views: sv.checked, upload_title: ut.value.trim() || 'ডকুমেন্ট পাঠান', upload_help: uh.value.trim(), updated_at: new Date().toISOString() }).eq('id', 1);
+      const { error } = await sb.from('qr_settings').update({ shop_name: name.value.trim(), tagline: tag.value.trim(), accent: color.value, upload_enabled: en.checked, show_views: sv.checked, social_title: stt.value.trim() || 'সোশ্যাল মিডিয়া', upload_title: ut.value.trim() || 'ডকুমেন্ট পাঠান', upload_help: uh.value.trim(), updated_at: new Date().toISOString() }).eq('id', 1);
       e.target.disabled = false;
       if (error) msg.append(h('div', { class: 'err', text: error.message })); else { msg.append(h('div', { class: 'ok', text: 'সেভ হয়েছে ✓' })); applyTheme({ accent: color.value }); }
     } }, 'সেভ করুন'))));

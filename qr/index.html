@@ -2622,22 +2622,6 @@ function renderHub(root, st, items) {
   if (cov) cover.style.backgroundImage = 'url("' + cov.replace(/["\\\n\r]/g, '') + '")';
   const hero = h('header', { class: 'profile' }, logo ? h('img', { class: 'logo', src: logo, alt: '' }) : h('div', { class: 'avatar', text: first }),
     h('h1', { text: st.shop_name || 'যোগাযোগ' }), st.tagline && h('p', { class: 'tag', text: st.tagline }));
-  const phones = [], mails = [];
-  items.forEach(it => { if (it.kind === 'phone' && digits(it.value)) phones.push('+' + waNumber(it.value)); if (it.kind === 'whatsapp' && waNumber(it.value)) phones.push('+' + waNumber(it.value)); if (it.kind === 'email') mails.push(it.value); });
-
-  /* quick round actions */
-  const waIt = items.find(i => i.kind === 'whatsapp' && waNumber(i.value));
-  const phIt = items.find(i => i.kind === 'phone' && digits(i.value));
-  const emIt = items.find(i => i.kind === 'email' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((i.value || '').trim()));
-  const mpIt = items.find(i => i.kind === 'link' && /maps\.|goo\.gl\/maps|g\.page/i.test(i.value || ''));
-  const quick = [];
-  const qa = (ic, t, href, blank) => h('a', { href, target: blank ? '_blank' : null, rel: blank ? 'noopener noreferrer' : null }, h('span', { class: 'qi', text: ic }), t);
-  if (waIt) quick.push(qa('💬', 'WhatsApp', 'https://wa.me/' + waNumber(waIt.value) + (waIt.extra ? '?text=' + encodeURIComponent(waIt.extra) : ''), true));
-  if (phIt) quick.push(qa('📞', 'কল', telHref(phIt.value)));
-  if (emIt) quick.push(qa('✉️', 'ইমেইল', 'mailto:' + emIt.value.trim()));
-  if (mpIt && safeUrl(mpIt.value)) quick.push(qa('📍', 'লোকেশন', safeUrl(mpIt.value), true));
-  if (quick.length) hero.append(h('div', { class: 'quick' }, quick));
-  if (phones.length || mails.length) hero.append(h('button', { class: 'btn alt', type: 'button', onclick: () => download((st.shop_name || 'contact') + '.vcf', new Blob([vcardText(st.shop_name, [...new Set(phones)], mails[0])], { type: 'text/vcard' })) }, '👤 কন্টাক্টে সেভ করুন'));
   hub.append(cover, hero);
 
   const secs = [];

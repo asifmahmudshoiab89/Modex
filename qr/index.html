@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://tdliezgyqncsxltrbhta.supabase.co" crossorigin>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -153,13 +154,13 @@ body{min-height:100vh;background:transparent;color:var(--ink);-webkit-tap-highli
 *{-webkit-tap-highlight-color:transparent}
 a:focus,button:focus{outline:none}
 a:focus-visible,button:focus-visible{outline:2px solid #a48bff;outline-offset:2px}
-body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.5}
+body::before,body::after{display:none}
 body::before{width:300px;height:300px;left:-90px;top:18%;background:#3b6cff;animation:drift1 16s ease-in-out infinite alternate}
 body::after{width:340px;height:340px;right:-120px;bottom:4%;background:#a23cff;animation:drift2 19s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(120px,90px) scale(1.2)}}
 @keyframes drift2{to{transform:translate(-110px,-120px) scale(1.15)}}
 a{color:#b9a8ff}
-.card,.item,.up-card,.pay,.file,.addr,.big{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 12px 32px rgba(5,3,30,.32),inset 0 1px 0 rgba(255,255,255,.14)}
+.card,.item,.up-card,.pay,.file,.addr,.big{background:var(--glass);border:1px solid var(--line);box-shadow:0 8px 22px rgba(5,3,30,.28),inset 0 1px 0 rgba(255,255,255,.14)}
 .card,.item,.up-card{border-radius:22px}
 .pay,.file,.addr,.big{border-radius:22px}
 .up-card.new{border-left:1px solid var(--line);box-shadow:0 12px 32px rgba(5,3,30,.32),inset 4px 0 0 var(--brand)}
@@ -170,7 +171,7 @@ input[type=color]{background:rgba(255,255,255,.08);border-color:rgba(255,255,255
 input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4px rgba(124,92,255,.28)}
 .btn{background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#2f7bff));border-radius:16px;box-shadow:0 8px 22px color-mix(in srgb,var(--brand) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .22s var(--spring),box-shadow .22s,filter .2s;-webkit-user-select:none;user-select:none}
 .btn:hover{background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#2f7bff));filter:brightness(1.1)}
-.btn.alt{background:rgba(255,255,255,.1);color:#e6e0ff;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn.alt{background:rgba(255,255,255,.1);color:#e6e0ff;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .btn.alt:hover{background:rgba(255,255,255,.17)}
 .btn.del{background:rgba(255,92,120,.14);color:#ff9aab;border:1px solid rgba(255,112,136,.3);box-shadow:none}
 .btn.del:hover{background:rgba(255,92,120,.24)}
@@ -179,13 +180,13 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .warn{background:rgba(255,196,64,.12);border-color:rgba(255,196,64,.35);color:#ffe2a0}
 .ok{background:rgba(52,211,120,.13);border-color:rgba(52,211,120,.35);color:#9af0c0}
 .err{background:rgba(255,92,120,.13);border-color:rgba(255,112,136,.38);color:#ffb3c0}
-.toast{background:rgba(28,22,72,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px #0006;transform:translate(-50%,24px) scale(.96);transition:opacity .25s,transform .35s var(--spring)}
+.toast{background:rgba(28,22,72,.96);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px #0006;transform:translate(-50%,24px) scale(.96);transition:opacity .25s,transform .35s var(--spring)}
 .toast.show{transform:translate(-50%,0) scale(1)}
-.modal{background:rgba(6,4,24,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.modal .box{background:rgba(30,23,78,.9);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border:1px solid var(--line);animation:sheet .45s var(--ease)}
+.modal{background:rgba(6,4,24,.72)}
+.modal .box{background:rgba(30,23,78,.97);border:1px solid var(--line);animation:sheet .45s var(--ease)}
 .pick button{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;color:var(--ink);transition:transform .22s var(--spring),background .2s}
 .pick button:hover{background:rgba(255,255,255,.14)}
-.tabs button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#d8d2ff;transition:transform .22s var(--spring),background .2s;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#d8d2ff;transition:transform .22s var(--spring),background .2s}
 .tabs button.on{background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#2f7bff));color:#fff;border-color:transparent;box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 50%,transparent)}
 .fi,.fl,.up-card .nt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
 .stat,.bar2{background:rgba(255,255,255,.12)}
@@ -201,11 +202,11 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .cover{height:auto;aspect-ratio:820/312;max-height:230px;border-radius:0;background:linear-gradient(160deg,var(--brand),#2f7bff) center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%);mask-image:linear-gradient(#000 80%,transparent 100%);cursor:zoom-in}
 .cover.nocv{cursor:default}
 .profile{margin-top:-46px;position:relative}
-.lbx{position:fixed;inset:0;z-index:99;background:rgba(8,6,24,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:14px;animation:fadein .25s ease both}
+.lbx{position:fixed;inset:0;z-index:99;background:rgba(8,6,24,.95);display:grid;place-items:center;padding:14px;animation:fadein .25s ease both}
 .lbx img{max-width:100%;max-height:88vh;border-radius:14px;box-shadow:0 20px 60px #0008}
 .lbx b{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:1.2rem;color:#fff}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-.profile .logo,.profile .avatar{width:100px;height:100px;border:3px solid rgba(255,255,255,.9);background:#fff;box-shadow:0 0 0 7px rgba(124,92,255,.22),0 14px 44px rgba(124,92,255,.6);animation:glow 3.6s ease-in-out infinite}
+.profile .logo,.profile .avatar{width:100px;height:100px;border:3px solid rgba(255,255,255,.9);background:#fff;box-shadow:0 0 0 7px rgba(124,92,255,.22),0 10px 30px rgba(124,92,255,.55)}
 .profile .avatar{background:linear-gradient(135deg,var(--brand),#2f7bff);color:#fff}
 .profile h1{font-size:1.55rem;margin-top:6px;background:linear-gradient(180deg,#fff,#cdc3ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.2px}
 .profile .tag{color:var(--mute)}
@@ -215,7 +216,7 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .big small{color:var(--mute)}
 .big.wa{background:linear-gradient(135deg,rgba(34,184,102,.95),rgba(14,128,70,.95));border-color:rgba(255,255,255,.22);color:#fff}
 .big.up{background:linear-gradient(135deg,#8c6dff 0%,#5b3fe0 55%,#3b6cff 100%);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:0 14px 36px rgba(100,70,240,.55),inset 0 1px 0 rgba(255,255,255,.3);position:relative;overflow:hidden}
-.big.up::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:sheen 4.2s ease-in-out 1.6s infinite;pointer-events:none}
+.big.up::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:0;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-170%) skewX(-18deg);animation:sheen 3.6s ease-in-out 1.8s 3;pointer-events:none}
 .pay .no{color:#fff}
 .pay .nm{color:#d9d3ff}
 .pay .sub,.addr b{color:var(--mute)}
@@ -235,14 +236,16 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 .rip{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.26),rgba(255,255,255,.07) 55%,transparent 70%);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
 /* intro + reveal */
 .sp-bg{position:fixed;inset:0;z-index:90;background:var(--bgimg);background-color:#0a0820;animation:fadein .35s ease both}
-.sl{position:fixed;z-index:91;left:50%;top:50%;width:150px;height:150px;margin:0;border-radius:50%;object-fit:cover;background:#fff;border:3px solid rgba(255,255,255,.9);transform:translate(-50%,-50%);animation:fadein .5s ease both,breathe 1.8s ease-in-out .3s infinite}
-.sl.fly{animation:none;box-shadow:0 0 0 7px rgba(124,92,255,.22),0 14px 44px rgba(124,92,255,.6)}
+.sl{position:fixed;z-index:91;left:50%;top:50%;width:150px;height:150px;margin:0;border-radius:50%;object-fit:cover;background:#fff;border:3px solid rgba(255,255,255,.9);transform:translate(-50%,-50%);box-shadow:0 0 0 7px rgba(124,92,255,.22),0 10px 30px rgba(124,92,255,.55);will-change:transform;animation:logoin .55s var(--ease) both}
+.sl.fly{animation:none}
 .sl.avatar{display:grid;place-items:center;font-size:4rem;font-weight:700;background:linear-gradient(135deg,var(--brand),#2f7bff);color:#fff}
 .hub .rv{opacity:1}
 .hub.pre .rv{opacity:0}
-.hub.go .rv{animation:rise .8s var(--ease) both;animation-delay:calc(var(--i,0)*105ms + 60ms)}
-.hub.go .cover.rv{animation:dropin .9s var(--ease) both;animation-delay:0s}
-#app>.wrap{animation:pgin .5s var(--ease) both}
+.hub.go .rv{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*55ms + 30ms);will-change:transform,opacity}
+.hub.go .cover.rv{animation:fadein .6s ease both;animation-delay:0s;will-change:opacity}
+html.lite .hub.go .rv{animation-duration:.4s;animation-delay:calc(var(--i,0)*30ms)}
+.hub.done .rv,.hub.still .rv{animation:none!important;will-change:auto}
+#app>.wrap{animation:pgin .35s var(--ease) both}
 /* success */
 .chk-svg{width:92px;height:92px;display:block;margin:4px auto 8px;filter:drop-shadow(0 8px 22px rgba(52,211,120,.5))}
 .chk-svg circle{fill:rgba(52,211,120,.14);stroke:#34d378;stroke-width:3;stroke-dasharray:190;stroke-dashoffset:190;animation:draw .7s ease .05s forwards}
@@ -250,12 +253,13 @@ input:focus,select:focus,textarea:focus{border-color:#a48bff;box-shadow:0 0 0 4p
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
-@keyframes rise{from{opacity:0;transform:translateY(54px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
 @keyframes dropin{from{opacity:0;transform:translateY(-30px) scale(1.04)}to{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-@keyframes pgin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pgin{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 @keyframes sheet{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
-@keyframes sheen{0%,60%{left:-80%}100%{left:140%}}
+@keyframes sheen{0%,55%{transform:translateX(-170%) skewX(-18deg)}100%{transform:translateX(280%) skewX(-18deg)}}
+@keyframes logoin{from{opacity:0;scale:.72}to{opacity:1;scale:1}}
 @keyframes glow{50%{box-shadow:0 0 0 10px rgba(124,92,255,.14),0 14px 56px rgba(124,92,255,.8)}}
 @keyframes breathe{50%{box-shadow:0 0 0 14px rgba(124,92,255,.2),0 0 70px rgba(124,92,255,.75)}0%,100%{box-shadow:0 0 0 6px rgba(124,92,255,.18),0 0 36px rgba(124,92,255,.5)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -2724,7 +2728,7 @@ async function resizeImage(file, max, jpeg) {
     const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * r)); c.height = Math.max(1, Math.round(img.height * r));
     const cx = c.getContext('2d'); if (jpeg) { cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); }
     cx.drawImage(img, 0, 0, c.width, c.height);
-    return await new Promise(res => c.toBlob(b => res(b), jpeg ? 'image/jpeg' : 'image/png', 0.84));
+    return await new Promise(res => c.toBlob(b => res(b), jpeg ? 'image/jpeg' : 'image/png', jpeg ? 0.8 : 0.9));
   } finally { URL.revokeObjectURL(url); }
 }
 async function uploadLogo(file, max, jpeg) {
@@ -2768,7 +2772,7 @@ function vcardText(name, phones, email) {
   phones.forEach(p => L.push('TEL;TYPE=CELL:' + p)); if (email) L.push('EMAIL:' + esc(email)); L.push('END:VCARD');
   return L.join('\r\n');
 }
-function renderHub(root, st, items) {
+function renderHub(root, st, items, still) {
   applyTheme(st);
   document.title = st.shop_name || 'যোগাযোগ';
   root.innerHTML = '';
@@ -2825,27 +2829,32 @@ function renderHub(root, st, items) {
   secs.forEach((x, i) => { x.classList.add('rv'); x.style.setProperty('--i', 3 + i); hub.append(x); });
   const foot = h('div', { class: 'foot rv', text: '© ' + new Date().getFullYear() + ' ' + (st.shop_name || '') }); foot.style.setProperty('--i', 3 + secs.length); hub.append(foot);
   root.append(hub);
-  const intro = !introDone && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const intro = !still && !introDone && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   introDone = true;
-  if (intro) { hub.classList.add('pre'); playIntro(hub, hero.firstElementChild); } else hub.classList.add('go');
+  if (intro) { hub.classList.add('pre'); playIntro(hub, hero.firstElementChild); } else hub.classList.add(still ? 'go' : 'go');
+  if (still) hub.classList.add('still');
+  setTimeout(() => hub.classList.add('done'), intro ? 4200 : 2200);
 }
-let introDone = false;
+let introDone = false, introRunning = false, pendingRerender = null;
+const LITE = (() => { try { const c = navigator.connection || {}; return !!(c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '') || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 2)); } catch (e) { return false; } })();
+if (LITE) document.documentElement.classList.add('lite');
 function playIntro(hub, logoEl) {
   window.scrollTo(0, 0);
   const sp = h('div', { class: 'sp-bg' }), sl = logoEl.cloneNode(true); sl.classList.add('sl');
   document.body.append(sp, sl); document.documentElement.style.overflow = 'hidden'; logoEl.style.visibility = 'hidden';
   let started = false, finished = false;
-  const finish = () => { if (finished) return; finished = true; sp.remove(); sl.remove(); logoEl.style.visibility = ''; document.documentElement.style.overflow = ''; hub.classList.remove('pre'); hub.classList.add('go'); };
+  introRunning = true;
+  const finish = () => { if (finished) return; finished = true; introRunning = false; sp.remove(); sl.remove(); logoEl.style.visibility = ''; document.documentElement.style.overflow = ''; hub.classList.remove('pre'); hub.classList.add('go'); if (pendingRerender) { const f = pendingRerender; pendingRerender = null; setTimeout(f, 2200); } };
   const start = async () => {
     if (started) return; started = true;
     try {
-      await new Promise(r => setTimeout(r, 1150));
+      await new Promise(r => setTimeout(r, LITE ? 450 : 700));
       const a = sl.getBoundingClientRect(), b = logoEl.getBoundingClientRect();
       const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2), sc = b.width / a.width;
       sl.classList.add('fly');
-      sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 750, delay: 120, easing: 'ease', fill: 'forwards' });
-      setTimeout(() => { hub.classList.remove('pre'); hub.classList.add('go'); }, 230);
-      const an = sl.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(' + sc + ')' }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+      sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: LITE ? 380 : 550, delay: 60, easing: 'ease', fill: 'forwards' });
+      setTimeout(() => { hub.classList.remove('pre'); hub.classList.add('go'); }, 160);
+      const an = sl.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(' + sc + ')' }], { duration: LITE ? 500 : 650, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
       await an.finished;
     } catch (e) {} finally { finish(); }
   };
@@ -3195,7 +3204,7 @@ async function tabSettings(box) {
     const fi = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async () => {
       const f = fi.files[0]; if (!f) return; toast('ছবি আপলোড হচ্ছে…');
       try {
-        const r = await uploadLogo(f, 600, true); const old = s.logo_path;
+        const r = await uploadLogo(f, 400, true); const old = s.logo_path;
         const u = await sb.from('qr_settings').update({ logo_url: r.url, logo_path: r.path }).eq('id', 1); if (u.error) throw u.error;
         if (old) sb.storage.from(B_SHOP).remove([old]); s.logo_url = r.url; s.logo_path = r.path; drawLogo(); toast('প্রোফাইল ছবি সেভ হয়েছে ✓');
       } catch (e) { toast('ছবি আপলোড হয়নি: ' + (e.message || e)); }
@@ -3211,7 +3220,7 @@ async function tabSettings(box) {
     const fi = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async () => {
       const f = fi.files[0]; if (!f) return; toast('কভার ফটো আপলোড হচ্ছে…');
       try {
-        const r = await uploadLogo(f, 1400, true); const old = s.cover_path;
+        const r = await uploadLogo(f, 1000, true); const old = s.cover_path;
         const u = await sb.from('qr_settings').update({ cover_url: r.url, cover_path: r.path }).eq('id', 1); if (u.error) throw u.error;
         if (old) sb.storage.from(B_SHOP).remove([old]); s.cover_url = r.url; s.cover_path = r.path; drawCover(); toast('কভার ফটো সেভ হয়েছে ✓');
       } catch (e) { toast('কভার আপলোড হয়নি: ' + (e.message || e)); }
@@ -3289,15 +3298,23 @@ async function route() {
   const p = location.hash.replace(/^#\/?/, '').split('?')[0];
   const root = $('#app');
   if (p === 'admin') { introDone = true; return renderAdmin(); }
-  root.innerHTML = '<div class="center">লোড হচ্ছে…</div>';
+  const CK = 'qrhub:pub:v1';
+  let cached = null; try { cached = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) {}
+  const show = (d, still) => {
+    if (p === 'upload') { if (d.settings.upload_enabled === false) { location.hash = '#/'; return; } introDone = true; renderUpload(root, d.settings); }
+    else renderHub(root, d.settings, d.items, still);
+  };
+  let rendered = false;
+  if (cached && cached.settings && cached.items) { try { show(cached); rendered = true; } catch (e) { rendered = false; } }
+  if (!rendered) root.innerHTML = '<div class="center">লোড হচ্ছে…</div>';
   try {
-    const { settings, items } = await loadPublic();
-    if (p === 'upload') {
-      if (settings.upload_enabled === false) { location.hash = '#/'; return; }
-      introDone = true; return renderUpload(root, settings);
-    }
-    renderHub(root, settings, items);
+    const d = await loadPublic();
+    const fresh = JSON.stringify(d);
+    try { localStorage.setItem(CK, fresh); } catch (e) {}
+    if (!rendered) show(d);
+    else if (p !== 'upload' && fresh !== JSON.stringify(cached)) { const f = () => { if (location.hash.replace(/^#\/?/, '').split('?')[0] === p) show(d, true); }; if (introRunning) pendingRerender = f; else f(); }
   } catch (e) {
+    if (rendered) return;
     root.innerHTML = '';
     root.append(h('div', { class: 'wrap' }, h('div', { class: 'card', style: 'text-align:center' }, h('div', { style: 'font-size:2.4rem', text: '📡' }), h('p', { text: 'পেজ লোড হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।' }), h('button', { class: 'btn', type: 'button', onclick: route }, 'আবার চেষ্টা করুন'))));
   }

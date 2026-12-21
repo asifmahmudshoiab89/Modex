@@ -356,9 +356,26 @@ pre.txt{white-space:pre-wrap;text-align:left;background:var(--surface2);border-r
 
 /* admin */
 .adm{padding-block:28px 60px}
-.adm-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.adm-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}.adm-top>div{min-width:0;max-width:100%}.adm-top .ctl{flex-wrap:wrap}
 .adm h1{font-size:28px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.anwrap{display:grid;gap:18px}.anwrap .ord h3{font-size:18px}.anwrap h4{font-size:14px;margin:0 0 8px;color:var(--muted);font-weight:600}
+.anfilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.anstats .stat{display:grid;gap:6px;align-content:start}.anv{font:700 26px var(--display);letter-spacing:-.02em}.anfoot{display:grid;gap:2px}.anfoot small{color:var(--muted);font-size:11.5px;line-height:1.4}
+@media (min-width:760px){.anstats{grid-template-columns:repeat(4,1fr)}}
+.anleg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:6px}.anleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.anfun{display:grid;gap:10px}.anstep{position:relative;border-radius:14px;background:var(--surface2);padding:12px 14px;overflow:hidden;min-width:0}
+.anbar{position:absolute;inset:0 auto 0 0;background:var(--accent-soft);transition:width .5s var(--ease)}
+.anst,.anmeta{position:relative;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.anmeta{font-size:12px;color:var(--muted);margin-top:4px;gap:4px 16px}
+.anlive{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.anbig{display:grid;gap:2px;align-content:start}.anbig b{font:700 44px var(--display)}.anbig small{color:var(--muted)}
+.anbig .dot{width:10px;height:10px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(18,128,90,.5);animation:anp 1.8s infinite}@keyframes anp{70%{box-shadow:0 0 0 10px rgba(18,128,90,0)}100%{box-shadow:0 0 0 0 rgba(18,128,90,0)}}
+.anrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.anrow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.antl{display:grid;gap:10px}.anev{display:flex;gap:10px;align-items:flex-start;font-size:14px}.anev i{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}.anev small{display:block;color:var(--muted);font-size:12px}
+.antw{overflow-x:auto}.antb{width:100%;border-collapse:collapse;font-size:14px}.antb.wide{min-width:680px}.antb th,.antb td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.antb th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}.antb .r{text-align:right}
+.anth{font:inherit;color:inherit;font-weight:600;background:none;border:0;padding:0;cursor:pointer}
+.anfilters2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.tag-bad{background:var(--bad-soft);color:var(--bad);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}.tag-warn{background:var(--warn-soft);color:var(--warn);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+
 @media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
 .stat small{color:var(--muted);display:block;font-size:12px}.dsel{display:inline-flex;vertical-align:middle;margin-right:8px}.dsel input,.delbar input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;border-radius:5px;accent-color:var(--accent);flex:none;vertical-align:middle;margin:0 4px 0 0}.delbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}.delbox{background:var(--surface);border-radius:14px;padding:14px;margin-bottom:14px;display:grid;gap:10px}.delbox input{padding:10px;border-radius:10px;border:1px solid var(--line,#ccc);font:inherit}.delbox .row{display:flex;gap:8px;flex-wrap:wrap}.delbox .err{color:#b91c1c;margin:0;min-height:1em}.btn.danger{background:#b91c1c;color:#fff}.mpick{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#ddd);font-size:13px}.mpick[aria-pressed=true]{border-color:var(--brand,#111);font-weight:700}.mpick input{border:0;background:transparent;font:inherit;color:inherit;padding:2px}.stat.pos b{color:#15803d}.stat.neg b{color:#b91c1c}.stat b{font:700 24px var(--display)}
@@ -513,6 +530,7 @@ const visual = p=>{
 
 /* ---------- helpers ---------- */
 const EN = {
+"ট্র্যাকিং বন্ধ করুন":"Turn off visit statistics","ট্র্যাকিং চালু করুন":"Turn on visit statistics","ট্র্যাকিং চালু হয়েছে (পরের ভিজিট থেকে)":"Turned on (from the next visit)","ট্র্যাকিং বন্ধ হয়েছে":"Turned off",
 "Google দিয়ে চালিয়ে যান":"Continue with Google","Facebook দিয়ে চালিয়ে যান":"Continue with Facebook","Apple দিয়ে চালিয়ে যান":"Continue with Apple","অথবা":"or","এখন সাইন ইন করা যাচ্ছে না। আবার চেষ্টা করুন।":"Sign-in is unavailable right now. Please try again.",
 "কাস্টমার রিভিউ":"Customer reviews","এখনো কোনো রিভিউ নেই। পণ্য কিনে হাতে পেলে আপনিই প্রথম রিভিউ দিতে পারবেন।":"No reviews yet. Once you receive a product, you can be the first to review it.",
 "ঢাকার ভেতরে {a}, ঢাকার বাইরে {b}। পণ্য বড় হলে ডেলিভারি চার্জ অর্ডারের সময় আমরা জানিয়ে দেব, অথবা WhatsApp-এ আগেই জেনে নিতে পারেন।":"Inside Dhaka {a}, outside Dhaka {b}. For large items we will confirm the delivery charge when you order, or you can ask us on WhatsApp first.","বড় পণ্যের ডেলিভারি চার্জ অর্ডারের সময় আমরা জানিয়ে দেব।":"For large items, we will confirm the delivery charge when you order.",
@@ -786,7 +804,7 @@ function toggleTheme(){const n=effTheme()==='dark'?'light':'dark';document.docum
 
 /* ---------- cart ---------- */
 function loadCart(){try{const a=JSON.parse(lsGet('modex.cart')||'[]');if(Array.isArray(a))S.cart=a.filter(x=>x&&typeof x.id==='string'&&Number.isInteger(x.q)&&x.q>0).slice(0,40)}catch(e){}}
-function saveCart(){lsSet('modex.cart',JSON.stringify(S.cart));paintBadge()}
+function saveCart(){lsSet('modex.cart',JSON.stringify(S.cart));paintBadge();anCart()}
 function paintBadge(){const n=S.cart.reduce((a,l)=>a+l.q,0),b=$('#badge');b.hidden=!n;b.textContent=n2(n);b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),250)}
 function lines(){return S.cart.map(l=>{const p=S.items.find(x=>x.id===l.id);if(!p||p.active===false)return null;const opt=l.o>=0&&p.options&&p.options[l.o]?p.options[l.o]:null;return {p,opt,q:l.q,o:l.o,price:opt?+opt.price:+p.price,key:l.id+':'+l.o}}).filter(Boolean)}
 function addCart(id,o,q){
@@ -798,7 +816,7 @@ function addCart(id,o,q){
   if(nq<=0){toast(T('স্টকে নেই'));return}
   if(p.kind==='digital') nq=Math.min(nq,20);
   if(ex)ex.q=nq;else S.cart.push({id,o,q:nq});
-  saveCart();toast(T('কার্টে যোগ হয়েছে'));
+  saveCart();toast(T('কার্টে যোগ হয়েছে'));anTrackAdd(id,o,q);
 }
 function totals(L){
   const sub=L.reduce((a,x)=>a+x.price*x.q,0);
@@ -947,7 +965,7 @@ function observe(){
 function openProduct(id){
   const p=S.items.find(x=>x.id===id);if(!p)return;
   S.pm={id,o:p.options&&p.options.length?0:-1,q:1};S.ptab='desc';S.rrate=0;S.rmsg='';
-  paintProduct();$('#dP').showModal();loadReviews(id);
+  paintProduct();$('#dP').showModal();loadReviews(id);AN.pid=id;AN.pidT=Date.now();an('product_view',{pid:id,k:'pw'+id+Math.floor(Date.now()/600000)});anPing();
 }
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const avgFmt=v=>v.toLocaleString(LANG==='en'?'en-US':'bn-BD',{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -1031,16 +1049,16 @@ function cartAdjust(key,d){
   const p=S.items.find(x=>x.id===id);
   let nq=l.q+d;
   if(p&&p.kind==='physical'&&p.stock!=null)nq=Math.min(nq,+p.stock);
-  if(nq<=0){S.cart=S.cart.filter(x=>x!==l)}else l.q=Math.min(nq,99);
+  if(nq<=0){S.cart=S.cart.filter(x=>x!==l);anTrackRemove(id,l.q)}else l.q=Math.min(nq,99);
   saveCart();paintCart();
 }
-function cartRemove(key){const i=key.lastIndexOf(':'),id=key.slice(0,i),o=+key.slice(i+1);S.cart=S.cart.filter(x=>!(x.id===id&&x.o===o));saveCart();paintCart()}
+function cartRemove(key){const i=key.lastIndexOf(':'),id=key.slice(0,i),o=+key.slice(i+1);const ex=S.cart.find(x=>x.id===id&&x.o===o);if(ex)anTrackRemove(id,ex.q);S.cart=S.cart.filter(x=>!(x.id===id&&x.o===o));saveCart();paintCart()}
 
 /* ---------- checkout ---------- */
 function openCheckout(){
   const L=lines();if(!L.length)return;
   const TT=totals(L);
-  $('#dC').close();
+  $('#dC').close();anCheckout();
   const fieldsets=L.filter(x=>x.p.kind==='digital'&&x.p.fields&&x.p.fields.length).map(x=>`<fieldset class="fs"><legend>${esc(tp(x.p,'title'))}${x.opt?' · '+esc(tl(x.p,'options',x.o)):''}</legend>${x.p.fields.map((f,fi)=>`<label class="fld"><span>${esc(tl(x.p,'fields',fi))}${f.req?' *':''}</span><input name="f|${esc(x.key)}|${esc(f.k)}" data-l="${esc(f.label)}" data-dl="${esc(tl(x.p,'fields',fi))}" data-i="${esc(x.p.title)}" data-ie="${esc((x.p.en&&x.p.en.title)||'')}" data-le="${esc((x.p.en&&Array.isArray(x.p.en.fields)&&x.p.en.fields[fi])||'')}" ${f.req?'required':''} placeholder="${esc((LANG==='en'&&x.p.en&&Array.isArray(x.p.en.phs)&&x.p.en.phs[fi])||f.ph||'')}" maxlength="200"></label>`).join('')}${tp(x.p,'note')?`<div class="note">${ui('shield',18)}<span>${esc(tp(x.p,'note'))}</span></div>`:''}</fieldset>`).join('');
   $('#dK').innerHTML=`<div class="dbox"><button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button>
   <form id="co" class="co" novalidate autocomplete="on"><div>
@@ -1139,6 +1157,7 @@ async function submitOrder(form){
     }
   }
   if(!saved)o.no=genNo();
+  if(saved)AN.ordered=true;
   S.cart=[];saveCart();
   doneView(o,saved);
   if(saved){loadProducts();loadOrders()}
@@ -1218,8 +1237,8 @@ function renderAdmin(keep){
   if(!S.admin){m.innerHTML=loginScreen();return}
   const O=allOrders();const stats=adminDash(O);
   let body='';
-  if(S.tab==='orders')body=adminOrders(O);else if(S.tab==='products')body=adminProducts();else if(S.tab==='team')body=adminTeam();else if(S.tab==='customers')body=adminCustomers();else if(S.tab==='reviews')body=adminReviews();else if(S.tab==='log')body=adminLog();else body=adminSettings();
-  m.innerHTML=`<div class="wrap adm"><div class="adm-top"><div><h1>অ্যাডমিন প্যানেল</h1>${S.me?`<small class="hint">${esc(S.me.name||S.me.email||'')} · ${S.me.role==='owner'?'মালিক':'অ্যাডমিন'}</small>`:''}</div><div class="ctl"><div class="tabs" role="group">${[['orders','অর্ডার'],['products','পণ্য'],['team','টিম'],['customers','কাস্টমার অ্যাকাউন্ট'],['reviews','রিভিউ'],['log','কার্যকলাপ'],['settings','সেটিংস']].map(t=>`<button data-act="atab" data-k="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোর</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></div></div>${S.tab==='orders'?stats:''}${S.sb?'':'<div class="note">ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না।</div>'}${body}</div>`;
+  if(S.tab==='orders')body=adminOrders(O);else if(S.tab==='products')body=adminProducts();else if(S.tab==='team')body=adminTeam();else if(S.tab==='customers')body=adminCustomers();else if(S.tab==='reviews')body=adminReviews();else if(S.tab==='analytics')body=adminAnalytics();else if(S.tab==='log')body=adminLog();else body=adminSettings();
+  m.innerHTML=`<div class="wrap adm"><div class="adm-top"><div><h1>অ্যাডমিন প্যানেল</h1>${S.me?`<small class="hint">${esc(S.me.name||S.me.email||'')} · ${S.me.role==='owner'?'মালিক':'অ্যাডমিন'}</small>`:''}</div><div class="ctl"><div class="tabs" role="group">${[['orders','অর্ডার'],['products','পণ্য'],['team','টিম'],['customers','কাস্টমার অ্যাকাউন্ট'],['reviews','রিভিউ'],['analytics','Analytics'],['log','কার্যকলাপ'],['settings','সেটিংস']].map(t=>`<button data-act="atab" data-k="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোর</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></div></div>${S.tab==='orders'?stats:''}${S.sb?'':'<div class="note">ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না।</div>'}${body}</div>`;
 }
 function adminOrders(O){
   const f=S.ofilter||'all',q=String(S.oq||'').trim().toLowerCase(),R=O.filter(o=>inRange(o.at));
@@ -1427,7 +1446,7 @@ function paintNav(){
 }
 function route(){
   S.route=location.hash==='#admin'?'admin':'home';
-  if(S.route==='admin'){renderAdmin()}else{renderHome();applySettings()}
+  if(S.route==='admin'){renderAdmin()}else{renderHome();applySettings();anPageView()}
 }
 /* ---------- backend (Supabase) ---------- */
 const SB_URL='https://tdliezgyqncsxltrbhta.supabase.co',SB_KEY='sb_publishable_b1tJ4DrQhjkSZfQDhNNnlg_xZ998QWu';
@@ -1456,6 +1475,7 @@ function mapOrder(r){
 async function initBackend(){
   if(!window.supabase)return;
   S.sb=window.supabase.createClient(SB_URL,SB_KEY);
+  try{S.sb.auth.onAuthStateChange((ev,ses)=>{AN.tok=ses&&ses.access_token||null})}catch(e){}
   loadAuthProviders();
   let {data}=await S.sb.auth.getSession(),ses=data&&data.session;
   if(!ses){try{const r=await S.sb.auth.signInAnonymously();ses=r.data&&r.data.session}catch(e){}}
@@ -1727,16 +1747,18 @@ function openPolicy(){
    ['Digital services','Work starts once payment is verified, so these cannot be cancelled after that. If we are unable to deliver, you get a full refund.'],
    ['Refunds','We refund the amount you paid to the same bKash or Nagad number you sent it from, within 3 to 5 working days.'],
    ['Delivery','Orders ship after payment is verified. Delivery is '+money(s.deliveryDhaka)+' inside Dhaka and '+money(s.deliveryOutside)+' outside'+'. For large items we will confirm the delivery charge when you order, or you can ask us on WhatsApp.'],
-   ['Privacy','We use your details only to process and deliver your order. For digital services, we never ask for your password or PIN.']
+   ['Privacy','We use your details only to process and deliver your order. For digital services, we never ask for your password or PIN.'],
+   ['Visit statistics','To improve the site we count, without your identity, which pages and products are viewed and what happens in the cart and checkout. This never includes your name, phone, address, IP address or payment details. If your browser sends Do Not Track, or you switch it off below, nothing is recorded.']
   ]:[
    ['অর্ডার বাতিল','প্রসেসিং শুরুর আগে যেকোনো সময় অর্ডার বাতিল করা যায়। “আমার অর্ডার” থেকে বাতিল করুন, অথবা অর্ডার নম্বর দিয়ে WhatsApp-এ জানান। পেমেন্ট করা থাকলে পুরো টাকা ফেরত পাবেন।'],
    ['রিটার্ন ও ওয়ারেন্টি','পণ্য হাতে পেয়ে আনবক্স করার সময় অবশ্যই ভিডিও করে রাখুন। এই আনবক্সিং ভিডিও আমাদের কাছে প্রমাণ, ভিডিও ছাড়া অভিযোগ গ্রহণ করা সম্ভব নয়। পণ্য নষ্ট, ক্ষতিগ্রস্ত বা অর্ডারের সাথে না মিললে সাথে সাথে ভিডিওসহ আমাদের জানান। পণ্যের বিবরণে বা আমাদের ভিডিওতে ওয়ারেন্টির কথা বলা থাকলে সেই ওয়ারেন্টি অনুযায়ী আমরা পণ্য বদলে দেব। স্টকে পণ্য থাকলে বদলে দেব, না থাকলে টাকা ফেরত দেব। পণ্য আসল প্যাকেজিংয়ে থাকতে হবে।'],
    ['ডিজিটাল সার্ভিস','পেমেন্ট যাচাই হলেই কাজ শুরু হয়, তাই এরপর বাতিল করা যায় না। আমরা ডেলিভারি দিতে না পারলে পুরো টাকা ফেরত পাবেন।'],
    ['রিফান্ড','যে বিকাশ বা নগদ নম্বর থেকে টাকা পাঠিয়েছেন, সেই নম্বরেই আমরা ৩ থেকে ৫ কর্মদিবসের মধ্যে আপনার দেওয়া টাকা ফেরত দেব।'],
    ['ডেলিভারি','পেমেন্ট যাচাইয়ের পর পণ্য পাঠানো হয়। ডেলিভারি চার্জ ঢাকার ভেতরে '+money(s.deliveryDhaka)+', বাইরে '+money(s.deliveryOutside)+'। পণ্য বড় হলে চার্জ অর্ডারের সময় জানিয়ে দেব, বা WhatsApp-এ জেনে নিন।'],
-   ['গোপনীয়তা','আপনার তথ্য শুধু অর্ডার প্রসেস ও ডেলিভারির জন্য ব্যবহার হয়। ডিজিটাল সার্ভিসের ক্ষেত্রে আমরা কখনো আপনার পাসওয়ার্ড বা PIN চাই না।']
+   ['গোপনীয়তা','আপনার তথ্য শুধু অর্ডার প্রসেস ও ডেলিভারির জন্য ব্যবহার হয়। ডিজিটাল সার্ভিসের ক্ষেত্রে আমরা কখনো আপনার পাসওয়ার্ড বা PIN চাই না।'],
+   ['ভিজিট পরিসংখ্যান','ওয়েবসাইট উন্নত করতে আমরা নাম-পরিচয় ছাড়াই দেখি কোন পেজ ও পণ্য কতজন দেখছে, কার্ট ও চেকআউটে কী হচ্ছে। এতে আপনার নাম, ফোন, ঠিকানা, আইপি বা পেমেন্ট তথ্য থাকে না। আপনার ব্রাউজারে Do Not Track চালু থাকলে বা নিচের বোতামে বন্ধ করলে কিছুই সংরক্ষণ হয় না।']
   ];
-  $('#dL').innerHTML=`<div class="dbox pol"><button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button><h2 style="font-size:22px;margin-bottom:4px">${en?'Policies':'পলিসি'}</h2>${P.map(x=>`<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>`).join('')}</div>`;
+  $('#dL').innerHTML=`<div class="dbox pol"><button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button><h2 style="font-size:22px;margin-bottom:4px">${en?'Policies':'পলিসি'}</h2>${P.map(x=>`<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>`).join('')}<p><button class="btn sec sm" data-act="antoggle">${lsGet('modex.notrack')==='1'?T('ট্র্যাকিং চালু করুন'):T('ট্র্যাকিং বন্ধ করুন')}</button></p></div>`;
   if(!$('#dL').open)$('#dL').showModal();
 }
 function watch(){
@@ -1797,7 +1819,11 @@ document.addEventListener('click',async e=>{
      const r=await S.sb.rpc('cancel_my_order',{p_order_no:el.dataset.no});
      toast(r.error?T('বাতিল করা যায়নি।'):T('অর্ডার বাতিল হয়েছে'));if(!r.error)loadProducts();openMy();break}
    case 'admin':location.hash='admin';break;
-   case 'atab':S.tab=el.dataset.k;if(S.tab==='reviews'){S.arv=null;renderAdmin();await loadAdminReviews();renderAdmin(true);break}if(S.tab==='customers'){S.cust=null;renderAdmin();await loadCustomers()}else if(S.tab==='team'||S.tab==='log')await Promise.all([loadTeam(),S.tab==='log'?loadLog():0]);renderAdmin();break;
+   case 'anps':AA().ps=el.dataset.k;paintAnalytics();break;
+   case 'anreload':loadAnalytics();loadLive();break;
+   case 'antoggle':{const off=lsGet('modex.notrack')==='1';lsSet('modex.notrack',off?'0':'1');el.textContent=off?T('ট্র্যাকিং বন্ধ করুন'):T('ট্র্যাকিং চালু করুন');toast(off?T('ট্র্যাকিং চালু হয়েছে (পরের ভিজিট থেকে)'):T('ট্র্যাকিং বন্ধ হয়েছে'));break}
+   case 'atab':S.tab=el.dataset.k;if(S.tab==='analytics'){renderAdmin();anStartTimer();loadAnalytics();loadLive();break}
+if(S.tab==='reviews'){S.arv=null;renderAdmin();await loadAdminReviews();renderAdmin(true);break}if(S.tab==='customers'){S.cust=null;renderAdmin();await loadCustomers()}else if(S.tab==='team'||S.tab==='log')await Promise.all([loadTeam(),S.tab==='log'?loadLog():0]);renderAdmin();break;
    case 'rvhide':{const r=await S.sb.from('reviews').update({hidden:el.dataset.h==='1'}).eq('id',+el.dataset.id);if(r.error)toast('করা যায়নি');await loadAdminReviews();renderAdmin(true);break}
    case 'rvdel':{
      if(el.dataset.arm!=='1'){el.dataset.arm='1';const t0=el.textContent;el.textContent='নিশ্চিত?';setTimeout(()=>{if(el.isConnected){el.dataset.arm='';el.textContent=t0}},3000);break}
@@ -1831,11 +1857,13 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){S.f.q=e.target.value;renderGrid()}
+  else if(e.target.name==='trx'||e.target.name==='from')anPay();
 });
 document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='sort'){S.f.sort=t.value;renderGrid()}
-  else if(t.name==='pm'||t.name==='area'){paintPayInfo();paintSum()}
+  else if(t.name==='pm'||t.name==='area'){paintPayInfo();paintSum();if(t.name==='pm')anPay()}
+  else if(t.dataset&&t.dataset.an){anSet(t)}
   else if(t.dataset&&t.dataset.actChange==='rmonth'){if(t.value){S.range='month';S.rmonth=t.value}else{S.range='all'}renderAdmin(true)}
   else if(t.dataset&&t.dataset.actChange==='dsel'){S.dsel=S.dsel||{};if(t.checked)S.dsel[t.dataset.no]=1;else delete S.dsel[t.dataset.no];if(!Object.keys(S.dsel).length)S.dopen=false;S.derr='';renderAdmin(true)}
   else if(t.dataset&&t.dataset.actChange==='dall'){S.dsel={};if(t.checked)allOrders().filter(o=>inRange(o.at)&&['delivered','cancelled'].includes(stOf(o))).forEach(o=>{S.dsel[o.no]=1});else S.dopen=false;S.derr='';renderAdmin(true)}
@@ -1864,6 +1892,237 @@ document.addEventListener('submit',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.route==='admin'&&!document.querySelector('dialog[open]')){}});
 window.addEventListener('hashchange',route);
 
+/* ---------- analytics: visitor tracking (first-party, no cookies, no IP, no personal data) ---------- */
+const AN={q:[],on:false,vid:'',sid:'',src:'direct',ref:'',dev:'desktop',tok:null,pv:'',pid:'',pidT:0,api:false,ordered:false,cartT:0};
+function anRnd(n){try{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>(b%36).toString(36)).join('')}catch(e){let s='';for(let i=0;i<n;i++)s+=Math.floor(Math.random()*36).toString(36);return s}}
+function anSource(){
+  try{
+    const u=new URLSearchParams(location.search).get('utm_source');
+    if(u&&/^[A-Za-z0-9_.-]{1,30}$/.test(u))return u.toLowerCase();
+    const r=document.referrer;if(!r)return 'direct';
+    const h=new URL(r).hostname.replace(/^www\./,'').toLowerCase();
+    if(h===location.hostname.replace(/^www\./,''))return 'direct';
+    const m=[['google','google'],['bing.com','bing'],['duckduckgo','duckduckgo'],['yahoo','yahoo'],['facebook.com','facebook'],['fb.com','facebook'],['l.facebook','facebook'],['instagram.com','instagram'],['youtube.com','youtube'],['youtu.be','youtube'],['wa.me','whatsapp'],['whatsapp','whatsapp'],['tiktok.com','tiktok'],['t.co','twitter'],['twitter.com','twitter'],['x.com','twitter'],['linkedin','linkedin'],['messenger','messenger']];
+    for(const x of m)if(h.includes(x[0]))return x[1];
+    return 'referral';
+  }catch(e){return 'direct'}
+}
+function anTouch(){
+  const now=Date.now();let s=null;try{s=JSON.parse(lsGet('modex.ses')||'null')}catch(e){}
+  if(!s||!s.id||now-s.t>30*60*1000){s={id:'s'+anRnd(16),t:now,src:anSource(),ref:(document.referrer||'').slice(0,120)}}
+  else if(now-s.t<30000){AN.sid=s.id;AN.src=s.src;AN.ref=s.ref;return}
+  s.t=now;lsSet('modex.ses',JSON.stringify(s));AN.sid=s.id;AN.src=s.src;AN.ref=s.ref;
+}
+function anDisabled(){return lsGet('modex.notrack')==='1'}
+function anInit(){
+  try{
+    if(AN.on)return;
+    if(anDisabled()||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true||navigator.webdriver||/bot|crawl|spider|headless|lighthouse|pagespeed|facebookexternalhit/i.test(navigator.userAgent))return;
+    let v=lsGet('modex.vid');if(!v||!/^[A-Za-z0-9_-]{8,40}$/.test(v)){v='v'+anRnd(20);lsSet('modex.vid',v)}
+    AN.vid=v;anTouch();
+    const ua=navigator.userAgent;
+    AN.dev=/ipad|tablet/i.test(ua)||(/android/i.test(ua)&&!/mobile/i.test(ua))?'tablet':(/mobi|android|iphone/i.test(ua)||innerWidth<768?'mobile':'desktop');
+    AN.on=true;
+    setInterval(anFlush,4000);
+    setInterval(()=>{if(!document.hidden)anPing()},45000);
+    addEventListener('pagehide',()=>anFlush(true));
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)anFlush(true);else anPing()});
+  }catch(e){}
+}
+function anPath(){return (location.pathname+(location.hash&&location.hash!=='#'?location.hash:'')).slice(0,120)}
+function an(e,o){
+  try{
+    if(!AN.on||S.admin||location.hash==='#admin')return;
+    anTouch();
+    AN.q.push(Object.assign({e,v:AN.vid,s:AN.sid,src:AN.src,dev:AN.dev,p:anPath(),ref:AN.ref,ua:navigator.userAgent.slice(0,120)},o||{}));
+    if(AN.q.length>=10)anFlush();
+  }catch(x){}
+}
+function anFlush(unload){
+  try{
+    if(!AN.on||!AN.q.length)return;
+    const b=AN.q.splice(0,25);
+    const h={'apikey':SB_KEY,'Content-Type':'application/json'};if(AN.tok)h.Authorization='Bearer '+AN.tok;
+    fetch(SB_URL+'/rest/v1/rpc/track_events',{method:'POST',keepalive:true,headers:h,body:JSON.stringify({p_events:b})}).catch(()=>{});
+  }catch(e){}
+}
+function anPing(){const o={};if(AN.pid&&Date.now()-AN.pidT<120000)o.pid=AN.pid;an('_ping',o)}
+function anPageView(){
+  if(!AN.on||S.route==='admin')return;
+  const p=anPath();if(p===AN.pv)return;AN.pv=p;
+  an('page_view',{k:'pv'+p+Math.floor(Date.now()/30000)});anPing();
+}
+function anItems(){try{return lines().map(x=>({id:x.p.id,t:String(x.p.title||'').slice(0,80),q:x.q,p:x.price}))}catch(e){return []}}
+function anCart(){
+  if(!AN.on||S.admin)return;
+  const st=AN.ordered?'ordered':'open';AN.ordered=false;
+  AN.q=AN.q.filter(x=>x.e!=='_cart');
+  an('_cart',{items:anItems(),st});
+}
+function anTrackAdd(id,o,q){const p=S.items.find(x=>x.id===id);if(!p)return;const pr=o>=0&&p.options&&p.options[o]?+p.options[o].price:+p.price;an('add_to_cart',{pid:id,q,pr,k:'ac'+id+':'+o+':'+q+':'+Math.floor(Date.now()/2000)})}
+function anTrackRemove(id,q){an('remove_from_cart',{pid:id,q,k:'rc'+id+':'+Math.floor(Date.now()/2000)})}
+function anCheckout(){AN.api=false;an('begin_checkout',{items:anItems(),k:'bc'+Math.floor(Date.now()/60000)})}
+function anPay(){if(AN.api)return;AN.api=true;an('add_payment_info',{items:anItems(),k:'pi'+Math.floor(Date.now()/60000)})}
+
+/* ---------- admin: analytics dashboard ---------- */
+const AN_EV={page_view:['Page view','#64748B'],product_view:['Viewed product','#0EA5E9'],add_to_cart:['Added to cart','#3B82F6'],remove_from_cart:['Removed from cart','#F59E0B'],begin_checkout:['Started checkout','#8B5CF6'],add_payment_info:['Entered payment info','#A855F7'],payment_initiated:['Payment submitted','#F0521A'],payment_success:['Payment verified','#12805A'],payment_failed:['Payment rejected','#C42D45'],payment_cancelled:['Payment cancelled','#C42D45'],order_completed:['Order delivered','#12805A']};
+function AA(){return S.an||(S.an={range:'7d',from:'',to:'',source:'',product:'',device:'',ctype:'',data:null,live:null,loading:false,err:'',ps:'views',seq:0})}
+const anM=n=>'৳'+Math.round(+n||0).toLocaleString('en-US');
+const anF=n=>Math.round(+n||0).toLocaleString('en-US');
+const anP=(a,b)=>b>0?(a/b*100).toFixed(1)+'%':'—';
+function anD0(t){return Math.floor((t+6*36e5)/864e5)*864e5-6*36e5}
+function anRange(){
+  const a=AA(),n=Date.now(),t0=anD0(n),D=864e5,dh=new Date(n+6*36e5);
+  const ms=new Date(Date.UTC(dh.getUTCFullYear(),dh.getUTCMonth(),1)-6*36e5).getTime();
+  const lm=new Date(Date.UTC(dh.getUTCFullYear(),dh.getUTCMonth()-1,1)-6*36e5).getTime();
+  let r;
+  switch(a.range){
+    case 'today':r=[t0,t0+D];break;
+    case 'yesterday':r=[t0-D,t0];break;
+    case '30d':r=[t0-29*D,t0+D];break;
+    case '90d':r=[t0-89*D,t0+D];break;
+    case 'month':r=[ms,t0+D];break;
+    case 'lastmonth':r=[lm,ms];break;
+    case 'custom':{const f=Date.parse(a.from+'T00:00:00+06:00'),t=Date.parse(a.to+'T00:00:00+06:00');r=isNaN(f)||isNaN(t)||t<f?[t0-6*D,t0+D]:[f,t+D];break}
+    default:r=[t0-6*D,t0+D];
+  }
+  return [new Date(r[0]).toISOString(),new Date(r[1]).toISOString()];
+}
+function anParams(){const a=AA(),r=anRange();return {p_from:r[0],p_to:r[1],p_source:a.source||null,p_product:a.product||null,p_device:a.device||null,p_ctype:a.ctype||null}}
+async function loadAnalytics(){
+  const a=AA(),my=++a.seq,p=anParams();a.loading=true;a.err='';paintAnalytics();
+  try{
+    const bd=d=>S.sb.rpc('analytics_breakdown',{...p,p_dim:d});
+    const rs=await Promise.all([S.sb.rpc('analytics_summary',p),S.sb.rpc('analytics_series',p),bd('source'),bd('device'),bd('ctype'),
+      S.sb.rpc('analytics_products',{p_from:p.p_from,p_to:p.p_to,p_source:p.p_source,p_device:p.p_device,p_ctype:p.p_ctype}),S.sb.rpc('analytics_abandoned',p)]);
+    if(my!==a.seq)return;
+    const bad=rs.find(x=>x.error);
+    if(bad){a.err=bad.error.message||'Error'}
+    else a.data={sum:rs[0].data,ser:rs[1].data,src:rs[2].data,dev:rs[3].data,ct:rs[4].data,prod:rs[5].data,ab:rs[6].data,at:Date.now()};
+  }catch(e){if(my===a.seq)a.err='Network error'}
+  if(my===a.seq){a.loading=false;paintAnalytics()}
+}
+async function loadLive(){
+  try{const r=await S.sb.rpc('analytics_live');if(!r.error){AA().live=r.data;const w=$('#anLive');if(w)w.innerHTML=anLiveHtml()}}catch(e){}
+}
+let anTimer=0;
+function anStartTimer(){if(anTimer)return;anTimer=setInterval(()=>{if(S.route==='admin'&&S.admin&&S.tab==='analytics'&&!document.hidden)loadLive()},15000)}
+function paintAnalytics(){const w=$('#anWrap');if(w)w.innerHTML=anInner()}
+function anSet(t){const a=AA(),k=t.dataset.an;a[k]=t.value;if(k==='range'&&t.value==='custom'&&!a.from){const t0=anD0(Date.now()),f=x=>new Date(x+6*36e5).toISOString().slice(0,10);a.from=f(t0-6*864e5);a.to=f(t0)}loadAnalytics()}
+function anAgo(ts){const s=Math.max(0,(Date.now()-Date.parse(ts))/1000);if(s<60)return Math.round(s)+'s ago';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago'}
+function anDelta(c,p,inv){
+  if(!p&&!c)return '<span class="hint">—</span>';
+  if(!p)return '<span class="hint">new</span>';
+  const d=(c-p)/p*100,up=d>=0,good=inv?!up:up;
+  return `<span style="color:var(${Math.abs(d)<0.05?'--muted':good?'--good':'--bad'});font-weight:600;font-size:12px">${up?'▲':'▼'} ${Math.abs(d).toFixed(1)}%</span>`;
+}
+function anSelect(k,label,opts){const a=AA();return `<label class="fld"><span>${label}</span><select data-an="${k}">${opts.map(o=>`<option value="${esc(o[0])}"${String(a[k])===String(o[0])?' selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`}
+function anLiveHtml(){
+  const l=AA().live;if(!l)return '<p class="hint">Loading…</p>';
+  const feed=(l.recent||[]).filter(x=>x.event!=='page_view').slice(0,14);
+  return `<div class="anlive"><div class="anbig"><span class="dot"></span><b>${anF(l.active)}</b><small>Active visitors (last 5 min)</small></div>
+   <div><h4>Pages right now</h4>${(l.pages||[]).length?l.pages.map(x=>`<div class="anrow"><span>${esc(x.path)}</span><b>${x.n}</b></div>`).join(''):'<p class="hint">No one on the site</p>'}</div>
+   <div><h4>Products being viewed</h4>${(l.viewing||[]).length?l.viewing.map(x=>`<div class="anrow"><span>${esc(x.product)}</span><b>${x.n}</b></div>`).join(''):'<p class="hint">None right now</p>'}</div></div>
+   <h4 style="margin-top:16px">Latest activity</h4><div class="antl">${feed.length?feed.map(x=>{const m=AN_EV[x.event]||[x.event,'#64748B'];return `<div class="anev"><i style="background:${m[1]}"></i><div><b>${m[0]}</b>${x.product?' · '+esc(x.product):''}${x.order_no?' · '+esc(x.order_no):''}${x.value&&['begin_checkout','add_payment_info','payment_initiated','payment_success','payment_failed','payment_cancelled'].includes(x.event)?' · '+anM(x.value):''}<small>${anAgo(x.ts)} · ${esc(x.ctype==='member'?'member':'guest')}${x.device?' · '+esc(x.device):''}</small></div></div>`}).join(''):'<p class="hint">No activity yet</p>'}</div>`;
+}
+function anChart(ser){
+  if(!ser||!ser.length)return '<p class="hint">No data</p>';
+  const W=720,H=230,P={l:40,r:12,t:12,b:28},K=[['visitors','Visitors','var(--accent)'],['carts','Add to cart','#3B82F6'],['checkout','Checkout','#8B5CF6'],['orders','Orders','var(--good)']];
+  const mx=Math.max(1,...ser.flatMap(d=>K.map(k=>+d[k[0]]||0))),iw=W-P.l-P.r,ih=H-P.t-P.b;
+  const x=i=>P.l+(ser.length<2?iw/2:i*iw/(ser.length-1)),y=v=>P.t+ih*(1-v/mx);
+  let g='';for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${anF(v)}</text>`}
+  const step=Math.max(1,Math.ceil(ser.length/7));let xl='';ser.forEach((d,i)=>{if(i%step===0)xl+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${String(d.d).slice(5)}</text>`});
+  const lines=K.map(k=>`<polyline fill="none" stroke="${k[2]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="${ser.map((d,i)=>x(i)+','+y(+d[k[0]]||0)).join(' ')}"/>`).join('');
+  const pts=K.map(k=>ser.map((d,i)=>`<circle cx="${x(i)}" cy="${y(+d[k[0]]||0)}" r="${ser.length>45?2:3.2}" fill="${k[2]}"><title>${d.d} · ${k[1]}: ${anF(d[k[0]])}</title></circle>`).join('')).join('');
+  return `<div class="anleg">${K.map(k=>`<span><i style="background:${k[2]}"></i>${k[1]}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Daily trend">${g}${xl}${lines}${pts}</svg>`;
+}
+function anFunnel(c){
+  const S1=[['Website Visitors',c.visitors],['Product Views',c.product_viewers],['Add to Cart',c.add_to_cart_users],['Checkout Started',c.checkout],['Payment Initiated',c.payment_initiated_users],['Successful Orders',c.payment_success_users]];
+  const top=Math.max(1,S1[0][1]);
+  return `<div class="anfun">${S1.map((s,i)=>{const prev=i?S1[i-1][1]:null,lost=i&&prev>=s[1]?prev-s[1]:0;
+    return `<div class="anstep"><div class="anbar" style="width:${Math.max(2,Math.min(100,s[1]/top*100))}%"></div><div class="anst"><b>${s[0]}</b><span>${anF(s[1])} users</span></div>
+     <div class="anmeta"><span>${anP(s[1],top)} of visitors</span>${i?`<span>${anP(s[1],prev)} of previous step</span><span style="color:var(--bad)">▼ ${anP(lost,prev)} drop-off (${anF(lost)} lost)</span>`:''}</div></div>`}).join('')}</div>`;
+}
+function anCards(d){
+  const c=d.cur,p=d.prev,live=(AA().live||{}).active;
+  const sub=(a,b,t)=>`${anP(a,b)} ${t}`;
+  const C=[
+   ['Total Visitors (sessions)',c.sessions,p.sessions,`${(c.visitors?c.sessions/c.visitors:0).toFixed(1)} visits per visitor`],
+   ['Unique Visitors',c.visitors,p.visitors,'Distinct devices/browsers'],
+   ['Total Page Views',c.page_views,p.page_views,`${(c.sessions?c.page_views/c.sessions:0).toFixed(1)} pages per visit`],
+   ['Active Visitors (live)',live==null?0:live,null,'Right now (last 5 min)'],
+   ['Product Views',c.product_views,p.product_views,sub(c.product_viewers,c.visitors,'of visitors viewed a product')],
+   ['Add to Cart Events',c.add_to_cart,p.add_to_cart,`${anF(c.remove_from_cart)} removals`],
+   ['Unique Add to Cart Users',c.add_to_cart_users,p.add_to_cart_users,sub(c.add_to_cart_users,c.visitors,'of visitors')],
+   ['Checkout Started',c.checkout,p.checkout,sub(c.checkout,c.add_to_cart_users,'of cart users')],
+   ['Payment Initiated',c.payment_initiated,p.payment_initiated,sub(c.payment_initiated_users,c.checkout,'of checkout users')],
+   ['Successful Payments',c.payment_success,p.payment_success,sub(c.payment_success,c.payment_initiated,'of initiated (verified by admin)')],
+   ['Successful Orders',c.orders,p.orders,`Revenue ${anM(c.revenue)}`],
+   ['Failed Payments',c.payment_failed,p.payment_failed,`${sub(c.payment_failed,c.payment_initiated,'of initiated')} · ${anF(c.payment_cancelled)} cancelled by customer`,1],
+   ['Abandoned Carts',c.abandoned_carts,p.abandoned_carts,`${sub(c.abandoned_carts,c.add_to_cart_users,'of cart users')} · ${anM(c.abandoned_cart_value)} at stake`,1],
+   ['Abandoned Checkouts',c.abandoned_checkouts,p.abandoned_checkouts,sub(c.abandoned_checkouts,c.checkout,'of checkout users'),1],
+   ['Abandoned Payments',c.abandoned_payments,p.abandoned_payments,sub(c.abandoned_payments,c.checkout,'left at the payment step'),1],
+   ['Total Conversion Rate',null,null,`${anF(c.orders)} orders / ${anF(c.visitors)} visitors`,0,anP(c.orders,c.visitors),anP(p.orders,p.visitors)]
+  ];
+  return `<div class="stats anstats">${C.map(x=>{
+    const val=x[5]!=null?x[5]:anF(x[1]);
+    const dl=x[5]!=null?(()=>{const a=c.visitors?c.orders/c.visitors*100:0,b=p.visitors?p.orders/p.visitors*100:0;return anDelta(a,b,0)})():(x[2]==null?'':anDelta(x[1],x[2],x[4]));
+    return `<div class="stat"><small>${x[0]}</small><b class="anv">${val}</b><div class="anfoot">${dl}<small>${x[3]}</small></div></div>`}).join('')}</div>`;
+}
+function anTable(rows,cols,empty){
+  if(!rows||!rows.length)return `<p class="hint">${empty||'No data'}</p>`;
+  return `<div class="antw"><table class="antb"><thead><tr>${cols.map(c=>`<th${c[2]?` class="${c[2]}"`:''}>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td${c[2]?` class="${c[2]}"`:''}>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function anProducts(P){
+  const a=AA(),k=a.ps,rows=[...(P||[])].map(r=>({...r,conv:r.viewers?r.buyers/r.viewers*100:0,aband:r.carts?Math.max(0,(r.carts-r.buyers))/r.carts*100:0}));
+  rows.sort((x,y)=>(+y[k]||0)-(+x[k]||0));
+  const H=(t,key)=>`<button class="anth" data-act="anps" data-k="${key}"${a.ps===key?' style="color:var(--accent)"':''}>${t}</button>`;
+  return `<div class="antw"><table class="antb wide"><thead><tr><th>Product</th><th class="r">${H('Viewed','views')}</th><th class="r">${H('Added to cart','carts')}</th><th class="r">${H('Checkout','checkout')}</th><th class="r">${H('Bought','buyers')}</th><th class="r">${H('Conversion','conv')}</th><th class="r">${H('Abandon','aband')}</th><th class="r">${H('Revenue','revenue')}</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td>${esc(r.title)}</td><td class="r">${anF(r.viewers)}<small class="hint"> (${anF(r.views)} views)</small></td><td class="r">${anF(r.carts)}</td><td class="r">${anF(r.checkout)}</td><td class="r">${anF(r.buyers)}</td><td class="r">${r.viewers?r.conv.toFixed(1)+'%':'—'}</td><td class="r">${r.carts?r.aband.toFixed(1)+'%':'—'}</td><td class="r">${anM(r.revenue)}</td></tr>`).join(''):'<tr><td colspan="8" class="hint">No products</td></tr>'}</tbody></table></div><p class="hint" style="margin-top:8px">Conversion = buyers ÷ people who viewed the product. Abandon = cart users who did not buy ÷ cart users.</p>`;
+}
+function anItemsTxt(its){return (its||[]).map(i=>`${esc(i.t||i.id)} ×${i.q}`).join(', ')}
+function anInner(){
+  const a=AA(),d=a.data,pl=S.items.map(p=>[p.id,p.title]);
+  const srcs=[...new Set(['direct','google','facebook','instagram','youtube','whatsapp','tiktok','bing','referral',...((d&&d.src)||[]).map(x=>x.k).filter(k=>k&&k!=='unknown')])];
+  const bar=`<div class="anfilters">
+   ${anSelect('range','Date range',[['today','Today'],['yesterday','Yesterday'],['7d','Last 7 Days'],['30d','Last 30 Days'],['90d','Last 90 Days'],['month','This Month'],['lastmonth','Last Month'],['custom','Custom Date Range']])}
+   ${a.range==='custom'?`<label class="fld"><span>From</span><input type="date" data-an="from" value="${esc(a.from)}"></label><label class="fld"><span>To</span><input type="date" data-an="to" value="${esc(a.to)}"></label>`:''}
+   ${anSelect('source','Traffic source',[['','All sources'],...srcs.map(s=>[s,s])])}
+   ${anSelect('product','Product',[['','All products'],...pl])}
+   ${anSelect('device','Device',[['','All devices'],['mobile','Mobile'],['desktop','Desktop'],['tablet','Tablet']])}
+   ${anSelect('ctype','Customer type',[['','All customers'],['guest','Guest'],['member','Registered']])}
+  </div>`;
+  let body='';
+  if(a.err)body=`<div class="ord"><p class="err">Could not load analytics: ${esc(a.err)}</p><button class="btn sec sm" data-act="anreload">Retry</button></div>`;
+  else if(!d)body='<p class="hint" style="padding:24px 0">Loading analytics…</p>';
+  else{
+    const c=d.sum.cur;
+    const brk=(rows,title)=>`<div class="ord"><h3>${title}</h3>${anTable(rows,[[title.replace('By ',''),r=>esc(r.k)],['Visitors',r=>anF(r.visitors),'r'],['Cart',r=>`${anF(r.carts)} <small class="hint">${anP(r.carts,r.visitors)}</small>`,'r'],['Checkout',r=>anF(r.checkout),'r'],['Orders',r=>`${anF(r.orders)} <small class="hint">${anP(r.orders,r.visitors)}</small>`,'r']])}</div>`;
+    body=`${a.loading?'<p class="hint">Updating…</p>':''}${anCards(d.sum)}
+     <div class="ord"><h3>Trend</h3>${anChart(d.ser)}</div>
+     <div class="ord"><h3>Conversion funnel</h3>${anFunnel(c)}<p class="hint">Each step counts unique people. “Successful Orders” counts only payments verified in the admin panel, never the customer's thank-you page.</p></div>
+     <div class="ord"><h3>Checkout &amp; payment</h3>${anTable([
+        ['Started checkout',c.checkout,'People who opened the checkout form'],
+        ['Entered payment info',c.payment_info_users,'Chose or filled the payment step'],
+        ['Payment submitted',c.payment_initiated_users,'Order placed with TrxID, waiting for verification'],
+        ['Payment verified',c.payment_success_users,'Confirmed by admin'],
+        ['Payment rejected / failed',c.payment_failed,'Rejected by admin'],
+        ['Payment cancelled by customer',c.payment_cancelled,'Customer cancelled before verification'],
+        ['Left at checkout (no payment info)',c.abandoned_checkouts,'Idle 30+ min'],
+        ['Left at payment step (did not submit)',c.abandoned_payments,'Idle 30+ min']
+      ],[['Step',r=>`<b>${r[0]}</b><br><small class="hint">${r[2]}</small>`],['People / orders',r=>anF(r[1]),'r'],['% of checkout',r=>anP(r[1],c.checkout),'r']])}</div>
+     <div class="ord"><h3>Product performance</h3>${anProducts(d.prod)}</div>
+     <div class="anfilters2">${brk(d.src,'By Traffic source')}${brk(d.dev,'By Device')}${brk(d.ct,'By Customer type')}</div>
+     <div class="ord"><h3>Abandoned carts <small class="hint">(${anF(d.ab.carts.length)} shown · idle 30+ min, no order)</small></h3>
+      ${anTable(d.ab.carts,[['Who',r=>esc(r.who)+`<br><small class="hint">${esc(r.device||'')}${r.source?' · '+esc(r.source):''}</small>`],['Left in cart',r=>anItemsTxt(r.items)],['Value',r=>anM(r.value),'r'],['Abandoned',r=>anAgo(r.updated_at),'r']],'No abandoned carts in this period')}
+      <p class="hint" style="margin-top:8px">Total potential value: <b>${anM(c.abandoned_cart_value)}</b> · ${anF(c.remove_users)} people removed items from their cart.</p>
+      ${d.ab.removed&&d.ab.removed.length?`<h4 style="margin-top:12px">Most removed from cart</h4>${d.ab.removed.map(x=>`<div class="anrow"><span>${esc(x.product)}</span><b>${x.n}</b></div>`).join('')}`:''}</div>
+     <div class="ord"><h3>Abandoned checkouts &amp; payments</h3>${anTable(d.ab.checkouts,[['Stage',r=>r.stage==='payment'?'<span class="tag-bad">Left at payment</span>':'<span class="tag-warn">Left at checkout</span>'],['Items',r=>anItemsTxt(r.items)],['Value',r=>anM(r.value),'r'],['Last seen',r=>anAgo(r.last_at)+`<br><small class="hint">${esc(r.ctype)}${r.device?' · '+esc(r.device):''}</small>`,'r']],'None in this period')}</div>`;
+  }
+  return `<div class="ord"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">Analytics</h3><button class="btn sec sm" data-act="anreload">Refresh</button></div>${bar}</div>
+   <div class="ord"><h3>Real-time activity</h3><div id="anLive">${anLiveHtml()}</div></div>${body}`;
+}
+function adminAnalytics(){return `<div id="anWrap" class="anwrap">${anInner()}</div>`}
+
 /* ---------- boot ---------- */
 (async function boot(){
   initTheme();loadCart();setLang(LANG,true);
@@ -1871,6 +2130,7 @@ window.addEventListener('hashchange',route);
   try{await initBackend();ok=await loadProducts();await Promise.all([loadSettings(),loadOrders()])}catch(e){}
   if(!ok&&!S.items.length)S.items=CATALOG.items.slice();
   S.loading=false;S.ready=true;paintNav();applySettings();watch();
+  anInit();anPageView();anCart();
   if(S.route==='admin')renderAdmin();else renderGrid();
 })();
 })();

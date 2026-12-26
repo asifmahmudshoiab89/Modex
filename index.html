@@ -1073,7 +1073,7 @@ function paintProduct(){
   const out=p.stock!=null&&+p.stock<=0;
   const note=tp(p,'note');
   $('#dP').innerHTML=`<div class="dbox"><button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button><div class="pd"><div>${visual(p)}</div><div>
-  <span class="hint">${esc(tp(p,'cat')||'')} · ${kindLabel(p.kind)}${p.kind==='physical'&&p.stock!=null&&+p.stock>0&&+p.stock<=5?' · '+T('মাত্র {n}টি বাকি',{n:n2(p.stock)}):''}</span><h2>${esc(tp(p,'title'))}</h2>${ratingLine(p.id)}
+  <span class="hint">${esc(tp(p,'cat')||'')} · ${kindLabel(p.kind)}${p.kind==='physical'&&p.stock!=null&&+p.stock>0&&+p.stock<=10?' · '+T('মাত্র {n}টি বাকি',{n:n2(p.stock)}):''}</span><h2>${esc(tp(p,'title'))}</h2>${ratingLine(p.id)}
   <div class="price num">${money(price)}${+p.old>price&&!opt?`<s>${money(p.old)}</s>`:''}</div>
   <p style="color:var(--muted);margin-top:10px;font-size:15px">${esc(tp(p,'desc')||tp(p,'short')||'')}</p>
   ${p.options&&p.options.length?`<div class="opts" role="group" aria-label="${T('অপশন')}">${p.options.map((x,i)=>`<button class="opt" data-act="opt" data-i="${i}" aria-pressed="${i===o}">${esc(tl(p,'options',i))}<small class="num">${money(x.price)}</small></button>`).join('')}</div>`:''}

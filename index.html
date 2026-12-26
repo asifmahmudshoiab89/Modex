@@ -355,6 +355,55 @@ pre.txt{white-space:pre-wrap;text-align:left;background:var(--surface2);border-r
 .toast.on{translate:-50% 0;opacity:1}
 
 /* admin */
+
+/* admin v2 */
+@media (min-width:960px){.mob-only{display:none!important}}
+.wrap.adm{max-width:1380px}
+.adm-shell{display:grid;gap:16px;align-items:start}
+.sidebar{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sbh{display:none}
+.sbn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}.sbn::-webkit-scrollbar{display:none}
+.sbg{display:flex;gap:6px}.sbg>small{display:none}
+.sbn button{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;position:relative;transition:background-color .2s var(--ease),color .2s}
+.sbn button .ui{flex:none}
+.sbn button:hover{background:var(--surface2);color:var(--ink)}
+.sbn button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.sbn .cnt{font-style:normal;font-size:11px;font-weight:700;background:var(--accent);color:#fff;border-radius:999px;padding:1px 7px;margin-left:auto}
+.sbf{display:none;gap:8px;flex-direction:column}
+.admain{min-width:0}
+.adm-top{margin-bottom:20px}
+.crumb{display:block;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.adm h1{font-size:26px;letter-spacing:-.02em}
+.meb{display:inline-flex;align-items:center;gap:10px;background:var(--surface);padding:5px 14px 5px 5px;border-radius:999px;box-shadow:var(--shadow);font-size:13px;font-weight:600;max-width:100%}
+.meb b{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff8a4c);color:#fff;display:grid;place-items:center;flex:none;font-size:14px}
+.meb span{display:grid;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis}.meb small{color:var(--muted);font-weight:500;font-size:11px}
+.hero-adm{background:linear-gradient(135deg,var(--accent-soft),var(--surface));border-radius:22px;padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.hero-adm small{color:var(--muted)}.hero-adm h2{margin:2px 0 0;font-size:22px;letter-spacing:-.02em}
+.todos{display:grid;gap:10px;margin-bottom:22px}
+@media (min-width:760px){.todos{grid-template-columns:repeat(3,1fr)}}
+.todo{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow);border:1px solid transparent}
+.todo b{font:700 30px var(--display);grid-row:span 2;color:var(--ink);min-width:36px;text-align:center}
+.todo span{font-size:13.5px;color:var(--muted);line-height:1.4}
+.todo .btn{grid-column:2;justify-self:start}
+.todo.hot{border-color:var(--accent)}.todo.hot b{color:var(--accent)}.todo.warn b{color:var(--warn)}
+.sec-h{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:6px 0 12px;font-weight:700}
+.rbar .mpick{flex:none;white-space:nowrap;background:var(--surface)}.rbar .mpick input{width:132px;min-height:0;height:26px;padding:0}
+.rbar{margin-bottom:14px;width:fit-content;max-width:100%;overflow:visible;flex-wrap:wrap;border-radius:22px;align-items:center}.rbar>button{padding:8px 16px}
+.adm .stat{position:relative;overflow:hidden;border:1px solid var(--line);padding:18px}
+.adm .stat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),transparent);opacity:.7}
+.adm .stat .num{font-size:24px;letter-spacing:-.02em}
+.adm .ord,.adm .prow{border:1px solid var(--line)}
+.adm .ord{border-radius:20px}
+@media (min-width:960px){
+ .adm-shell{grid-template-columns:248px minmax(0,1fr);gap:26px}
+ .sidebar{position:sticky;top:84px;padding:18px 14px;max-height:calc(100vh - 100px);overflow:auto}
+ .sbh{display:grid;padding:2px 10px 12px;border-bottom:1px solid var(--line)}.sbh b{font:700 18px var(--display)}.sbh small{color:var(--muted)}
+ .sbn{flex-direction:column;overflow:visible;gap:14px}
+ .sbg{flex-direction:column;gap:2px}.sbg>small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);padding:0 12px 4px;text-transform:uppercase}
+ .sbn button{padding:10px 12px;width:100%}
+ .sbf{display:flex;padding-top:12px;border-top:1px solid var(--line)}
+}
+@media (max-width:959px){.meb{padding:4px}.meb>span{display:none}.sidebar{position:sticky;top:68px;z-index:20;padding:8px;border-radius:16px}.adm h1{font-size:22px}}
 .adm{padding-block:28px 60px}
 .adm-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}.adm-top>div{min-width:0;max-width:100%}.adm-top .ctl{flex-wrap:wrap}
 .adm h1{font-size:28px}
@@ -481,7 +530,7 @@ let REC=null,RECERR='';
   if(/type=recovery/.test(h)&&/access_token=/.test(h)){REC={at:new URLSearchParams(h.slice(1)).get('access_token')};history.replaceState(null,'',location.pathname+location.search+'#admin')}
   else if(/error_code=/.test(h)){RECERR=new URLSearchParams(h.slice(1)).get('error_code')||'err';history.replaceState(null,'',location.pathname+location.search+'#admin')}
 }catch(e){}})();
-const S = {items:[],loading:true,sb:null,anon:true,amode:'in', st:{...DEF_ST}, cart:[], f:{kind:'all',q:'',sort:'feat'}, uid:null, admin:false, ready:false, route:'home', orders:[], my:[], status:{}, tab:'orders', ofilter:'all', pm:null, fromDb:false};
+const S = {items:[],loading:true,sb:null,anon:true,amode:'in', st:{...DEF_ST}, cart:[], f:{kind:'all',q:'',sort:'feat'}, uid:null, admin:false, ready:false, route:'home', orders:[], my:[], status:{}, tab:'overview', ofilter:'all', pm:null, fromDb:false};
 
 /* ---------- icons ---------- */
 const ICONS = {
@@ -503,6 +552,12 @@ const ICONS = {
  box:'<path class="t" d="M60 14l42 23v46l-42 23-42-23V37z"/><path d="M18 37l42 23 42-23M60 60v46"/>'
 };
 const UI = {
+ grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.7 3 5.6"/>',
+ star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',
+ chart:'<path d="M4 20V5M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
  cart:'<path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
@@ -1203,6 +1258,28 @@ function inRange(t){
   const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
   switch(S.range){case 'today':return t>=d0;case 'week':return t>=d0-6*864e5;case 'month':{const m=String(S.rmonth||'').match(/^(\d{4})-(\d{2})$/);if(!m)return true;const y=+m[1],mo=+m[2]-1;return t>=new Date(y,mo,1).getTime()&&t<new Date(y,mo+1,1).getTime()}default:return true}
 }
+function rangeBar(){
+  const rng=[['today','আজ'],['week','৭ দিন'],['all','সব সময়']];
+  return `<div class="tabs rbar" role="group" aria-label="সময়">${rng.map(t=>`<button data-act="orange" data-k="${t[0]}" aria-pressed="${(S.range||'all')===t[0]}">${t[1]}</button>`).join('')}<label class="mpick" aria-pressed="${S.range==='month'}"><span>মাস</span><input type="month" data-act-change="rmonth" value="${esc(S.range==='month'?(S.rmonth||''):'')}"></label></div>`;
+}
+const ADM_NAV=[
+ ['মূল','',[['overview','ওভারভিউ','grid']]],
+ ['বিক্রয়','',[['orders','অর্ডার','bag'],['products','পণ্য','pkg']]],
+ ['কাস্টমার','',[['customers','কাস্টমার অ্যাকাউন্ট','users'],['reviews','রিভিউ','star']]],
+ ['বিশ্লেষণ','',[['analytics','Analytics','chart']]],
+ ['ব্যবস্থাপনা','',[['team','টিম','shield'],['log','কার্যকলাপ','clock'],['settings','সেটিংস','gear']]]
+];
+function adminOverview(O){
+  const pend=O.filter(o=>PEND.includes(stOf(o))),nw=O.filter(o=>stOf(o)==='new'),pv=O.filter(o=>stOf(o)==='paid');
+  const low=S.items.filter(x=>x.kind==='physical'&&x.stock!=null&&x.stock<=3&&x.active!==false);
+  const go=(k,l)=>`<button class="btn sec sm" data-act="atab" data-k="${k}">${l}</button>`;
+  const item=(n,t,k,l,cls)=>`<div class="todo ${cls||''}"><b class="num">${n2(n)}</b><span>${t}</span>${go(k,l)}</div>`;
+  const hr=new Date().getHours(),g=hr<5?'শুভ রাত্রি':hr<12?'শুভ সকাল':hr<16?'শুভ দুপুর':hr<19?'শুভ বিকাল':'শুভ সন্ধ্যা';
+  const name=S.me&&(S.me.name||'').trim().split(/\s+/)[0];
+  return `<section class="hero-adm"><div><small>${g}${name?', '+esc(name):''}</small><h2>আজ কী করতে হবে</h2></div></section>
+  <div class="todos">${item(nw.length,'নতুন অর্ডার দেখা বাকি','orders','অর্ডার দেখুন',nw.length?'hot':'')}${item(pv.length,'পেমেন্ট যাচাই হয়েছে, প্রসেস করুন','orders','দেখুন',pv.length?'hot':'')}${item(low.length,'পণ্যের স্টক কম বা শেষ','products','পণ্য দেখুন',low.length?'warn':'')}</div>
+  <h3 class="sec-h">বিক্রির সারসংক্ষেপ</h3>`+adminDash(O);
+}
 function adminDash(O){
   const R=O.filter(o=>inRange(o.at)),by=k=>R.filter(o=>k.includes(stOf(o)));
   const pend=by(PEND),done=by(['delivered']),canc=by(['cancelled']);
@@ -1217,8 +1294,7 @@ function adminDash(O){
   const sales=sum(done,o=>o.sub),margin=cover?profit/cover*100:0,avg=done.length?sales/done.length:0;
   const rate=done.length+canc.length?canc.length/(done.length+canc.length)*100:0;
   const card=(l,v,sub,cls)=>`<div class="stat ${cls||''}"><small>${l}</small><b class="num">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
-  const rng=[['today','আজ'],['week','৭ দিন'],['all','সব সময়']];
-  const chips=`<div class="tabs" style="margin-bottom:14px" role="group" aria-label="সময়">${rng.map(t=>`<button data-act="orange" data-k="${t[0]}" aria-pressed="${(S.range||'all')===t[0]}">${t[1]}</button>`).join('')}<label class="mpick" aria-pressed="${S.range==='month'}"><span>মাস</span><input type="month" data-act-change="rmonth" value="${esc(S.range==='month'?(S.rmonth||''):'')}"></label></div>`;
+  const chips=rangeBar();
   const cards=`<div class="stats">${card('মোট অর্ডার',n2(R.length))}${card('পেন্ডিং',n2(pend.length),'মূল্য '+money(sum(pend,o=>o.total)))}${card('সম্পন্ন',n2(done.length))}${card('বাতিল',n2(canc.length),'মূল্য '+money(sum(canc,o=>o.total))+' · হার '+n2(rate)+'%')}</div>
   <div class="stats">${card('মোট সেল',money(sales),'ডেলিভারি চার্জ বাদে')}${card('নেট প্রফিট',(profit<0?'−':'')+money(Math.abs(profit)),cover?'মার্জিন '+n2(margin)+'%':'ক্রয় মূল্য দেওয়া নেই',profit<0?'neg':profit>0?'pos':'')}${card('গড় অর্ডার',money(avg))}${card('ডেলিভারি চার্জ আদায়',money(sum(done,o=>o.ship)))}</div>`;
   const note=unk?`<div class="note">${n2(unk)}টি আইটেমের ক্রয় মূল্য দেওয়া নেই, তাই নেট প্রফিটে ধরা হয়নি। "পণ্য" ট্যাবে এডিট করে "ক্রয় মূল্য" দিন।</div>`:'';
@@ -1235,12 +1311,17 @@ function renderAdmin(keep){
   const m=$('#main');if(!keep)window.scrollTo(0,0);
   if(!S.ready){m.innerHTML='<div class="wrap lock"><p>লোড হচ্ছে…</p></div>';return}
   if(!S.admin){m.innerHTML=loginScreen();return}
-  const O=allOrders();const stats=adminDash(O);
-  let body='';
-  if(S.tab==='orders')body=adminOrders(O);else if(S.tab==='products')body=adminProducts();else if(S.tab==='team')body=adminTeam();else if(S.tab==='customers')body=adminCustomers();else if(S.tab==='reviews')body=adminReviews();else if(S.tab==='analytics')body=adminAnalytics();else if(S.tab==='log')body=adminLog();else body=adminSettings();
-  m.innerHTML=`<div class="wrap adm"><div class="adm-top"><div><h1>অ্যাডমিন প্যানেল</h1>${S.me?`<small class="hint">${esc(S.me.name||S.me.email||'')} · ${S.me.role==='owner'?'মালিক':'অ্যাডমিন'}</small>`:''}</div><div class="ctl"><div class="tabs" role="group">${[['orders','অর্ডার'],['products','পণ্য'],['team','টিম'],['customers','কাস্টমার অ্যাকাউন্ট'],['reviews','রিভিউ'],['analytics','Analytics'],['log','কার্যকলাপ'],['settings','সেটিংস']].map(t=>`<button data-act="atab" data-k="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোর</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></div></div>${S.tab==='orders'?stats:''}${S.sb?'':'<div class="note">ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না।</div>'}${body}</div>`;
+  const O=allOrders();
+  const T0=S.tab||'overview';let body='';
+  if(T0==='overview')body=adminOverview(O);else if(T0==='orders')body=adminOrders(O);else if(T0==='products')body=adminProducts();else if(T0==='team')body=adminTeam();else if(T0==='customers')body=adminCustomers();else if(T0==='reviews')body=adminReviews();else if(T0==='analytics')body=adminAnalytics();else if(T0==='log')body=adminLog();else body=adminSettings();
+  let cur=['',''];ADM_NAV.forEach(g=>g[2].forEach(t=>{if(t[0]===T0)cur=[g[0],t[1]]}));
+  const pc=O.filter(o=>stOf(o)==='new').length;
+  const nav=ADM_NAV.map(g=>`<div class="sbg"><small>${g[0]}</small>${g[2].map(t=>`<button data-act="atab" data-k="${t[0]}" aria-pressed="${T0===t[0]}" aria-label="${t[1]}">${ui(t[2],19)}<span>${t[1]}</span>${t[0]==='orders'&&pc?`<i class="cnt">${n2(pc)}</i>`:''}</button>`).join('')}</div>`).join('');
+  const me=S.me?`<span class="meb"><b>${esc((S.me.name||S.me.email||'?').trim().charAt(0).toUpperCase())}</b><span>${esc(S.me.name||S.me.email||'')}<small>${S.me.role==='owner'?'মালিক':'অ্যাডমিন'}</small></span></span>`:'';
+  m.innerHTML=`<div class="wrap adm"><div class="adm-shell"><aside class="sidebar" aria-label="অ্যাডমিন মেনু"><div class="sbh"><b>MyModex</b><small>অ্যাডমিন প্যানেল</small></div><nav class="sbn">${nav}</nav><div class="sbf"><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোরে যান</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></div></aside><section class="admain"><div class="adm-top"><div><small class="crumb">${cur[0]}</small><h1>${cur[1]}</h1></div><div class="ctl">${me}<span class="mob-only ctl"><button class="btn sec sm" data-act="home">${ui('back',16)}স্টোর</button><button class="btn sec sm" data-act="asignout">সাইন আউট</button></span></div></div>${S.sb?'':'<div class="note">ডাটাবেস সংযোগ নেই, তাই পরিবর্তন সেভ হবে না।</div>'}${body}</section></div></div>`;
 }
 function adminOrders(O){
+  const _rb=rangeBar();
   const f=S.ofilter||'all',q=String(S.oq||'').trim().toLowerCase(),R=O.filter(o=>inRange(o.at));
   const cnt=ks=>R.filter(o=>ks.includes(stOf(o))).length;
   const list=R.filter(o=>{const st=stOf(o);
@@ -1248,7 +1329,7 @@ function adminOrders(O){
     return !q||[o.no,o.c.n,o.c.ph].some(x=>String(x||'').toLowerCase().includes(q))});
   const main=[['all','সব',R.length],['pending','পেন্ডিং',cnt(PEND)],['delivered','সম্পন্ন',cnt(['delivered'])],['cancelled','বাতিল',cnt(['cancelled'])]];
   const inPend=f==='pending'||PEND.includes(f);
-  const chips=`<div class="tabs" style="margin-bottom:10px" role="group">${main.map(t=>`<button data-act="of" data-k="${t[0]}" aria-pressed="${t[0]==='pending'?inPend:f===t[0]}">${t[1]} (${n2(t[2])})</button>`).join('')}</div>${inPend?`<div class="tabs" style="margin-bottom:10px" role="group">${[['pending','সব পেন্ডিং',cnt(PEND)],['new','নতুন',cnt(['new'])],['paid','পেমেন্ট যাচাই',cnt(['paid'])],['processing','প্রসেসিং',cnt(['processing'])]].map(t=>`<button data-act="of" data-k="${t[0]}" aria-pressed="${f===t[0]}">${t[1]} (${n2(t[2])})</button>`).join('')}</div>`:''}<label class="fld" style="max-width:360px;margin-bottom:14px"><span>খুঁজুন (অর্ডার নম্বর, নাম বা ফোন)</span><input type="search" data-act-change="osearch" value="${esc(S.oq||'')}"></label>`;
+  const chips=_rb+`<div class="tabs" style="margin-bottom:10px" role="group">${main.map(t=>`<button data-act="of" data-k="${t[0]}" aria-pressed="${t[0]==='pending'?inPend:f===t[0]}">${t[1]} (${n2(t[2])})</button>`).join('')}</div>${inPend?`<div class="tabs" style="margin-bottom:10px" role="group">${[['pending','সব পেন্ডিং',cnt(PEND)],['new','নতুন',cnt(['new'])],['paid','পেমেন্ট যাচাই',cnt(['paid'])],['processing','প্রসেসিং',cnt(['processing'])]].map(t=>`<button data-act="of" data-k="${t[0]}" aria-pressed="${f===t[0]}">${t[1]} (${n2(t[2])})</button>`).join('')}</div>`:''}<label class="fld" style="max-width:360px;margin-bottom:14px"><span>খুঁজুন (অর্ডার নম্বর, নাম বা ফোন)</span><input type="search" data-act-change="osearch" value="${esc(S.oq||'')}"></label>`;
   if(!list.length)return chips+'<div class="empty" style="padding:40px 0">কোনো অর্ডার নেই। কাস্টমার অর্ডার দিলে এখানে দেখা যাবে।</div>';
   const fin=list.filter(o=>['delivered','cancelled'].includes(stOf(o))),sel=fin.filter(o=>S.dsel&&S.dsel[o.no]);
   const bar=fin.length?`<div class="delbar"><label><input type="checkbox" data-act-change="dall"${sel.length&&sel.length===fin.length?' checked':''}> সব সম্পন্ন/বাতিল বেছে নিন (${n2(fin.length)})</label>${sel.length?`<button type="button" class="btn danger" data-act="dopen">মুছুন (${n2(sel.length)})</button>`:''}</div>${S.dopen&&sel.length?`<div class="delbox" role="group"><p>${n2(sel.length)}টি অর্ডার স্থায়ীভাবে মুছে যাবে, আর ফেরত আনা যাবে না। নিশ্চিত করতে অ্যাডমিন পাসওয়ার্ড দিন।</p><input type="password" id="delpw" autocomplete="current-password" placeholder="অ্যাডমিন পাসওয়ার্ড"><div class="row"><button type="button" class="btn danger" data-act="dgo">নিশ্চিত করে মুছুন</button><button type="button" class="btn" data-act="dcancel">ফিরে যান</button></div><p class="err" id="delerr" role="alert">${esc(S.derr||'')}</p></div>`:''}`:'';

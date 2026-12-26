@@ -229,7 +229,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .art{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:linear-gradient(150deg,hsl(var(--h) 70% var(--tl1)),hsl(calc(var(--h) + 24) 60% var(--tl2)));color:hsl(var(--h) 55% var(--il))}
 .art .ic{width:46%;max-height:70%;transition:transform .6s var(--ease)}
 .card:hover .art .ic{transform:scale(1.08) rotate(-3deg)}
-.art.img{background:var(--surface2)}
+.art.img{background:var(--surface2)}.art.img::before{content:"";position:absolute;inset:-12%;background:var(--im) center/cover;filter:blur(22px) saturate(1.1);opacity:.55}
+.pgal{display:grid;gap:10px}.pthumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.pthumbs button{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--surface2)}.pthumbs button[aria-pressed="true"]{border-color:var(--accent)}.pthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.imgl{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.imgl figure{margin:0;position:relative;width:84px}.imgl img{width:84px;height:84px;object-fit:cover;border-radius:12px;display:block}.imgl figcaption{display:flex;gap:6px;justify-content:space-between;font-size:11px;margin-top:4px}.imgl .rm{font-size:11px}
 .art.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease)}
 .card .art{aspect-ratio:1}
 .card:hover .art.img img{transform:scale(1.03)}
@@ -579,8 +581,10 @@ const UI = {
 };
 const ui = (k,s=20)=>`<svg class="ui" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI[k]||''}</svg>`;
 const ic = (k,c='')=>`<svg class="ic ${c}" viewBox="0 0 120 120" aria-hidden="true">${ICONS[k]||ICONS.box}</svg>`;
-const visual = p=>{
-  if(/^https:\/\//.test(p.image||'')) return `<div class="art img" style="--h:${+p.hue||20}"><img src="${esc(p.image)}" alt="${esc(tp(p,'title'))}" loading="lazy"></div>`;
+const imgList = p=>{const a=(Array.isArray(p.images)?p.images:[]).filter(u=>/^https:\/\//.test(u||''));if(!a.length&&/^https:\/\//.test(p.image||''))a.push(p.image);return a};
+const visual = (p,k)=>{
+  const L=imgList(p),u=L[k||0];
+  if(u) return `<div class="art img" style="--h:${+p.hue||20};--im:url('${esc(u)}')"><img src="${esc(u)}" alt="${esc(tp(p,'title'))}" loading="lazy"></div>`;
   return `<div class="art" style="--h:${+p.hue||20}">${ic(p.art)}</div>`;
 };
 
@@ -1073,7 +1077,7 @@ function paintProduct(){
   const opt=o>=0?p.options[o]:null,price=opt?+opt.price:+p.price;
   const out=p.stock!=null&&+p.stock<=0;
   const note=tp(p,'note');
-  $('#dP').innerHTML=`<div class="dbox"><button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button><div class="pd"><div>${visual(p)}</div><div>
+  $('#dP').innerHTML=`<div class="dbox"><button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button><div class="pd"><div class="pgal" id="pgal">${visual(p,0)}${imgList(p).length>1?`<div class="pthumbs">${imgList(p).map((u,i)=>`<button type="button" data-act="gimg" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${i===0}" aria-label="${i+1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div><div>
   <span class="hint">${esc(tp(p,'cat')||'')} · ${kindLabel(p.kind)}${+p.sold>0?' · '+T('{n}টি বিক্রি হয়েছে',{n:n2(p.sold)}):''}${p.kind==='physical'&&p.stock!=null&&+p.stock>0&&+p.stock<=10?' · '+T('মাত্র {n}টি বাকি',{n:n2(p.stock)}):''}</span><h2>${esc(tp(p,'title'))}</h2>${ratingLine(p.id)}
   <div class="price num">${money(price)}${+p.old>price&&!opt?`<s>${money(p.old)}</s>`:''}</div>
   <p style="color:var(--muted);margin-top:10px;font-size:15px">${esc(tp(p,'desc')||tp(p,'short')||'')}</p>
@@ -1362,7 +1366,7 @@ async function saveSettings(form){
 function openEdit(id){
   const p=id?S.items.find(x=>x.id===id):{kind:'physical',section:'gadget',active:true,hue:20,art:'box',options:[],features:[],fields:[],stock:10};
   if(!p)return;
-  S.editId=id||null;S.editImg=p.image||'';
+  S.editId=id||null;S.editImg=p.image||'';S.editImgs=imgList(p).slice();
   const en=p.en||{};
   const v=(k)=>esc((en[k]!=null&&en[k]!=='')?en[k]:(p[k]==null?'':p[k]));
   const enArr=(k,base)=>(en[k]&&en[k].length?en[k]:base);
@@ -1382,7 +1386,7 @@ function openEdit(id){
    <label class="fld"><span>What to ask the customer (digital items, one per line; add ? at the end if optional)</span><textarea name="fields" placeholder="TikTok username">${esc((p.fields||[]).map((f,i)=>((en.fields&&en.fields[i])||f.label)+(f.req?'':'?')).join('\n'))}</textarea></label>
    <label class="fld"><span>Note to customer</span><input name="note" value="${v('note')}" maxlength="200"></label>
    <div class="two"><label class="fld"><span>আইকন</span><select name="art">${Object.keys(ICONS).map(k=>`<option value="${k}"${p.art===k?' selected':''}>${k}</option>`).join('')}</select></label><label class="fld"><span>রঙ (০-৩৬০)</span><input name="hue" inputmode="numeric" value="${esc(p.hue||20)}"></label></div>
-   <div class="fld"><span>ছবি (ঐচ্ছিক)</span><div class="ctl"><input type="file" id="imgf" accept="image/*" style="height:auto;padding:8px"><span class="hint" id="imgs">${S.editImg?'ছবি যুক্ত আছে':'নেই'}</span>${S.editImg?'<button type="button" class="rm" data-act="imgclr">ছবি সরান</button>':''}</div></div>
+   <div class="fld"><span>ছবি (একসাথে অনেকগুলো দেওয়া যায়, প্রথমটা প্রধান ছবি)</span><div class="ctl"><input type="file" id="imgf" accept="image/*" multiple style="height:auto;padding:8px"><span class="hint" id="imgs"></span></div><div class="imgl" id="imgl">${imgFig()}</div></div>
    <div class="sw"><input type="checkbox" name="feat" id="featc"${p.feat?' checked':''}><label for="featc">ফিচার্ড (আগে দেখাবে)</label></div>
    <p class="err" id="perr" role="alert"></p><button class="btn pri" type="submit">সেভ করুন</button></form></div>`;
   $('#dE').showModal();
@@ -1451,7 +1455,7 @@ async function submitProduct(form){
   let price=num('price');if(options.length)price=options[0].price;
   if(price<=0){err.textContent='সঠিক দাম দিন।';done();return}
   const section=SECS.some(x=>x[0]===f.get('section'))?f.get('section'):'gadget';const kind=section.startsWith('digital')?'digital':'physical';
-  const item={...old,id:S.editId||('p-'+Date.now().toString(36)),title:bTitle,kind,section,cat:bCat,price,old:num('old'),stock:kind==='physical'?(String(f.get('stock')||'').trim()===''?null:num('stock')):null,sold:Math.max(0,Math.floor(num('sold'))||0),badge:bBadge,short:bShort,desc:bDesc,features:bFeat,options,fields,note:bNote,art:String(f.get('art')||'box'),hue:Math.min(360,num('hue')),image:S.editImg||'',feat:!!f.get('feat'),active:old.active!==false};
+  const item={...old,id:S.editId||('p-'+Date.now().toString(36)),title:bTitle,kind,section,cat:bCat,price,old:num('old'),stock:kind==='physical'?(String(f.get('stock')||'').trim()===''?null:num('stock')):null,sold:Math.max(0,Math.floor(num('sold'))||0),badge:bBadge,short:bShort,desc:bDesc,features:bFeat,options,fields,note:bNote,art:String(f.get('art')||'box'),hue:Math.min(360,num('hue')),image:(S.editImgs||[])[0]||'',images:(S.editImgs||[]).slice(0,10),feat:!!f.get('feat'),active:old.active!==false};
   item.specs=String(f.get('specs')||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,40).map(l=>{const i=l.indexOf('|');return i<0?null:{k:l.slice(0,i).trim().slice(0,60),v:l.slice(i+1).trim().slice(0,200)}}).filter(x=>x&&x.k&&x.v);
   const eo=(k,v)=>(!(oen[k])&&v===old[k])?'':v; /* untouched Bangla-only text is not saved as English */
   const ea=(k,arr,oldArr)=>(!(oen[k]&&oen[k].length)&&JSON.stringify(arr)===JSON.stringify(oldArr))?[]:arr;
@@ -1534,16 +1538,18 @@ function route(){
 const SB_URL='https://tdliezgyqncsxltrbhta.supabase.co',SB_KEY='sb_publishable_b1tJ4DrQhjkSZfQDhNNnlg_xZ998QWu';
 function rowToItem(r){
   const opts=Array.isArray(r.options)?r.options:[],fl=Array.isArray(r.fields)?r.fields:[];
-  return {id:r.id,kind:r.kind,section:r.section||'',title:r.title,cat:r.category||'',art:r.art||'box',hue:+r.hue||20,price:+r.price,old:+r.old_price||0,stock:r.stock,sold:+r.sold_before||0,badge:r.badge||'',feat:!!r.featured,active:r.active!==false,sort:+r.sort||0,short:r.short||'',desc:r.description||'',features:Array.isArray(r.features)?r.features:[],specs:Array.isArray(r.specs)?r.specs:[],note:r.note||'',image:r.image_url||'',
+  return {id:r.id,kind:r.kind,section:r.section||'',title:r.title,cat:r.category||'',art:r.art||'box',hue:+r.hue||20,price:+r.price,old:+r.old_price||0,stock:r.stock,sold:+r.sold_before||0,badge:r.badge||'',feat:!!r.featured,active:r.active!==false,sort:+r.sort||0,short:r.short||'',desc:r.description||'',features:Array.isArray(r.features)?r.features:[],specs:Array.isArray(r.specs)?r.specs:[],note:r.note||'',image:r.image_url||'',images:Array.isArray(r.images)&&r.images.length?r.images:(r.image_url?[r.image_url]:[]),
     options:opts.map(o=>({label:o.name,price:+o.price})),fields:fl.map(f=>({k:f.k,label:f.label,ph:f.ph||'',req:!!f.req})),
     en:{title:r.title_en||'',cat:r.category_en||'',badge:r.badge_en||'',short:r.short_en||'',desc:r.description_en||'',note:r.note_en||'',features:Array.isArray(r.features_en)?r.features_en:[],options:opts.map(o=>o.name_en||''),fields:fl.map(f=>f.label_en||''),phs:fl.map(f=>f.ph_en||'')}};
 }
+function imgFig(){return (S.editImgs||[]).map((u,i)=>`<figure><img src="${esc(u)}" alt=""><figcaption>${i===0?'<b>প্রধান</b>':`<button type="button" class="rm" data-act="imgmain" data-i="${i}">প্রধান করুন</button>`}<button type="button" class="rm" data-act="imgdel" data-i="${i}">সরান</button></figcaption></figure>`).join('')}
+function paintImgs(){const l=$('#imgl');if(l)l.innerHTML=imgFig();const h=$('#imgs');if(h)h.textContent=(S.editImgs||[]).length?'':'ছবি নেই'}
 function itemToRow(p){
   const en=p.en||{};
   return {id:p.id,kind:p.kind,section:secOf(p),title:p.title,title_en:en.title||null,short:p.short||null,short_en:en.short||null,description:p.desc||null,description_en:en.desc||null,category:p.cat||null,category_en:en.cat||null,badge:p.badge||null,badge_en:en.badge||null,price:+p.price,old_price:+p.old>0?+p.old:null,stock:p.kind==='physical'&&p.stock!=null?+p.stock:null,sold_before:Math.max(0,Math.floor(+p.sold||0)),
     options:(p.options||[]).map((o,i)=>({name:o.label,name_en:(en.options&&en.options[i])||null,price:+o.price})),features:p.features||[],specs:p.specs||[],features_en:en.features||[],
     fields:(p.fields||[]).map((f,i)=>({k:f.k,label:f.label,label_en:(en.fields&&en.fields[i])||'',ph:f.ph||'',ph_en:(en.phs&&en.phs[i])||'',req:!!f.req})),
-    art:p.art||'box',hue:+p.hue||20,note:p.note||null,note_en:en.note||null,image_url:p.image||null,featured:!!p.feat,active:p.active!==false,sort:+p.sort||0};
+    art:p.art||'box',hue:+p.hue||20,note:p.note||null,note_en:en.note||null,image_url:(p.images&&p.images[0])||p.image||null,images:Array.isArray(p.images)?p.images:(p.image?[p.image]:[]),featured:!!p.feat,active:p.active!==false,sort:+p.sort||0};
 }
 function mapOrder(r){
   const it=r.order_items||[];
@@ -1934,7 +1940,9 @@ if(S.tab==='reviews'){S.arv=null;renderAdmin();await loadAdminReviews();renderAd
    case 'pdel':{
      if(el.dataset.arm!=='1'){el.dataset.arm='1';el.textContent='নিশ্চিত?';setTimeout(()=>{if(el.isConnected){el.dataset.arm='';el.textContent='মুছুন'}},3000);break}
      if(await saveItems(S.items.filter(x=>x.id!==el.dataset.id),'পণ্য মুছে ফেলা হয়েছে'))renderAdmin();break}
-   case 'imgclr':S.editImg='';$('#imgs').textContent='নেই';el.remove();break;
+   case 'gimg':{const p=S.items.find(x=>x.id===el.dataset.id);if(!p)break;const g=$('#pgal');if(!g)break;const art=g.querySelector('.art');const nw=document.createElement('div');nw.innerHTML=visual(p,+el.dataset.i);art.replaceWith(nw.firstChild);g.querySelectorAll('.pthumbs button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break}
+   case 'imgdel':S.editImgs.splice(+el.dataset.i,1);paintImgs();break;
+   case 'imgmain':{const i=+el.dataset.i;const [u]=S.editImgs.splice(i,1);S.editImgs.unshift(u);paintImgs();break}
   }
 });
 document.addEventListener('input',e=>{
@@ -1957,14 +1965,18 @@ document.addEventListener('change',async e=>{
     if(r.error)toast('আপডেট করা যায়নি');else{toast('স্ট্যাটাস আপডেট হয়েছে');await loadOrders();loadProducts();renderAdmin(true)}
   }else if(t.id==='imgf'&&t.files&&t.files[0]){
     if(!S.sb||!S.admin){toast('আপলোড করা যাবে না');return}
-    try{
-      $('#imgs').textContent='আপলোড হচ্ছে…';
-      const blob=await shrink(t.files[0]),path=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
-      const up=await S.sb.storage.from('product-images').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});
-      if(up.error)throw up.error;
-      S.editImg=S.sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
-      $('#imgs').textContent='ছবি যুক্ত হয়েছে';
-    }catch(err){$('#imgs').textContent='আপলোড ব্যর্থ'}
+    const files=[...t.files].slice(0,10);let fail=0;S.editImgs=S.editImgs||[];
+    for(let k=0;k<files.length;k++){
+      if(S.editImgs.length>=10){toast('সর্বোচ্চ ১০টি ছবি');break}
+      try{
+        $('#imgs').textContent='আপলোড হচ্ছে… ('+(k+1)+'/'+files.length+')';
+        const blob=await shrink(files[k]),path=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
+        const up=await S.sb.storage.from('product-images').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});
+        if(up.error)throw up.error;
+        S.editImgs.push(S.sb.storage.from('product-images').getPublicUrl(path).data.publicUrl);paintImgs();
+      }catch(err){fail++}
+    }
+    t.value='';paintImgs();if(fail)$('#imgs').textContent=fail+'টি আপলোড ব্যর্থ';
   }
 });
 document.addEventListener('submit',e=>{

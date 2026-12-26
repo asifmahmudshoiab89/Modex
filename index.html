@@ -965,7 +965,7 @@ function visibleItems(){
   return a;
 }
 function card(p,i=0){
-  const out=p.kind==='physical'&&p.stock!=null&&+p.stock<=0;
+  const out=p.stock!=null&&+p.stock<=0;
   const off=+p.old>minPrice(p)&&!(p.options&&p.options.length)?Math.round((1-minPrice(p)/p.old)*100):0;
   const from=p.options&&p.options.length>1;
   const title=tp(p,'title'),badge=tp(p,'badge');
@@ -1070,7 +1070,7 @@ async function submitReview(btn){
 function paintProduct(){
   const {id,o,q}=S.pm,p=S.items.find(x=>x.id===id);if(!p)return;
   const opt=o>=0?p.options[o]:null,price=opt?+opt.price:+p.price;
-  const out=p.kind==='physical'&&p.stock!=null&&+p.stock<=0;
+  const out=p.stock!=null&&+p.stock<=0;
   const note=tp(p,'note');
   $('#dP').innerHTML=`<div class="dbox"><button class="dx" data-act="close" aria-label="${T('বন্ধ করুন')}">${ui('x',18)}</button><div class="pd"><div>${visual(p)}</div><div>
   <span class="hint">${esc(tp(p,'cat')||'')} · ${kindLabel(p.kind)}${p.kind==='physical'&&p.stock!=null&&+p.stock>0&&+p.stock<=5?' · '+T('মাত্র {n}টি বাকি',{n:n2(p.stock)}):''}</span><h2>${esc(tp(p,'title'))}</h2>${ratingLine(p.id)}
